@@ -1,14 +1,19 @@
 import {
   replayIndexArtifactSchema, replayRoundArtifactSchema,
-  type MatchData, type ReplayIndexArtifact, type ReplayMapCalibration, type ReplayRoundArtifact
+  type MatchData, type ReplayIndexArtifact, type ReplayMapCalibration, type ReplayRoundArtifact, type ReplayRoundVisuals
 } from '@who-ruined/contracts';
 import {
   ArtifactError,
+  FileArtifactStore,
+  createReplayVisualsArtifact,
   gzipJson,
+  parseReplayRound,
+  parseReplayVisualsArtifact,
   replayIndexFingerprint,
   replayIndexRelative,
   replayRootRelative,
   replayRoundRelative,
+  replayVisualsRelative,
   sha256Bytes,
   verifyReplayIndexFingerprint,
 } from '@who-ruined/artifacts';
@@ -43,7 +48,7 @@ function bool(row: UnknownRow, key: string): boolean | null {
   return null;
 }
 
-function sampleTicks(round: MatchData['rounds'][number], tickRate: number, sampleRateHz: number): number[] {
+function sampleTicks(round: ReplayRoundArtifact['round'], tickRate: number, sampleRateHz: number): number[] {
   const step = Math.max(1, Math.round(tickRate / sampleRateHz));
   const ticks = new Set<number>();
   for (let tick = round.startTick; tick <= round.endTick; tick += step) ticks.add(tick);
@@ -67,8 +72,8 @@ interface ReplayBuildContext {
   rowsByTick: Map<number, UnknownRow[]>;
 }
 
-function replayBuildContext(match: MatchData, snapshot: ParsedReplaySnapshot): ReplayBuildContext {
-  const playerIndex = new Map(match.players.map((player, index) => [player.id, index]));
+function replayBuildContext(players: ReplayIndexArtifact['players'], snapshot: ParsedReplaySnapshot): ReplayBuildContext {
+  const playerIndex = new Map(players.map((player, index) => [player.id, index]));
   const rowsByTick = new Map<number, UnknownRow[]>();
   for (const row of snapshot.rows) {
     const tick = asInteger(row, ['tick']);
@@ -121,8 +126,100 @@ function buildReplayRoundArtifact(
 }
 
 export function buildReplayRoundArtifacts(match: MatchData, snapshot: ParsedReplaySnapshot): ReplayRoundArtifact[] {
-  const context = replayBuildContext(match, snapshot);
+  const context = replayBuildContext(match.players, snapshot);
   return match.rounds.map((round) => buildReplayRoundArtifact(match, snapshot, round, context));
+}
+
+function gearName(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= 64;
+}
+
+function buildRoundVisuals(
+  base: ReplayRoundArtifact,
+  context: ReplayBuildContext,
+  snapshot: ParsedReplaySnapshot,
+): ReplayRoundVisuals {
+  const loadouts: ReplayRoundVisuals['loadouts'] = [];
+  const round = base.round;
+  for (const { tick, states } of base.frames) {
+    const aliveIndexes = new Set(states.filter(state => state[6]).map(state => state[0]));
+    const seen = new Set<number>();
+    for (const row of context.rowsByTick.get(tick) ?? []) {
+      const id = asText(row, ['steamid', 'steam_id']);
+      const index = id ? context.playerIndex.get(id) : undefined;
+      const alive = bool(row, 'is_alive');
+      if (index === undefined || seen.has(index) || alive === null) continue;
+      seen.add(index);
+      if (!alive || !aliveIndexes.has(index)) continue;
+      const health = finite(row, 'health');
+      const hp = health !== null && Number.isInteger(health) && health >= 0 && health <= 100 ? health : null;
+      const inventory = Array.isArray(row.inventory) && row.inventory.length <= 32 && row.inventory.every(gearName) ? row.inventory : null;
+      const active = gearName(row.active_weapon_name) ? row.active_weapon_name : null;
+      // An explicit unknown prevents the viewer from carrying an older observed value forward.
+      if (Object.hasOwn(row, 'health') || Object.hasOwn(row, 'inventory') || Object.hasOwn(row, 'active_weapon_name')) {
+        loadouts.push([tick, index, hp, inventory, active]);
+      }
+    }
+  }
+  const start = round.freezeEndTick ?? round.startTick;
+  const fits = (tick: number) => tick >= start && tick <= round.endTick;
+  const flights = (snapshot.grenades?.flights ?? []).flatMap(flight => {
+    const points = flight.points.filter(([tick]) => fits(tick));
+    return points.length >= 2 ? [{ kind: flight.kind, points }] : [];
+  });
+  const effects = (snapshot.grenades?.effects ?? []).flatMap(effect => {
+    if (!fits(effect.start[0])) return [];
+    return [{ ...effect, endTick: Math.min(effect.endTick, round.endTick) }];
+  }).filter(effect => effect.start[0] < effect.endTick);
+  return { loadouts, flights, effects };
+}
+
+function replayRoundLimits(config: WorkerRuntimeConfig) {
+  return {
+    compressedBytes: Math.min(config.maxReplayRoundCompressedBytes, config.maxResultCompressedBytes),
+    decompressedBytes: config.maxResultJsonBytes,
+    jsonDepth: config.maxResultJsonDepth,
+  };
+}
+
+export async function prepareReplayVisuals(
+  index: ReplayIndexArtifact,
+  snapshot: ParsedReplaySnapshot,
+  config: WorkerRuntimeConfig,
+  readRound: (round: ReplayIndexArtifact['rounds'][number]) => Promise<ReplayRoundArtifact | null>,
+  publish: (relativePath: string, bytes: Buffer) => Promise<void>,
+  existingBytes = 0,
+): Promise<number> {
+  if (index.tickRate !== snapshot.tickRate || index.sampleRateHz !== snapshot.sampleRateHz) throw new Error('REPLAY_SAMPLING_MISMATCH');
+  const context = replayBuildContext(index.players, snapshot);
+  const roundLimits = replayRoundLimits(config);
+  let remainingBytes = Math.max(0, config.maxReplayTotalCompressedBytes - index.totalCompressedBytes - existingBytes);
+  let published = 0;
+  for (const round of index.rounds) {
+    if (remainingBytes === 0) break;
+    const base = await readRound(round);
+    if (!base) continue;
+    if (base.tickRate !== index.tickRate || base.sampleRateHz !== index.sampleRateHz
+      || base.round.startTick !== round.startTick || base.round.freezeEndTick !== round.freezeEndTick || base.round.endTick !== round.endTick) {
+      throw new Error('REPLAY_ROUND_INDEX_MISMATCH');
+    }
+    const visuals = buildRoundVisuals(base, context, snapshot);
+    if (visuals.loadouts.length + visuals.flights.length + visuals.effects.length === 0) continue;
+    if (visuals.loadouts.length > 100_000 || visuals.flights.length > 512 || visuals.effects.length > 512) continue;
+    const payload = createReplayVisualsArtifact(round.sha256, visuals);
+    parseReplayVisualsArtifact(payload, round.sha256, base, index.players.length);
+    let bytes: Buffer;
+    try {
+      bytes = await gzipJson(payload, { ...roundLimits, compressedBytes: Math.min(remainingBytes, roundLimits.compressedBytes) });
+    } catch (error) {
+      if (error instanceof ArtifactError && ['COMPRESSED_LIMIT', 'DECOMPRESSED_LIMIT'].includes(error.reason)) continue;
+      throw error;
+    }
+    await publish(replayVisualsRelative(index.binding.matchId, index.binding.fileSha256, round.id), bytes);
+    remainingBytes -= bytes.byteLength;
+    published += 1;
+  }
+  return published;
 }
 
 export async function persistReplayArtifacts(options: {
@@ -132,21 +229,16 @@ export async function persistReplayArtifacts(options: {
   config: WorkerRuntimeConfig;
   assertOwned: () => Promise<void>;
 }): Promise<ReplayIndexArtifact> {
-  const context = replayBuildContext(options.match, options.snapshot);
+  const context = replayBuildContext(options.match.players, options.snapshot);
   const summaries: ReplayIndexArtifact['rounds'] = [];
+  const roundLimits = replayRoundLimits(options.config);
+  const store = new FileArtifactStore(options.dataRoot, roundLimits);
   let totalCompressedBytes = 0;
   for (const round of options.match.rounds) {
     const artifact = buildReplayRoundArtifact(options.match, options.snapshot, round, context);
     let bytes: Buffer;
     try {
-      bytes = await gzipJson(artifact, {
-        compressedBytes: Math.min(
-          options.config.maxReplayRoundCompressedBytes,
-          options.config.maxResultCompressedBytes,
-        ),
-        decompressedBytes: options.config.maxResultJsonBytes,
-        jsonDepth: options.config.maxResultJsonDepth,
-      });
+      bytes = await gzipJson(artifact, roundLimits);
     } catch (error) {
       if (error instanceof ArtifactError && error.reason === 'COMPRESSED_LIMIT') {
         throw new Error('REPLAY_ROUND_TOO_LARGE', { cause: error });
@@ -191,7 +283,27 @@ export async function persistReplayArtifacts(options: {
   });
   await options.assertOwned();
   await publishImmutableBytes(options.dataRoot, resolveDataPath(options.dataRoot, replayIndexRelative(options.match.matchId, options.match.fileSha256)), bytes, options.assertOwned);
+  try {
+    await prepareReplayVisuals(index, options.snapshot, options.config, round => readIndexedReplayRound(store, index, round),
+      async (relative, visualBytes) => {
+        await options.assertOwned();
+        await store.publishImmutable(relative, visualBytes, options.assertOwned);
+      });
+  } catch (error) {
+    console.warn(JSON.stringify({
+      level: 'warn', event: 'replay_visuals_unavailable', matchId: options.match.matchId,
+      code: error instanceof ArtifactError ? error.reason : 'REPLAY_VISUALS_UNAVAILABLE',
+    }));
+  }
   return index;
+}
+
+export async function readIndexedReplayRound(
+  store: FileArtifactStore, index: ReplayIndexArtifact, round: ReplayIndexArtifact['rounds'][number],
+): Promise<ReplayRoundArtifact> {
+  const { matchId, fileSha256 } = index.binding;
+  const decoded = await store.readGzipJson(replayRoundRelative(matchId, fileSha256, round.id), round.sha256);
+  return parseReplayRound(decoded, { matchId, fileSha256, roundId: round.id, sampleCount: round.sampleCount, eventCount: round.eventCount });
 }
 
 export { replayIndexRelative, replayRootRelative, replayRoundRelative, verifyReplayIndexFingerprint };

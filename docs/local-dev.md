@@ -65,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev-down.ps1
 
 This stops containers and preserves `_local-dev\data`, the generated local secret and the named PostgreSQL volume. It does not remove volumes, images or owner data.
 
-When Auth is enabled, its separate PostgreSQL volume and signing key are also preserved. Loopback Auth stays unavailable when the site is accessed by a LAN-IP HTTP URL.
+When Auth is enabled, its separate PostgreSQL volume and signing key are also preserved.
 
 ## Optional home-LAN access
 
@@ -75,7 +75,7 @@ The normal command binds to loopback. To expose the same stack's Gateway port to
 powershell -ExecutionPolicy Bypass -File .\scripts\dev-up-lan.ps1
 ~~~
 
-The script keeps Gateway bound to `127.0.0.1`, adds Windows `portproxy` for the private IPv4 address and limits the firewall rule to `LocalSubnet`. Core, Profiles diagnostics and PostgreSQL remain on loopback. Use `-Profiles` to include Profiles in the startup.
+The script starts the same full stack as `dev-up.ps1`, including Auth and Profiles. Auth accepts both the exact LAN URL printed by the script and the loopback URL `http://127.0.0.1:<WebPort>`. Accounts are shared and each browser origin maintains its own session. Use `-WithoutAuth` or `-WithoutProfiles` to skip a service. `-SkipStart` reuses the running stack's configuration, so Auth over LAN requires a previous LAN start with the same address and port. Gateway stays bound to `127.0.0.1`. Windows `portproxy` forwards only the Gateway port, with the firewall rule limited to `LocalSubnet`. Direct service diagnostics and PostgreSQL remain on loopback. Use only test credentials on this HTTP stand.
 
 To remove the LAN rule and stop the stack:
 

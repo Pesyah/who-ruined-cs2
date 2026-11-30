@@ -61,7 +61,7 @@ export function ImportantMoments({ match, report, base, playerId, loading = fals
                   : t('important-trade-summary', 'Eliminated the opponent who killed a teammate.')}
                 {moment.type === 'MULTI_KILL' && moment.tradeCount > 0 ? ` ${t('important-trade', { ns: 'player', defaultValue: 'Confirmed trade' })}.` : ''}</small>
               <button type="button" className="button secondary moment-replay-toggle" aria-expanded={expanded} onClick={() => setExpandedMomentId(expanded ? null : moment.id)}><Icon name={expanded ? 'close' : 'expand'} size={17}/>{expanded ? t('replay-close', 'Close reconstruction') : t('replay-open', 'View in 2D reconstruction')}</button>
-              {expanded && <div className="moment-replay"><MatchReplay match={match} initialRoundId={moment.roundId} focusTick={moment.startTick} highlightedPlayerId={moment.playerId} compact/></div>}
+              {expanded && <div className="moment-replay"><MatchReplay matchId={match.matchId} initialRoundId={moment.roundId} focusTick={moment.startTick} highlightedPlayerId={moment.playerId} compact/></div>}
             </article>;
           })}</div>}
         <p className="stage-footnote">{t('important-moments-note', 'Only verified multi-kills and trades are shown. Ordinary kills, damage and unconfirmed mistakes are excluded.')}</p>

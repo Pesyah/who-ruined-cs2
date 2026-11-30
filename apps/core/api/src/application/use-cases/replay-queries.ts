@@ -3,6 +3,7 @@ import {
   replayMetadataSchema,
   type ReplayMetadata,
   type ReplayRoundArtifact,
+  type ReplayRoundWithVisuals,
 } from '@who-ruined/contracts';
 import { ApplicationError } from '../application-error.js';
 import { ReplayReaderPort } from '../ports.js';
@@ -76,10 +77,15 @@ export class ReplayQueries {
     });
   }
 
-  async round(id: string, roundId: string): Promise<ReplayRoundArtifact> {
+  async round(id: string, roundId: string): Promise<ReplayRoundArtifact>;
+  async round(id: string, roundId: string, version: 1 | 2): Promise<ReplayRoundArtifact | ReplayRoundWithVisuals>;
+  async round(id: string, roundId: string, version: 1 | 2 = 1): Promise<ReplayRoundArtifact | ReplayRoundWithVisuals> {
     const match = await this.storedMatches.match(id);
     const index = await this.replay.readIndex(match.matchId, match.fileSha256);
     if (!index) throw new ApplicationError('REPLAY_UNAVAILABLE', 'Для этого матча координаты 2D-реконструкции не сохранены.', 409);
-    return this.replay.readRound(index, roundId);
+    const replay = await this.replay.readRound(index, roundId);
+    if (version === 1) return replay;
+    const visuals = await this.replay.readRoundVisuals(index, replay);
+    return { schemaVersion: 'm4.7-replay-round@2', replay, visuals };
   }
 }

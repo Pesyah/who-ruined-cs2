@@ -9,6 +9,7 @@ import type {
   ParticipationSidecar,
   ReplayIndexArtifact,
   ReplayRoundArtifact,
+  ReplayRoundVisuals,
   ScoringReport,
 } from '@who-ruined/contracts';
 
@@ -135,6 +136,7 @@ export abstract class ArtifactReaderPort {
 export abstract class ReplayReaderPort {
   abstract readIndex(matchId: string, fileSha256: string): Promise<ReplayIndexArtifact | null>;
   abstract readRound(index: ReplayIndexArtifact, roundId: string): Promise<ReplayRoundArtifact>;
+  abstract readRoundVisuals(index: ReplayIndexArtifact, round: ReplayRoundArtifact): Promise<ReplayRoundVisuals | null>;
 }
 
 export abstract class DemoFilePort {

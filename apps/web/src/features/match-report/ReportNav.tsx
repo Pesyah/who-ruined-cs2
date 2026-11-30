@@ -11,14 +11,25 @@ const COLLAPSE_AFTER_PX = 280;
 // After the strip was opened by hand, this much reading down folds it again.
 const RECOLLAPSE_AFTER_PX = 48;
 
+function scrollToSection(section: HTMLElement, behavior: ScrollBehavior) {
+  const heading = section.id === 'statistics' ? section.querySelector<HTMLElement>('.story-copy h2') : null;
+  if (heading) {
+    // A smooth scroll keeps its original destination while the replay above Statistics is loading.
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  section.scrollIntoView({ behavior: heading ? 'instant' : behavior, block: 'start' });
+}
+
 /** Lands on a section: scrolls there and briefly lights the stage edge once the scroll has settled. */
 function land(id: string) {
   const section = document.getElementById(id);
   if (!section) return;
   revealSection(id);
-  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollToSection(section, reducedMotion ? 'instant' : 'smooth');
   const stage = section.querySelector('.stage');
-  if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!stage || reducedMotion) return;
   let done = false;
   const glow = () => {
     if (done) return;
@@ -32,7 +43,11 @@ function land(id: string) {
   window.setTimeout(glow, 900);
 }
 
-export function ReportNav({ focus, score }: { focus?: { name: string; clear: () => void } | undefined; score?: { map: string; parts: Array<{ value: string; team: number }> } | undefined }) {
+export function ReportNav({ focus, score, initialSection }: {
+  focus?: { name: string; clear: () => void } | undefined;
+  score?: { map: string; parts: Array<{ value: string; team: number }> } | undefined;
+  initialSection?: typeof sections[number] | undefined;
+}) {
   const { t } = useTranslation('match');
   const [active, setActive] = useState<string>('scoreboard');
   const [docked, setDocked] = useState(false);
@@ -41,10 +56,13 @@ export function ReportNav({ focus, score }: { focus?: { name: string; clear: () 
   const navRef = useRef<HTMLElement>(null);
   // Zero-height marker at the nav's place in the flow: tells when the nav has left it and is sticking.
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const initialSectionRef = useRef(initialSection);
 
   useEffect(() => {
     const requested = demoBuild ? '' : window.location.hash.slice(1);
-    if (sections.some((id) => id === requested)) document.getElementById(requested)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const landing = sections.find(id => id === requested) ?? initialSectionRef.current;
+    const section = landing && document.getElementById(landing);
+    if (section) scrollToSection(section, 'instant');
     const visible = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

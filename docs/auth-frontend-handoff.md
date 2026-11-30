@@ -1,6 +1,6 @@
 # Frontend handoff for Auth
 
-Use the same browser origin for Web and the Auth API. The default Docker dev stack includes Auth at `http://127.0.0.1:5173`. Use relative paths and the [auth@1 schemas](../packages/contracts/src/auth.ts). Core and Profiles calls keep their existing public behavior.
+Use the same browser origin for Web and the Auth API. The default Docker dev stack includes Auth at `http://127.0.0.1:5173`. A LAN start uses the exact LAN origin configured by the launcher. Its refresh calls keep the existing cookie, which lets browsers without Web Locks restore the session. Use relative paths and the [auth@1 schemas](../packages/contracts/src/auth.ts). Core and Profiles calls keep their existing public behavior.
 
 ## Session flow
 

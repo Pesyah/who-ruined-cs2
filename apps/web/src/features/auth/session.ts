@@ -92,12 +92,14 @@ export class AuthSession {
         this.update({ state: 'GUEST', user: null, error: null });
         return;
       }
-      // Keep the marker if a request can have consumed the cookie without a response.
-      this.coordination.setGuard('uncertain');
+      const rotates = this.coordination.rotatesRefresh();
+      // A rotating request can consume the cookie without a response.
+      if (rotates) this.coordination.setGuard('uncertain');
       let issued: AuthTokensDto;
       try {
         issued = await this.api.refresh();
       } catch (error) {
+        if (!rotates && (generation !== this.generation || this.coordination.guard() !== 'ready')) return;
         if (error instanceof ApiClientError && error.status === 401) {
           this.coordination.setGuard('guest');
           this.coordination.notify('logout');
@@ -108,11 +110,11 @@ export class AuthSession {
           }
           return;
         }
-        if (rejectedBeforeRotation(error)) this.coordination.setGuard('ready');
+        if (rotates && rejectedBeforeRotation(error)) this.coordination.setGuard('ready');
         throw error;
       }
-      this.coordination.setGuard('ready');
-      if (generation === this.generation) this.accept(issued);
+      if (rotates) this.coordination.setGuard('ready');
+      if (generation === this.generation && (rotates || this.coordination.guard() === 'ready')) this.accept(issued);
     }).catch((error: unknown) => {
       if (generation === this.generation) {
         this.clear();

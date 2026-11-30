@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import type { MatchData } from '@who-ruined/contracts';
 import { ApiClientError } from '../../shared/api/transport.js';
 import { getReplayMetadata, getReplayRound } from './api.js';
 
@@ -12,26 +11,26 @@ function retryReplay(count: number, error: unknown): boolean {
   return !(error instanceof ApiClientError && [404, 409, 422].includes(error.status)) && count < 1;
 }
 
-export function useReplayMetadata(match: MatchData | undefined) {
+export function useReplayMetadata(matchId: string | undefined) {
   return useQuery({
-    queryKey: replayKeys.metadata(match?.matchId),
-    enabled: !!match,
+    queryKey: replayKeys.metadata(matchId),
+    enabled: !!matchId,
     queryFn: ({ signal }) => {
-      if (!match) throw new Error('A match is required');
-      return getReplayMetadata(match.matchId, signal);
+      if (!matchId) throw new Error('A match is required');
+      return getReplayMetadata(matchId, signal);
     },
     staleTime: 5 * 60_000,
     retry: retryReplay,
   });
 }
 
-export function useReplayRound(match: MatchData | undefined, roundId: string | null) {
+export function useReplayRound(matchId: string | undefined, roundId: string | null) {
   return useQuery({
-    queryKey: replayKeys.round(match?.matchId, roundId),
-    enabled: !!match && !!roundId,
+    queryKey: replayKeys.round(matchId, roundId),
+    enabled: !!matchId && !!roundId,
     queryFn: ({ signal }) => {
-      if (!match || !roundId) throw new Error('A match and round are required');
-      return getReplayRound(match.matchId, roundId, signal);
+      if (!matchId || !roundId) throw new Error('A match and round are required');
+      return getReplayRound(matchId, roundId, signal);
     },
     staleTime: 5 * 60_000,
     gcTime: 15 * 60_000,

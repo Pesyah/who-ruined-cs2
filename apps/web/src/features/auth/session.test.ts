@@ -15,6 +15,7 @@ function browser(canRefresh = true) {
     let own: ((event: SessionEvent) => void) | null = null;
     return {
       canRefresh: () => canRefresh,
+      rotatesRefresh: () => true,
       exclusive<T>(task: () => Promise<T>) {
         const result = queue.then(task);
         queue = result.then(() => undefined, () => undefined);

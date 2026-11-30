@@ -49,6 +49,7 @@ Thin pages compose capabilities:
 | `/analyze` | demo upload and recent matches |
 | `/jobs/:jobId` | queued/processing/completed job |
 | `/matches/:matchId` | match report, rating and replay |
+| `/matches/:matchId/replay` | public full 2D viewer with direct round, tick and player links |
 | `/matches/:matchId/players/:playerId` | player report and explanation |
 | `/players/:steamId` | persistent player profile and paginated match history |
 | `/register` | account creation with an optional manual SteamID64 and immediate sign-in |
@@ -84,7 +85,9 @@ The match report lists persisted EVP awards. The player radar displays seven of 
 
 `match-replay` loads replay metadata first and the selected round separately. Playback/interpolation/geometry are UI concerns; event and position facts come from the versioned replay DTO.
 
-Playback starts paused. After an explicit Play action, position interpolation and short aim transitions remain enabled even with `prefers-reduced-motion`: they convey replay movement, rather than decorative animation. Missing samples and large gaps are not interpolated. Hovering a visible player marker shows its nickname; keyboard users can highlight the player through the roster or player selector.
+Playback starts paused. Position interpolation and short aim transitions remain enabled with `prefers-reduced-motion` because they convey replay movement. A player appears only once their first recorded position is reached. Hovering a visible marker shows its nickname. Clicking the marker or using the roster or player selector highlights that player.
+
+In the full viewer, Space toggles playback and Left/Right seek by five seconds when focus is outside interactive controls. The kill feed is rebuilt from the selected round's stored events and the current playback tick. Optional event times start at zero for each round. Reduced-motion mode suppresses decorative feed animation. The compact replay stays available in round details and important moments.
 
 The client requests replay metadata version 2, loads the selected map's real radar image, and offers altitude layers when supplied. Failed image loads have a retry action; no player markers are shown over an absent or invented map. See [map assets, updates and Workshop extension](replay-maps.md) for the catalogue workflow and version limitations.
 

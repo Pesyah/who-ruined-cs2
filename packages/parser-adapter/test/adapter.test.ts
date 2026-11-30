@@ -319,8 +319,39 @@ describe("parser boundary", () => {
       tickRate: 64, sampleRateHz: 4,
       rounds: [{ id: 'round_1', ordinal: 1, startTick: 100, freezeEndTick: 110, endTick: 140 }]
     }, parser);
-    expect(requestedProps).toEqual(['X','Y','Z','yaw','pitch','steamid','is_alive']);
+    expect(requestedProps).toEqual(['X', 'Y', 'Z', 'yaw', 'pitch', 'steamid', 'is_alive', 'health', 'inventory', 'active_weapon_name']);
     expect(requestedTicks).toEqual([100, 110, 116, 132, 140]);
     expect(snapshot.rows[0]).toMatchObject({ X: -10, Y: 20, is_alive: true });
+  });
+
+  it('keeps only measured projectile paths and pairs grenade lifetimes by entity and owner', () => {
+    const point = (tick: number, x: number) => ({ tick, x, y: 20, z: 4 });
+    const starts = point(110, 10);
+    const parser: DemoParserPort = {
+      parseHeader: () => ({}), parsePlayerInfo: () => [],
+      listGameEvents: () => ['smokegrenade_detonate', 'smokegrenade_expired', 'decoy_started', 'decoy_detonate'],
+      parseTicks: () => [{ ...starts, health: 50, inventory: ['AK-47', 'Flashbang'], active_weapon_name: 'AK-47' }],
+      parseEvents: () => [
+        { ...starts, event_name: 'smokegrenade_detonate', entityid: 7, user_steamid: 'p1' },
+        { ...point(210, 10), event_name: 'smokegrenade_expired', entityid: 7, user_steamid: 'p1' },
+        { ...starts, event_name: 'decoy_started', entityid: 3, user_steamid: 'p1' },
+        { ...point(140, 10), event_name: 'decoy_detonate', entityid: 3, user_steamid: 'p2' },
+      ],
+      parseGrenades: (_path, _extra, includeCarried) => {
+        expect(includeCarried).toBe(false);
+        return [point(111, 11), point(108, 4), point(110, 10), point(106, 0)].map(row => ({
+          ...row, grenade_type: 'CSmokeGrenadeProjectile', grenade_entity_id: 7,
+        }));
+      },
+    };
+    const snapshot = parseDemoReplaySnapshot('synthetic.dem', {
+      tickRate: 64, sampleRateHz: 4,
+      rounds: [{ id: 'synthetic-round', ordinal: 1, startTick: 100, freezeEndTick: 105, endTick: 250 }],
+    }, parser);
+    expect(snapshot.rows[0]).toMatchObject({ health: 50, inventory: ['AK-47', 'Flashbang'], active_weapon_name: 'AK-47' });
+    expect(snapshot.grenades).toEqual({
+      flights: [{ kind: 'SMOKE', points: [[106, 0, 20, 4], [110, 10, 20, 4]] }],
+      effects: [{ kind: 'SMOKE', start: [110, 10, 20, 4], endTick: 210 }],
+    });
   });
 });

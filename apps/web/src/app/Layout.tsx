@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { brand } from '../brand.js';
@@ -13,6 +13,21 @@ import { AuthNavigation } from '../features/auth/index.js';
 export function Layout() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
+  const landing = location.pathname === '/';
+  const headerRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const updateHeight = () => root.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header, { box: 'border-box' });
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--site-header-height');
+    };
+  }, [landing]);
   useEffect(() => {
     document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
     document.documentElement.dir = i18n.dir();
@@ -24,14 +39,13 @@ export function Layout() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [location.pathname]);
 
-  const landing = location.pathname === '/';
   const report = location.pathname.startsWith('/matches/');
   const workspace = location.pathname === '/analyze';
   const fallback = location.pathname.startsWith('/jobs/') ? <JobSkeleton/> : location.pathname.startsWith('/matches/') ? <ReportSkeleton kind={location.pathname.includes('/players/') ? 'player' : 'match'}/> : <LoadingState/>;
   return <div className={`app-shell ${landing ? 'is-landing' : ''} ${report ? 'is-report' : ''} ${workspace ? 'is-workspace' : ''}`}>
     <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus(); }}>{t('skip-content', 'Skip to content')}</a>
     {!landing && !report && !workspace && <AsciiField quiet className="ascii-backdrop"/>}
-    {!landing && <header className="site-header"><div className="container header-inner">
+    {!landing && <header ref={headerRef} className="site-header"><div className="container header-inner">
       <Link to="/" className="brand" aria-label={brand.name}><span className="brand-mark"><Icon name="crosshair" size={23}/></span><span>{brand.shortName}<b>{brand.suffix}</b></span></Link>
       <nav aria-label={t('navigation', 'Main navigation')}>
         <NavLink to="/analyze">{t('nav-analyze', 'Analyze a match')}</NavLink>

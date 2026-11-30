@@ -5,13 +5,16 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { NextFunction, Request, Response } from 'express';
 import { PrismaClient } from '../generated/client/index.js';
-import { AuthController, AuthExceptions, authHttpConfig } from './http.js';
+import { AuthController, AuthExceptions, authHttpConfig, authLoopback } from './http.js';
 import { loadSigningKeys, readAuthConfig } from './runtime.js';
 import { AuthService } from './service.js';
 
 const runtime = readAuthConfig(process.env);
 const db = new PrismaClient();
 const auth = await AuthService.create(db, runtime, await loadSigningKeys(runtime.keyFile));
+const loopbackConfig = runtime.lan && process.env.AUTH_LOOPBACK_ORIGIN
+  ? readAuthConfig({ ...process.env, AUTH_MODE: 'local-dev', AUTH_ORIGIN: process.env.AUTH_LOOPBACK_ORIGIN })
+  : null;
 let pruning: Promise<void> | undefined;
 const clock = setInterval(() => {
   pruning ??= auth.prune().catch(() => { console.warn('AUTH_PRUNE_RETRY'); }).finally(() => { pruning = undefined; });
@@ -29,6 +32,7 @@ class Shutdown implements OnApplicationShutdown {
 @Module({
   controllers: [AuthController],
   providers: [Shutdown, { provide: authHttpConfig, useValue: runtime },
+    ...(loopbackConfig ? [{ provide: authLoopback, useValue: { config: loopbackConfig, auth: auth.forLoopback(loopbackConfig) } }] : []),
     { provide: PrismaClient, useValue: db }, { provide: AuthService, useValue: auth }],
 })
 class AuthModule {}

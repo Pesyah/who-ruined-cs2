@@ -1,0 +1,68 @@
+import type { MatchData, MatchEvent, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact } from '@who-ruined/contracts';
+import { isOnRadarLayer, worldToRadar } from './geometry.js';
+import { countReplayEventsAtTick, eventFitsRound, visibleReplayRange } from './playback.js';
+
+export const tacticalAppearance = {
+  FLASH_DETONATE: { glyph: '✦', color: '--text' },
+  HE_DETONATE: { glyph: '✷', color: '--warning' },
+  SMOKE_DETONATE: { glyph: '≈', color: '--text-2' },
+  INFERNO_START: { glyph: '▲', color: '--team-b' },
+  INFERNO_EXPIRE: { glyph: '▽', color: '--muted' },
+  BOMB_EXPLODED: { glyph: '×', color: '--danger' },
+} as const;
+
+export type TacticalKind = keyof typeof tacticalAppearance;
+type WorldPoint = { x: number; y: number; z: number | null };
+export type TacticalEvent = { id: string; kind: TacticalKind; tick: number; position: WorldPoint | null };
+export type TacticalMark = { kind: TacticalKind; tick: number; point: { x: number; y: number } };
+
+function isTacticalKind(kind: string): kind is TacticalKind {
+  return Object.hasOwn(tacticalAppearance, kind);
+}
+
+function coordinate(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchEvent[] {
+  if (!match || match.matchId !== replay.binding.matchId || match.fileSha256 !== replay.binding.fileSha256 || match.tickRate !== replay.tickRate) return [];
+  const round = match.rounds.find(item => item.id === replay.round.id);
+  if (!round || round.startTick !== replay.round.startTick || round.endTick !== replay.round.endTick
+    || round.freezeEndTick !== replay.round.freezeEndTick) return [];
+  const range = visibleReplayRange(replay.round);
+  const seen = new Set<string>();
+  const events: MatchEvent[] = [];
+  for (const event of match.events) {
+    if (event.roundId !== round.id || !eventFitsRound(event.tick, range) || seen.has(event.id)) continue;
+    // Older reports may omit phase metadata. In that case require a recorded freeze boundary.
+    const phase = event.context?.phase;
+    if (event.attrs.excludedFromLiveFeatures === true || (phase ? phase !== 'LIVE' : range.startTick !== round.freezeEndTick)) continue;
+    seen.add(event.id);
+    events.push(event);
+  }
+  return events.sort((a, b) => a.tick - b.tick);
+}
+
+export function roundTacticalEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): TacticalEvent[] {
+  return boundReplayEvents(match, replay).flatMap(event => {
+    if (!isTacticalKind(event.kind)) return [];
+    const x = coordinate(event.attrs.x);
+    const y = coordinate(event.attrs.y);
+    return [{ id: event.id, tick: event.tick, kind: event.kind, position: x === null || y === null ? null : { x, y, z: coordinate(event.attrs.z) } }];
+  });
+}
+
+export function activeTacticalEvents(events: readonly TacticalEvent[], tick: number, tickRate: number): TacticalEvent[] {
+  // This is a presentation window for the recorded moment, independent of the effect's duration.
+  const from = countReplayEventsAtTick(events, tick - 1.25 * tickRate);
+  return events.slice(from, countReplayEventsAtTick(events, tick));
+}
+
+export function tacticalMarks(events: readonly TacticalEvent[], calibration: ReplayRadarCalibration, layer: ReplayRadarLayer): TacticalMark[] {
+  return events.flatMap(({ kind, position, tick }) => {
+    if (!position || !isOnRadarLayer(position.z, layer, calibration.layers.length > 1)) return [];
+    const point = worldToRadar(calibration, position.x, position.y);
+    return point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1 ? [{ kind, tick, point }] : [];
+  });
+}
+

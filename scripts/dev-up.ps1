@@ -14,7 +14,8 @@ param(
   [ValidatePattern('^[a-z0-9][a-z0-9_-]*$')]
   [string]$ProjectName = 'wrc-local-dev',
   [switch]$WithoutProfiles,
-  [switch]$WithoutAuth
+  [switch]$WithoutAuth,
+  [string]$LanAuthOrigin
 )
 
 $ErrorActionPreference = 'Stop'
@@ -97,8 +98,16 @@ if ($startProfiles) {
 if ($startAuth) {
   $authRoot = Join-Path $devRoot 'auth'
   New-Item -ItemType Directory -Force -Path $authRoot | Out-Null
-  $env:AUTH_MODE = 'local-dev'
-  $env:AUTH_ORIGIN = "http://127.0.0.1:$WebPort"
+  $loopbackAuthOrigin = if ($WebPort -eq 80) { 'http://127.0.0.1' } else { "http://127.0.0.1:$WebPort" }
+  if ($LanAuthOrigin) {
+    $env:AUTH_MODE = 'lan-dev'
+    $env:AUTH_ORIGIN = $LanAuthOrigin
+    $env:AUTH_LOOPBACK_ORIGIN = $loopbackAuthOrigin
+  } else {
+    $env:AUTH_MODE = 'local-dev'
+    $env:AUTH_ORIGIN = $loopbackAuthOrigin
+    $env:AUTH_LOOPBACK_ORIGIN = $null
+  }
   $env:AUTH_DB_ADMIN_PASSWORD = Get-DevSecret (Join-Path $authRoot 'postgres-admin.txt')
   $env:AUTH_DB_PASSWORD = Get-DevSecret (Join-Path $authRoot 'postgres-auth.txt')
   foreach ($authSecret in @($env:AUTH_DB_ADMIN_PASSWORD, $env:AUTH_DB_PASSWORD)) {
@@ -155,4 +164,5 @@ if (-not $CoreOnly) {
 Write-Host "Core diagnostics: http://127.0.0.1:$ApiPort/api/v1/health (Swagger: /api/docs)"
 Write-Host "PostgreSQL (native clients only): 127.0.0.1:$PostgresPort"
 if ($startProfiles) { Write-Host "Profiles diagnostics: http://127.0.0.1:$ProfilesPort/api/v1/ready" }
-if ($startAuth) { Write-Host "Auth: http://127.0.0.1:$WebPort/api/v1/auth (Gateway only)" }
+if ($startAuth) { Write-Host "Auth: $env:AUTH_ORIGIN/api/v1/auth (Gateway only)" }
+if ($startAuth -and $env:AUTH_LOOPBACK_ORIGIN) { Write-Host "Local Auth: $env:AUTH_LOOPBACK_ORIGIN/api/v1/auth (Gateway only)" }

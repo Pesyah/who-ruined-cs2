@@ -1,0 +1,36 @@
+Who Ruined CS2 replay equipment icons
+
+Available on https://game-icons.net under Creative Commons Attribution 3.0 Unported.
+License: https://creativecommons.org/licenses/by/3.0/
+Source archive: https://github.com/game-icons/icons/tree/82d948812bfe3f269ef8f731dcdb07b08160edc4
+Modifications: background removed, scaled and monochrome in the replay viewer.
+
+Icon authors: Skoll, Sbed, John Colburn, Delapouite, Lorc, DarkZaitzev, John Redman.
+
+https://game-icons.net/1x1/skoll/ak47.html
+https://game-icons.net/1x1/sbed/rifle.html
+https://game-icons.net/1x1/skoll/famas.html
+https://game-icons.net/1x1/skoll/winchester-rifle.html
+https://game-icons.net/1x1/skoll/glock.html
+https://game-icons.net/1x1/john-colburn/pistol-gun.html
+https://game-icons.net/1x1/delapouite/silenced.html
+https://game-icons.net/1x1/skoll/desert-eagle.html
+https://game-icons.net/1x1/skoll/revolver.html
+https://game-icons.net/1x1/skoll/tec-9.html
+https://game-icons.net/1x1/skoll/mac-10.html
+https://game-icons.net/1x1/skoll/mp5.html
+https://game-icons.net/1x1/skoll/p90.html
+https://game-icons.net/1x1/sbed/shotgun.html
+https://game-icons.net/1x1/skoll/machine-gun.html
+https://game-icons.net/1x1/skoll/bowie-knife.html
+https://game-icons.net/1x1/lorc/flash-grenade.html
+https://game-icons.net/1x1/lorc/grenade.html
+https://game-icons.net/1x1/darkzaitzev/smoke-bomb.html
+https://game-icons.net/1x1/lorc/molotov.html
+https://game-icons.net/1x1/delapouite/stun-grenade.html
+https://game-icons.net/1x1/skoll/sound-waves.html
+https://game-icons.net/1x1/lorc/time-bomb.html
+https://game-icons.net/1x1/skoll/laser-burst.html
+https://game-icons.net/1x1/john-redman/scissors.html
+https://game-icons.net/1x1/skoll/kevlar-vest.html
+https://game-icons.net/1x1/sbed/helmet.html

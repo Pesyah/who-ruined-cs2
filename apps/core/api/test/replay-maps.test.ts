@@ -22,7 +22,7 @@ describe('radar catalogue and synthetic stored replay compatibility', () => {
     // Only match() is used by this application use case; no database or demo is opened.
     const stored = { match: vi.fn().mockResolvedValue(match) } as unknown as StoredMatchAccess;
     const readIndex = vi.fn().mockResolvedValue(index), readRound = vi.fn();
-    const queries = new ReplayQueries(stored, { readIndex, readRound });
+    const queries = new ReplayQueries(stored, { readIndex, readRound, readRoundVisuals: vi.fn() });
     const before = JSON.stringify(index);
     expect(await queries.metadata(match.matchId)).toMatchObject({ schemaVersion: 'm4.7-replay-metadata@1', availability: 'UNSUPPORTED_MAP', calibration: null });
     expect(await queries.metadata(match.matchId, 2)).toMatchObject({ schemaVersion: 'm4.7-replay-metadata@2', availability: 'AVAILABLE', calibration: { map: 'de_inferno' } });

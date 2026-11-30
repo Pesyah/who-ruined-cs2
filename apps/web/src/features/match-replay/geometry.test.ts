@@ -59,4 +59,15 @@ describe('synthetic replay presentation math', () => {
     const gap = round([{ tick: 100, states: [[0, 0, 0, 0, 0, 0, true]] }, { tick: 200, states: [[0, 100, 100, 0, 0, 0, true]] }]);
     expect(replayStatesAtTick(gap, 150, true)[0]?.x).toBe(0);
   });
+
+  it('waits until the first real observation before showing a player', () => {
+    const replay = round([
+      { tick: 104, states: [[0, 0, 0, 0, 0, 0, true]] },
+      { tick: 120, states: [[0, 16, 16, 0, 0, 0, true], [1, 90, 90, 0, 0, 0, true]] },
+    ]);
+    expect(replayStatesAtTick(replay, 103.99, true)).toEqual([]);
+    expect(replayStatesAtTick(replay, 119.99, true).map(state => state.playerIndex)).toEqual([0]);
+    expect(replayStatesAtTick(replay, 119, false).map(state => state.playerIndex)).toEqual([0]);
+    expect(replayStatesAtTick(replay, 120, true)[1]).toMatchObject({ playerIndex: 1, x: 90, y: 90 });
+  });
 });

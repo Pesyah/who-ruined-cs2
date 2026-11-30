@@ -1,0 +1,138 @@
+import { describe, expect, it } from 'vitest';
+import type { MatchData, MatchEvent, ReplayRadarCalibration, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
+import { activeTacticalEvents, roundTacticalEvents, tacticalAppearance, tacticalMarks } from './tactical-events.js';
+import { flightTrailAt, projectGrenadeVisuals, replayPlayerEvidence } from './visual-evidence.js';
+import { replayEquipmentItems } from './equipment-icons.js';
+
+const replay: ReplayRoundArtifact = {
+  schemaVersion: 'm4.7-replay-round@1',
+  binding: { matchId: 'synthetic', fileSha256: 'a'.repeat(64), parserVersion: 'synthetic', normalizerVersion: 'synthetic' },
+  round: { id: 'synthetic-round', ordinal: 1, startTick: 100, freezeEndTick: 200, endTick: 700 },
+  tickRate: 64, sampleRateHz: 4, coverage: 'COMPLETE', frames: [], events: [], warnings: [],
+};
+
+function event(id: string, fields: Partial<MatchEvent> = {}): MatchEvent {
+  return {
+    id, kind: 'HE_DETONATE', roundId: replay.round.id, tick: 260, actorId: null, targetId: null, assisterId: null,
+    attrs: { x: 512, y: 512, z: 5 },
+    context: {
+      phase: 'LIVE', actorTeamId: null, targetTeamId: null, actorSide: null, targetSide: null, aliveByTeamId: null,
+      secondsFromFreezeEnd: null, bombState: null, actorEquipmentValue: null, actorMoney: null,
+    },
+    source: { eventName: 'synthetic', rowIndex: 1 }, ...fields,
+  };
+}
+
+function match(events: MatchEvent[]): MatchData {
+  return {
+    schemaVersion: '1', matchId: replay.binding.matchId, fileSha256: replay.binding.fileSha256,
+    map: 'de_vertigo', tickRate: replay.tickRate, teams: [], players: [], quality: 'VALID', qualityIssues: [],
+    provenance: { parser: 'synthetic', parserVersion: 'synthetic', normalizedAt: '2026-01-01T00:00:00.000Z' },
+    rounds: [{ ...replay.round, winnerTeamId: null, winnerSide: null, sideByTeamId: {}, scoreBefore: {}, scoreAfter: {}, isValid: true, issues: [] }],
+    events,
+  };
+}
+
+const upper = { id: 'default', minZ: 0, maxZ: 200, imageUrl: '/synthetic.png' };
+const lower = { ...upper, id: 'lower', minZ: -200, maxZ: 0 };
+const calibration: ReplayRadarCalibration = {
+  id: 'synthetic', map: 'de_vertigo', imageWidth: 1024, imageHeight: 1024, posX: 0, posY: 1024,
+  scale: 1, rotate: 0, source: 'VALVE_OVERVIEW_METADATA', sourceVersion: 'synthetic',
+  imageUrl: upper.imageUrl, layers: [upper, lower],
+};
+
+describe('synthetic tactical replay events', () => {
+  it.each(Object.keys(tacticalAppearance))('shows %s only after its tick and supports backward and repeated seek', kind => {
+    const events = roundTacticalEvents(match([event(kind, { kind })]), replay);
+    expect(activeTacticalEvents(events, 259.99, 64)).toEqual([]);
+    expect(activeTacticalEvents(events, 260, 64)).toMatchObject([{ id: kind, tick: 260 }]);
+    expect(activeTacticalEvents(events, 260, 64)).toEqual(events);
+    expect(activeTacticalEvents(events, 340, 64)).toEqual([]);
+    expect(activeTacticalEvents(events, 259, 64)).toEqual([]);
+    expect(activeTacticalEvents(events, 260, 64)).toEqual(events);
+  });
+
+  it('binds the report, phase and tick to this replay round and filters out non-tactical events and duplicate IDs', () => {
+    const source = match([
+      event('late', { tick: 520 }),
+      event('first'), event('first'),
+      event('other-round', { roundId: 'other-round' }),
+      event('freeze-time', { tick: 150 }),
+      event('after-end', { tick: 701 }),
+      event('wrong-phase', { context: { ...event('base').context!, phase: 'POST_ROUND' } }),
+      event('excluded', { attrs: { excludedFromLiveFeatures: true } }),
+      event('kill', { kind: 'PLAYER_DEATH' }),
+      event('plant', { kind: 'BOMB_PLANTED' }),
+    ]);
+    expect(roundTacticalEvents(source, replay).map(e => e.id)).toEqual(['first', 'late']);
+    expect(roundTacticalEvents(undefined, replay)).toEqual([]);
+    expect(roundTacticalEvents({ ...source, matchId: 'other' }, replay)).toEqual([]);
+    expect(roundTacticalEvents({ ...source, fileSha256: 'b'.repeat(64) }, replay)).toEqual([]);
+    expect(roundTacticalEvents({ ...source, tickRate: 128 }, replay)).toEqual([]);
+    expect(roundTacticalEvents(source, { ...replay, round: { ...replay.round, endTick: 701 } })).toEqual([]);
+  });
+
+  it('keeps missing or invalid coordinates as text facts and projects only onto a verified floor', () => {
+    const events = roundTacticalEvents(match([
+      event('upper'),
+      event('missing-height', { attrs: { x: 512, y: 512 } }),
+      event('off-map', { attrs: { x: 4000, y: 512, z: 5 } }),
+      event('bad-coordinate', { attrs: { x: '512', y: Infinity, z: 5 } }),
+      event('bomb', { kind: 'BOMB_EXPLODED', attrs: {} }),
+    ]), replay);
+    expect(events).toHaveLength(5);
+    expect(events[3]?.position).toBeNull();
+    expect(events[4]?.position).toBeNull();
+    expect(tacticalMarks(events, calibration, lower)).toEqual([]);
+    expect(tacticalMarks(events, calibration, upper)).toEqual([{ kind: 'HE_DETONATE', point: { x: 0.5, y: 0.5 }, tick: 260 }]);
+    expect(tacticalMarks(events, { ...calibration, layers: [upper] }, upper)).toHaveLength(2);
+  });
+
+  it('seeks without looking ahead and preserves unknown HP, confirmed zero and exact flash duration', () => {
+    const players = [{ id: 'p1', displayName: 'Synthetic player', teamId: 'roster-one' }];
+    const evidence = replayPlayerEvidence(match([
+      event('hit', { tick: 265, kind: 'PLAYER_HURT', targetId: 'p1', attrs: { healthAfter: 50 } }),
+      event('flash', { tick: 265, kind: 'PLAYER_BLIND', targetId: 'p1', attrs: { blindDuration: 2 } }),
+      event('other-player', { tick: 266, kind: 'PLAYER_BLIND', targetId: 'p2', attrs: { blindDuration: 7 } }),
+      event('unknown-blind', { tick: 268, kind: 'PLAYER_BLIND', targetId: 'p1', attrs: { blindDuration: null } }),
+    ]), replay, players, { loadouts: [[260, 0, null, null, null], [280, 0, 0, ['AK-47'], 'AK-47']], effects: [], flights: [] });
+    expect(evidence.playerAt(0, 264)).toEqual({ hp: null, inventory: null, active: null, blindRatio: 0 });
+    expect(evidence.playerAt(0, 265)).toMatchObject({ hp: 50, blindRatio: 1 });
+    expect(evidence.playerAt(0, 280)).toMatchObject({ hp: 0, active: 'AK-47' });
+    expect(evidence.playerAt(0, 329)).toMatchObject({ hp: null, active: null, blindRatio: .5 });
+    expect(evidence.playerAt(0, 393).blindRatio).toBe(0);
+    expect(evidence.playerAt(0, 264).hp).toBeNull();
+  });
+
+  it('keeps each measured trail segment for three replay seconds without bridging floors', () => {
+    const flights: ReplayRoundVisuals['flights'] = [{ kind: 'FLASH', points: [
+      [260, 512, 512, 10], [264, 520, 512, 12], [268, 530, 512, -3], [272, 540, 512, 8],
+    ] }];
+    const [flight] = projectGrenadeVisuals(flights, [], calibration, upper).flights;
+    expect(flightTrailAt(flight!, 263, 64)).toEqual([]);
+    expect(flightTrailAt(flight!, 264, 64)).toMatchObject([{ alpha: 1 }]);
+    expect(flightTrailAt(flight!, 360, 64)).toMatchObject([{ alpha: .5 }]);
+    expect(flightTrailAt(flight!, 456, 64)).toEqual([]);
+  });
+
+  it('shows one active silhouette and retains distinct carried items and duplicate grenades', () => {
+    expect(replayEquipmentItems({
+      active: 'weapon_glock',
+      inventory: ['Glock-18', 'Flashbang', 'Flashbang', 'Knife', 'unknown'],
+    })).toEqual([
+      { icon: 'glock', active: true }, { icon: 'flash', active: false },
+      { icon: 'flash', active: false }, { icon: 'knife', active: false },
+    ]);
+    expect(replayEquipmentItems({ active: null, inventory: ['Smoke Grenade'] })).toEqual([{ icon: 'smoke', active: false }]);
+  });
+
+  it('shows legacy inventory only on its recorded freeze-end tick', () => {
+    const players = [{ id: 'p1', displayName: 'Synthetic player', teamId: 'roster-one' }];
+    const freeze = event('freeze', { kind: 'ECONOMY_SNAPSHOT', tick: 200, actorId: 'p1', attrs: { inventory: ['USP-S'] } });
+    const evidence = replayPlayerEvidence(match([freeze]), replay, players, null);
+    expect(evidence.playerAt(0, 200)).toMatchObject({ inventory: ['USP-S'], active: null });
+    expect(evidence.playerAt(0, 200.1).inventory).toBeNull();
+    const conflicting = replayPlayerEvidence(match([freeze, { ...freeze, id: 'conflict', attrs: { inventory: ['AWP'] } }]), replay, players, null);
+    expect(conflicting.playerAt(0, 200).inventory).toBeNull();
+  });
+});

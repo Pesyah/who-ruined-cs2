@@ -13,6 +13,7 @@ export interface DemoParserPort {
   listGameEvents(path: string): unknown;
   parseEvents(path: string, eventNames: string[], extraPlayer?: string[] | null, extraOther?: string[] | null): unknown;
   parseTicks(path: string, wantedProps: string[], wantedTicks?: number[] | null): unknown;
+  parseGrenades?(path: string, extra?: string[] | null, includeCarried?: boolean | null): unknown;
 }
 
 export const rowsSchema = z.array(z.record(z.string(), z.unknown()));
