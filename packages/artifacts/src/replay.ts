@@ -1,8 +1,11 @@
 import {
   replayIndexArtifactSchema,
   replayRoundArtifactSchema,
+  replayVisualsArtifactSchema,
+  replayVisualsPayloadSchema,
   type ReplayIndexArtifact,
   type ReplayRoundArtifact,
+  type ReplayRoundVisuals,
 } from '@who-ruined/contracts';
 import { sha256Bytes } from './canonical.js';
 import { ArtifactError } from './errors.js';
@@ -28,6 +31,38 @@ export function replayIndexRelative(matchId: string, fileSha256: string): string
 
 export function replayRoundRelative(matchId: string, fileSha256: string, roundId: string): string {
   return replayRootRelative(matchId, fileSha256) + '/rounds/' + roundId + '.m4.7-replay-round@1.json.gz';
+}
+
+export function replayVisualsRelative(matchId: string, fileSha256: string, roundId: string): string {
+  return replayRootRelative(matchId, fileSha256) + '/rounds/' + roundId + '.replay-visuals@1.json.gz';
+}
+
+export function createReplayVisualsArtifact(baseRoundSha256: string, visuals: ReplayRoundVisuals) {
+  const payload = replayVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@1', baseRoundSha256, visuals });
+  return { ...payload, fingerprint: sha256Bytes(JSON.stringify(payload)) };
+}
+
+export function parseReplayVisualsArtifact(value: unknown, baseRoundSha256: string, round: ReplayRoundArtifact, playerCount: number): ReplayRoundVisuals {
+  const parsed = replayVisualsArtifactSchema.safeParse(value);
+  if (!parsed.success) throw new ArtifactError('SCHEMA_MISMATCH');
+  const { fingerprint, ...payload } = parsed.data;
+  if (payload.baseRoundSha256 !== baseRoundSha256) throw new ArtifactError('BINDING_MISMATCH');
+  const { visuals } = payload;
+  const samples = new Map(round.frames.map(frame => [frame.tick, new Set(frame.states.map(state => state[0]))]));
+  const loadouts = new Set<string>();
+  const withinRound = (tick: number) => tick >= round.round.startTick && tick <= round.round.endTick;
+  if (sha256Bytes(JSON.stringify(payload)) !== fingerprint
+    || visuals.loadouts.some(([tick, index]) => {
+      const key = tick + ':' + index;
+      if (index >= playerCount || !samples.get(tick)?.has(index) || loadouts.has(key)) return true;
+      loadouts.add(key);
+      return false;
+    })
+    || visuals.flights.some(({ points }) => points.some(([tick], i) => !withinRound(tick) || (i > 0 && tick <= points[i - 1]![0])))
+    || visuals.effects.some(({ start, endTick }) => !withinRound(start[0]) || !withinRound(endTick) || start[0] >= endTick)) {
+    throw new ArtifactError('INTEGRITY_MISMATCH');
+  }
+  return visuals;
 }
 
 export function replayIndexFingerprint(index: Omit<ReplayIndexArtifact, 'fingerprint'>): string {

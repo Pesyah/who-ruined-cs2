@@ -197,6 +197,7 @@ services:
     environment:
       AUTH_DATABASE_URL: postgresql://wrc_auth:${AUTH_DB_PASSWORD:-}@auth-postgres:5432/who_ruined_auth?schema=public&connection_limit=4&pool_timeout=4
       AUTH_ORIGIN: ${AUTH_ORIGIN:-}
+      AUTH_LOOPBACK_ORIGIN: ${AUTH_LOOPBACK_ORIGIN:-}
       AUTH_MODE: ${AUTH_MODE:-production}
       AUTH_BIND_HOST: 0.0.0.0
       AUTH_PORT: 3002

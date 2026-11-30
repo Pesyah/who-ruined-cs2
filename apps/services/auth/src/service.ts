@@ -37,18 +37,22 @@ async function countAttempt(tx: Prisma.TransactionClient, key: string) {
 }
 
 export class AuthService {
-  private argonInUse = 0;
   private readonly issuer: string;
 
   private constructor(
     private readonly db: PrismaClient, private readonly config: AuthConfig, private readonly keys: Keys,
     private readonly kid: string, private readonly dummyHash: string, private readonly now: () => Date,
+    private readonly argon = { inUse: 0 },
   ) {
     this.issuer = new URL('/api/v1/auth', config.origin).href;
   }
 
   static async create(db: PrismaClient, config: AuthConfig, keys: Keys, now = () => new Date()): Promise<AuthService> {
     return new AuthService(db, config, keys, await tokenKeyId(keys.publicKey), await hash(newRefreshToken(), config.passwordCost), now);
+  }
+
+  forLoopback(config: AuthConfig): AuthService {
+    return new AuthService(this.db, config, this.keys, this.kid, this.dummyHash, this.now, this.argon);
   }
 
   async authenticateWithPassword(username: string, password: string, ip: string): Promise<Issued> {
@@ -59,15 +63,15 @@ export class AuthService {
       return account.attempts > this.config.perUsername ? account.retryAfter : null;
     });
     if (limit !== null) throw new AuthFault('RATE_LIMITED', limit);
-    if (this.argonInUse >= this.config.argonSlots) throw new AuthFault('RATE_LIMITED', 1);
-    this.argonInUse++;
+    if (this.argon.inUse >= this.config.argonSlots) throw new AuthFault('RATE_LIMITED', 1);
+    this.argon.inUse++;
     try {
       const credential = await this.db.authPassword.findUnique({ where: { username }, include: { user: true } });
       const valid = await verify(credential?.passwordHash ?? this.dummyHash, password);
       if (!valid || credential?.user.status !== 'ACTIVE') throw new AuthFault('INVALID_CREDENTIALS');
       return await this.issueTokens(credential.userId, credential.passwordHash);
     } finally {
-      this.argonInUse--;
+      this.argon.inUse--;
     }
   }
 
@@ -76,8 +80,8 @@ export class AuthService {
     if (source.attempts > Math.min(registrationsPerIpPerMinute, this.config.perIp)) {
       throw new AuthFault('RATE_LIMITED', source.retryAfter);
     }
-    if (this.argonInUse >= this.config.argonSlots) throw new AuthFault('RATE_LIMITED', 1);
-    this.argonInUse++;
+    if (this.argon.inUse >= this.config.argonSlots) throw new AuthFault('RATE_LIMITED', 1);
+    this.argon.inUse++;
     try {
       const username = authUsernameSchema.parse(input.username);
       const passwordHash = await hash(input.password, this.config.passwordCost);
@@ -100,7 +104,7 @@ export class AuthService {
       }
       throw error;
     } finally {
-      this.argonInUse--;
+      this.argon.inUse--;
     }
   }
 
@@ -127,16 +131,24 @@ export class AuthService {
     return this.mint(tx, user, session, now);
   }
 
+  private refreshDigest(token: string): string {
+    return secretDigest(this.config.lan ? 'lan-dev:' + token : token);
+  }
+
   private async mint(tx: Prisma.TransactionClient, user: User, session: Session, now: Date): Promise<Issued> {
     const refreshToken = newRefreshToken();
-    await tx.authRefreshToken.create({ data: { digest: secretDigest(refreshToken), sessionId: session.id } });
+    await tx.authRefreshToken.create({ data: { digest: this.refreshDigest(refreshToken), sessionId: session.id } });
+    return this.issueAccess(user, session, refreshToken, now);
+  }
+
+  private async issueAccess(user: User, session: Session, refreshToken: string, now: Date): Promise<Issued> {
     const issued = inSeconds(now);
     const expires = Math.min(issued + this.config.accessSeconds, inSeconds(session.expiresAt), inSeconds(session.idleExpiresAt));
     if (expires <= issued) throw new AuthFault('SESSION_EXPIRED');
     const accessToken = await signAccess(this.keys.privateKey, this.issuer, this.kid, user.id, session.id, issued, expires);
     return {
       body: { accessToken, tokenType: 'Bearer', expiresIn: expires - issued, user: publicUser(user) },
-      refreshToken, cookieUntil: session.idleExpiresAt,
+      refreshToken, cookieUntil: this.config.lan ? session.expiresAt : session.idleExpiresAt,
     };
   }
 
@@ -151,7 +163,7 @@ export class AuthService {
 
   async refresh(refreshToken: string): Promise<Issued> {
     const result = await this.db.$transaction(async tx => {
-      const row = await this.lockRefresh(tx, secretDigest(refreshToken));
+      const row = await this.lockRefresh(tx, this.refreshDigest(refreshToken));
       const now = this.now();
       if (!row || row.session.revokedAt || row.session.user.status !== 'ACTIVE') return 'UNAUTHENTICATED' as const;
       if (!usable(row.session, now)) return 'SESSION_EXPIRED' as const;
@@ -159,10 +171,10 @@ export class AuthService {
         await tx.authSession.update({ where: { id: row.sessionId }, data: { revokedAt: now } });
         return 'UNAUTHENTICATED' as const;
       }
-      await tx.authRefreshToken.update({ where: { digest: row.digest }, data: { usedAt: now } });
+      if (!this.config.lan) await tx.authRefreshToken.update({ where: { digest: row.digest }, data: { usedAt: now } });
       const idleExpiresAt = new Date(Math.min(later(now, this.config.idleSeconds).getTime(), row.session.expiresAt.getTime()));
       const renewed = await tx.authSession.update({ where: { id: row.sessionId }, data: { idleExpiresAt } });
-      return this.mint(tx, row.session.user, renewed, now);
+      return this.config.lan ? this.issueAccess(row.session.user, renewed, refreshToken, now) : this.mint(tx, row.session.user, renewed, now);
     });
     if (typeof result === 'string') throw new AuthFault(result);
     return result;
@@ -171,7 +183,7 @@ export class AuthService {
   async logout(refreshToken: string | null): Promise<void> {
     if (!refreshToken) return;
     await this.db.$transaction(async tx => {
-      const row = await this.lockRefresh(tx, secretDigest(refreshToken));
+      const row = await this.lockRefresh(tx, this.refreshDigest(refreshToken));
       if (row && !row.session.revokedAt) {
         await tx.authSession.update({ where: { id: row.sessionId }, data: { revokedAt: this.now() } });
       }

@@ -35,7 +35,7 @@ function interpolateAngle(from: number, to: number, amount: number): number {
 
 export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, interpolate: boolean): PresentedReplayState[] {
   const frames = round.frames;
-  if (frames.length === 0) return [];
+  if (frames.length === 0 || tick < frames[0]!.tick) return [];
   let before = frames[0]!;
   let after = frames.at(-1)!;
   let beforeIndex = 0;
@@ -48,7 +48,7 @@ export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, int
   const afterByPlayer = new Map(after.states.map((state) => [state[0], state]));
   const previous = frames[beforeIndex - 1];
   const previousByPlayer = new Map(previous?.states.map((state) => [state[0], state]) ?? []);
-  const indexes = [...new Set([...beforeByPlayer.keys(), ...afterByPlayer.keys()])].sort((a, b) => a - b);
+  const indexes = [...beforeByPlayer.keys()].sort((a, b) => a - b);
   const nominalGap = round.tickRate / round.sampleRateHz;
   const canInterpolateFrames = interpolate && after.tick > before.tick && after.tick - before.tick <= nominalGap * 2.5;
   const amount = canInterpolateFrames ? Math.max(0, Math.min(1, (tick - before.tick) / (after.tick - before.tick))) : 0;
@@ -56,10 +56,8 @@ export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, int
   const canAnimateAim = interpolate && previous && before.tick > previous.tick && before.tick - previous.tick <= nominalGap * 2.5;
   const aimAmount = canAnimateAim ? Math.max(0, Math.min(1, (tick - before.tick) / Math.min(round.tickRate * AIM_TRANSITION_SECONDS, before.tick - previous.tick))) : 1;
   return indexes.flatMap((playerIndex) => {
-    const prior = beforeByPlayer.get(playerIndex);
+    const prior = beforeByPlayer.get(playerIndex)!;
     const next = afterByPlayer.get(playerIndex);
-    if (!prior && !next) return [];
-    if (!prior) return [asState(next!)];
     const state = asState(prior);
     const previousState = previousByPlayer.get(playerIndex);
     if (aimAmount < 1 && previousState?.[6] && prior[6] && previousState[1] !== null && previousState[2] !== null && prior[1] !== null && prior[2] !== null) {

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReplayIndexArtifact, ReplayRoundArtifact } from '@who-ruined/contracts';
+import { createReplayVisualsArtifact } from '@who-ruined/artifacts';
 
 const readBoundedGzipJson = vi.fn();
 vi.mock('../src/bounded-gzip.js', async (original) => ({
@@ -9,6 +10,7 @@ vi.mock('../src/bounded-gzip.js', async (original) => ({
 }));
 
 const { StoredReplayReader } = await import('../src/infrastructure/stored-replay-reader.js');
+const { BoundedGzipError } = await import('../src/bounded-gzip.js');
 const replay = new StoredReplayReader();
 
 const binding = {
@@ -62,5 +64,18 @@ describe('synthetic replay storage validation', () => {
     await expect(replay.readRound(replayIndex, 'round-2')).rejects.toMatchObject({ code: 'REPLAY_ROUND_NOT_FOUND', status: 404 });
     readBoundedGzipJson.mockReset().mockRejectedValueOnce(new Error('checksum mismatch'));
     await expect(replay.readRound(replayIndex, 'round-1')).rejects.toMatchObject({ code: 'REPLAY_CORRUPT', status: 409 });
+  });
+
+  it('keeps historical rounds playable and ignores a tampered optional visual supplement', async () => {
+    const replayIndex = index();
+    const replayRound = round();
+    const visuals = { loadouts: [[0, 0, 0, null, null] as [number, number, number, null, null]], flights: [], effects: [] };
+    const stored = createReplayVisualsArtifact(replayIndex.rounds[0]!.sha256, visuals);
+    readBoundedGzipJson.mockReset().mockRejectedValueOnce(new BoundedGzipError('MISSING'))
+      .mockResolvedValueOnce(stored)
+      .mockResolvedValueOnce({ ...stored, visuals: { ...visuals, loadouts: [[0, 0, 100, null, null]] } });
+    await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();
+    await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toEqual(visuals);
+    await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();
   });
 });

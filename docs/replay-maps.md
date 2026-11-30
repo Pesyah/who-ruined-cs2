@@ -42,12 +42,62 @@ The checker can run in CI or an owner-managed schedule; automatic activation is 
 
 ## HTTP and artifact compatibility
 
+The public full viewer is at `/matches/:matchId/replay`. A link can include
+`?round=ROUND_ID&tick=TICK&player=PLAYER_ID`. It validates the round and player
+against replay metadata and the requested tick against the loaded round.
+Both viewers start at the recorded freeze end when it lies inside the round.
+They use the original round start when the freeze boundary is absent or invalid.
+Valid event links start up to five seconds before the supplied tick, bounded by
+the visible start. The report keeps the compact viewer and its full-viewer links.
+
+The kill feed uses stored kills, plants and defuses for the selected round.
+It shows as many entries as fit in the space beside the map, with a bounded
+area below the player controls on mobile. New entries push out the oldest
+visible entries. Seeking rebuilds the feed history at the current tick.
+Optional timestamps use the visible start as zero. Only the selected round's
+coordinate artifact is fetched.
+
+The full viewer reads tactical events from the cached normalized match report.
+It checks match ID, file SHA, tick rate, and round boundaries against the replay
+before accepting recorded HE, flash, smoke, fire start/end and bomb explosion
+events. With coordinates it draws a brief local cue. A verified blind duration
+drives an independent countdown ring on the affected player's marker. HP fills
+the marker from the bottom when a sample or a recorded remaining-HP update is
+available. An unknown HP uses a dim marker with an inset outline.
+
+For new analyses, the full viewer shows sampled equipment above the players.
+The active item is white and carried items are muted. The silhouettes come from
+[Game-icons.net](https://game-icons.net) under CC BY 3.0, with [asset credits](../apps/web/public/replay-icon-credits.txt).
+Models without a dedicated silhouette use the corresponding equipment category
+when known. The chip can move upward
+or show fewer items on small or crowded maps. The canvas follows measured
+projectile points, drops segments that cross radar layers, and fades each
+segment over three replay seconds. Smoke, fire and decoy effects have recorded
+centers and start/end ticks. The smoke cloud and fire silhouette are schematic.
+Color on a marker follows the visual overlay and does not prove a hit. Reduced
+motion keeps the countdown and cues, with a fixed flash radius, static flame
+shape and no animated decoy sparks. Text cues remain separate from the kill
+feed.
+
 - `GET /api/v1/matches/:id/replay` and `?version=1` retain `m4.7-replay-metadata@1` and its Dust2-only behavior.
 - `?version=2` returns `m4.7-replay-metadata@2` with map-specific calibration, local immutable image URLs and altitude layers. Other versions, duplicate parameters and unknown query keys are rejected.
 - The frontend accepts both DTO versions and requests version 2. A v1 response without usable images is shown as unavailable rather than drawing a fake radar.
-- Stored `m4.7-replay-index@1` and `m4.7-replay-round@1` schemas, paths, fingerprints and contents are unchanged. API v2 adds presentation metadata after reading and validating an existing index. Existing non-Dust2 coordinates can therefore be displayed without reopening the demo. An absent index remains unavailable.
+- Stored `m4.7-replay-index@1` and `m4.7-replay-round@1` schemas, paths and fingerprints are unchanged. Existing non-Dust2 coordinates remain playable without reopening the demo. An absent index remains unavailable.
+- `GET /api/v1/matches/:id/replay/rounds/:roundId` defaults to `m4.7-replay-round@1`. With `?version=2` it returns `m4.7-replay-round@2` with the same payload in `replay` and optional `visuals`. The worker publishes a bounded, immutable `replay-visuals@1` supplement under the original replay root. The API verifies its fingerprint and binds it to the original round's compressed SHA. Older or unreadable supplements produce `visuals: null`. The normalized report can still supply flash, HP updates and paired fire events. HTTP reads do not enrich existing artifacts or reopen demos.
 
-Compatibility owner: replay API. Keep v1 until external clients have migrated; remove it only with an explicitly announced API compatibility change. Deploy the API supporting version 2 before a frontend that requests it. There is no database migration or worker pipeline change in this release.
+Compatibility owner is the replay API. Keep v1 until external clients have migrated, then remove it only with an explicitly announced API compatibility change. Deploy the updated API and worker to enable the optional visual supplement on new analyses. No database migration is required.
+
+For existing matches, give the worker tool the original demo and set `DATA_DIR`
+and `DATABASE_URL` to the matching environment. It verifies the demo SHA-256
+and stored replay bindings, then publishes only missing supplements. Existing
+reports, ratings, replay rounds and database rows stay intact. When no matching
+demo exists, the viewer is limited to already stored observations. A recorded
+smoke deployment shows a short cue at the detonation point. Recorded inventories
+can appear at the freeze-end snapshot, with no active-item highlight.
+
+~~~powershell
+pnpm.cmd --filter @who-ruined/worker replay-visuals:backfill '--demo=F:\CS2 Demos\original.dem'
+~~~
 
 ## Future Workshop source
 

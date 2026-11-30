@@ -85,6 +85,46 @@ export const replayRoundArtifactSchema = z.object({
 });
 export type ReplayRoundArtifact = z.infer<typeof replayRoundArtifactSchema>;
 
+const visualTickSchema = z.number().int().nonnegative();
+const visualCoordinateSchema = z.number().finite();
+const visualPointSchema = z.tuple([
+  visualTickSchema, visualCoordinateSchema, visualCoordinateSchema, visualCoordinateSchema,
+]);
+export const replayRoundVisualsSchema = z.object({
+  loadouts: z.array(z.tuple([
+    visualTickSchema,
+    z.number().int().min(0).max(63),
+    z.number().int().min(0).max(100).nullable(),
+    z.array(z.string().min(1).max(64)).max(32).nullable(),
+    z.string().min(1).max(64).nullable(),
+  ])).max(100_000),
+  flights: z.array(z.object({
+    kind: z.enum(['FLASH', 'HE', 'SMOKE', 'FIRE', 'DECOY']),
+    points: z.array(visualPointSchema).min(2).max(512),
+  })).max(512),
+  effects: z.array(z.object({
+    kind: z.enum(['SMOKE', 'FIRE', 'DECOY']),
+    start: visualPointSchema,
+    endTick: visualTickSchema,
+  })).max(512),
+});
+export type ReplayRoundVisuals = z.infer<typeof replayRoundVisualsSchema>;
+
+const replayChecksumSchema = z.string().regex(/^[a-f0-9]{64}$/);
+export const replayVisualsPayloadSchema = z.object({
+  schemaVersion: z.literal('replay-visuals@1'),
+  baseRoundSha256: replayChecksumSchema,
+  visuals: replayRoundVisualsSchema,
+});
+export const replayVisualsArtifactSchema = replayVisualsPayloadSchema.extend({ fingerprint: replayChecksumSchema });
+
+export const replayRoundWithVisualsSchema = z.object({
+  schemaVersion: z.literal('m4.7-replay-round@2'),
+  replay: replayRoundArtifactSchema,
+  visuals: replayRoundVisualsSchema.nullable(),
+});
+export type ReplayRoundWithVisuals = z.infer<typeof replayRoundWithVisualsSchema>;
+
 export const replayIndexArtifactSchema = z.object({
   schemaVersion: z.literal('m4.7-replay-index@1'),
   binding: replayBindingSchema,
@@ -145,4 +185,6 @@ export const replayMetadataSchema = z.union([replayMetadataV1Schema, replayMetad
 export type ReplayMetadata = z.infer<typeof replayMetadataSchema>;
 export const replayMetadataOpenApiSchema = z.toJSONSchema(replayMetadataSchema, { target: 'openapi-3.0' });
 export const replayRoundOpenApiSchema = z.toJSONSchema(replayRoundArtifactSchema, { target: 'openapi-3.0' });
+export const versionedReplayRoundSchema = z.discriminatedUnion('schemaVersion', [replayRoundArtifactSchema, replayRoundWithVisualsSchema]);
+export const replayRoundVersionedOpenApiSchema = z.toJSONSchema(versionedReplayRoundSchema, { target: 'openapi-3.0' });
 

@@ -1,0 +1,223 @@
+import type { TacticalMark } from './tactical-events.js';
+import { flightTrailAt, type projectGrenadeVisuals } from './visual-evidence.js';
+import { drawReplayEquipmentIcon, replayEquipmentItems } from './equipment-icons.js';
+
+const fullCircle = 2 * Math.PI;
+type Point = { x: number; y: number };
+type Projection = ReturnType<typeof projectGrenadeVisuals>;
+type Equipment = { inventory: string[] | null; active: string | null };
+
+const grenadeColors = {
+  SMOKE: '#c4d8de', FIRE: '#ffae56', DECOY: '#ceabed', FLASH: '#f5f4ff', HE: '#ffd080',
+};
+
+function pointOnMap(point: Point, size: number): Point {
+  return { x: point.x * size, y: point.y * size };
+}
+
+function disk(ctx: CanvasRenderingContext2D, { x, y }: Point, radius: number): void {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, fullCircle);
+}
+
+function glow(ctx: CanvasRenderingContext2D, center: Point, radius: number, inner: string, outer: string): void {
+  const gradient = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, radius);
+  gradient.addColorStop(0, inner);
+  gradient.addColorStop(1, outer);
+  ctx.fillStyle = gradient;
+  disk(ctx, center, radius);
+  ctx.fill();
+}
+
+function smokeCloud(ctx: CanvasRenderingContext2D, center: Point, radius: number, opacity: number): void {
+  ctx.globalAlpha = opacity;
+  glow(ctx, center, radius, '#a8b4bcea', '#9aacb300');
+  ctx.globalAlpha = opacity * .48;
+  glow(ctx, { x: center.x + radius * .19, y: center.y - radius * .16 }, radius * .71, '#d5dfe2', '#82959a00');
+}
+
+export function drawGrenadeVisuals(
+  ctx: CanvasRenderingContext2D, projection: Projection, marks: readonly TacticalMark[],
+  tick: number, tickRate: number, size: number, reduceMotion: boolean,
+) {
+  const overlays: { center: Point; radius: number; color: string; amount: number }[] = [];
+  ctx.save();
+  for (const effect of projection.effects) {
+    if (tick < effect.tick || tick >= effect.endTick) continue;
+    const center = pointOnMap(effect.position, size);
+    const age = (tick - effect.tick) / tickRate;
+    const remaining = (effect.endTick - tick) / tickRate;
+    if (effect.kind === 'SMOKE') {
+      const opacity = Math.min(1, .42 + age / .55, remaining / 1.5);
+      const radius = Math.max(10, size * .036) * Math.min(1, .75 + age * .45);
+      smokeCloud(ctx, center, radius, opacity);
+      overlays.push({ center, radius: radius * .77, color: '#adb8bd', amount: opacity * .8 });
+    } else if (effect.kind === 'FIRE') {
+      const opacity = Math.min(1, remaining / .4);
+      const radius = Math.max(7, size * .018);
+      ctx.globalAlpha = opacity;
+      glow(ctx, center, radius * 1.15, '#ff7b33d8', '#d9571700');
+      ctx.fillStyle = '#ffb249';
+      for (let i = -1; i <= 1; i++) {
+        const x = center.x + i * radius * .4;
+        const y = center.y + radius * .32;
+        const flicker = reduceMotion ? 0 : Math.sin(age * 13 + i * 2) * .13;
+        const height = radius * (.87 - Math.abs(i) * .25 + flicker);
+        ctx.beginPath();
+        ctx.moveTo(x - radius * .21, y);
+        ctx.quadraticCurveTo(x - radius * .26, y - height * .65, x + radius * .12, y - height);
+        ctx.quadraticCurveTo(x + radius * .05, y - height * .53, x + radius * .22, y - height * .28);
+        ctx.quadraticCurveTo(x + radius * .25, y + radius * .13, x - radius * .21, y);
+        ctx.fill();
+      }
+      overlays.push({ center, radius: radius * .67, color: '#ff963f', amount: opacity * .78 });
+    } else {
+      ctx.globalAlpha = Math.min(1, remaining * 4);
+      ctx.fillStyle = grenadeColors.DECOY;
+      disk(ctx, center, 2.4);
+      ctx.fill();
+      for (let i = 0; !reduceMotion && i < 5; i++) {
+        const progress = (age * 2.3 + i * .16) % 1;
+        const angle = i * 2.4 + Math.floor(age * 2.3 + i * .16) * .72;
+        const distance = 3 + progress * 9;
+        ctx.globalAlpha = (1 - progress) * Math.min(1, remaining * 4);
+        disk(ctx, { x: center.x + Math.cos(angle) * distance, y: center.y + Math.sin(angle) * distance }, 1);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.75;
+  for (const flight of projection.flights) {
+    ctx.strokeStyle = grenadeColors[flight.kind];
+    for (const segment of flightTrailAt(flight, tick, tickRate)) {
+      ctx.globalAlpha = segment.alpha * .86;
+      ctx.beginPath();
+      ctx.moveTo(segment.start.x * size, segment.start.y * size);
+      ctx.lineTo(segment.end.x * size, segment.end.y * size);
+      ctx.stroke();
+    }
+  }
+  for (const mark of marks) {
+    const seconds = (tick - mark.tick) / tickRate;
+    const center = pointOnMap(mark.point, size);
+    if (mark.kind === 'FLASH_DETONATE') {
+      const progress = seconds / .7;
+      if (progress >= 1) continue;
+      ctx.globalAlpha = (1 - progress) * (reduceMotion ? .58 : .9);
+      const radius = Math.max(13, size * .038) * (reduceMotion ? .75 : .66 + progress * .53);
+      glow(ctx, center, radius, '#ffffff', '#ffffff00');
+      ctx.strokeStyle = '#f7f8ff';
+      ctx.lineWidth = 1;
+      disk(ctx, center, radius * .55);
+      ctx.stroke();
+    } else {
+      const effectKind = mark.kind === 'SMOKE_DETONATE' ? 'SMOKE' : mark.kind === 'INFERNO_START' ? 'FIRE' : null;
+      if (mark.kind === 'INFERNO_EXPIRE' || (effectKind && projection.effects.some(effect => effect.kind === effectKind && effect.tick === mark.tick
+        && effect.position.x === mark.point.x && effect.position.y === mark.point.y))) continue;
+      if (mark.kind === 'SMOKE_DETONATE') {
+        // Historical rounds can confirm deployment without recording how long the cloud lasted.
+        smokeCloud(ctx, center, Math.max(9, size * .029), (1 - seconds / 1.25) * .7);
+        continue;
+      }
+      ctx.globalAlpha = Math.max(0, 1 - seconds / .75);
+      ctx.strokeStyle = effectKind ? grenadeColors[effectKind] : grenadeColors.HE;
+      ctx.lineWidth = 1.35;
+      disk(ctx, center, 5 + (reduceMotion ? 0 : seconds * 7));
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  return overlays;
+}
+
+export function drawPlayerDot(
+  ctx: CanvasRenderingContext2D, center: Point, color: string, alive: boolean, selected: boolean,
+  hp: number | null, blindRatio: number, overlays: ReturnType<typeof drawGrenadeVisuals>,
+): void {
+  const { x, y } = center;
+  const radius = selected ? 9 : 7;
+  disk(ctx, center, radius);
+  ctx.fillStyle = alive ? '#211c18' : '#615c57';
+  ctx.fill();
+  if (alive) {
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = hp === null ? .29 : 1;
+    const height = radius * 2 * (hp === null ? 1 : hp / 100);
+    ctx.fillRect(x - radius, y + radius - height, radius * 2, height);
+    for (const overlay of overlays) {
+      if (Math.hypot(x - overlay.center.x, y - overlay.center.y) > overlay.radius) continue;
+      ctx.fillStyle = overlay.color;
+      ctx.globalAlpha = overlay.amount * .19;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+      ctx.globalAlpha = overlay.amount;
+      ctx.fillRect(x - radius, y + radius - height, radius * 2, height);
+    }
+    ctx.restore();
+    if (hp === null) {
+      disk(ctx, center, radius - 1.25);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+  }
+  disk(ctx, center, radius);
+  ctx.lineWidth = 1.7;
+  ctx.strokeStyle = alive ? '#120d0a' : '#b7aca1';
+  ctx.stroke();
+  if (selected) {
+    disk(ctx, center, radius + 4);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#fff1da';
+    ctx.stroke();
+  }
+  if (alive && blindRatio > 0) {
+    const ring = radius + (selected ? 7 : 4);
+    disk(ctx, center, ring);
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = '#181b22';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, ring, -Math.PI / 2, -Math.PI / 2 + fullCircle * blindRatio);
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#fbfaff';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+  }
+}
+
+export type ChipBounds = { x: number; y: number; w: number; h: number };
+
+export function drawEquipmentChip(
+  ctx: CanvasRenderingContext2D, point: Point, gear: Equipment, bounds: ChipBounds[], size: number, selected: boolean,
+): void {
+  const items = replayEquipmentItems(gear).slice(0, size < 360 ? 3 : 5);
+  if (items.length === 0) return;
+  ctx.save();
+  const iconSize = 14;
+  const gap = 2;
+  const w = 6 + items.length * (iconSize + gap) - gap;
+  const x = Math.max(2, Math.min(size - w - 2, point.x - w / 2));
+  const h = 18;
+  for (const offset of selected ? [38, 54] : [24, 40, 56]) {
+    const y = Math.max(2, point.y - offset - h / 2);
+    if (bounds.some(box => box.x < x + w + 2 && box.x + box.w + 2 > x && box.y < y + h + 2 && box.y + box.h + 2 > y)) continue;
+    bounds.push({ x, y, w, h });
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 4);
+    ctx.fillStyle = '#100d0beb';
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = items[0]?.active ? '#f1e3c35c' : '#a69e9480';
+    ctx.stroke();
+    items.forEach((item, i) => {
+      ctx.fillStyle = item.active ? '#ffffff' : '#a59d92';
+      drawReplayEquipmentIcon(ctx, item.icon, x + 3 + i * (iconSize + gap), y + 2, iconSize);
+    });
+    break;
+  }
+  ctx.restore();
+}

@@ -6,6 +6,7 @@ import {
   type DemoParserPort,
   type UnknownRow,
 } from './native-adapter.js';
+import { readReplayGrenades, replayGrenadesSchema } from './replay-grenades.js';
 
 export interface ReplaySamplingRound {
   id: string;
@@ -27,6 +28,7 @@ export interface ParsedReplaySnapshot {
   sampleRateHz: number;
   rounds: ReplaySamplingRound[];
   rows: UnknownRow[];
+  grenades?: z.infer<typeof replayGrenadesSchema> | undefined;
 }
 
 const replaySamplingRoundSchema = z.object({
@@ -42,7 +44,8 @@ export const parsedReplaySnapshotSchema = z.object({
   tickRate: z.number().positive(),
   sampleRateHz: z.number().positive().max(32),
   rounds: z.array(replaySamplingRoundSchema).min(1).max(256),
-  rows: rowsSchema.max(1_280_000)
+  rows: rowsSchema.max(1_280_000),
+  grenades: replayGrenadesSchema.optional(),
 });
 
 export function validateParsedReplaySnapshot(value: unknown): ParsedReplaySnapshot {
@@ -68,12 +71,25 @@ export function parseDemoReplaySnapshot(
   }
   if (ticks.size > 20_000) throw new Error('REPLAY_SAMPLE_LIMIT');
   const wantedTicks = [...ticks].sort((a, b) => a - b);
-  const rows = toRows(parser.parseTicks(path, ['X','Y','Z','yaw','pitch','steamid','is_alive'], wantedTicks));
+  const positionFields = ['X', 'Y', 'Z', 'yaw', 'pitch', 'steamid', 'is_alive'];
+  let rows: UnknownRow[];
+  try {
+    rows = toRows(parser.parseTicks(path, [...positionFields, 'health', 'inventory', 'active_weapon_name'], wantedTicks));
+  } catch {
+    rows = toRows(parser.parseTicks(path, positionFields, wantedTicks));
+  }
+  let grenades: ParsedReplaySnapshot['grenades'];
+  try {
+    grenades = readReplayGrenades(path, parser, request.tickRate);
+  } catch {
+    // Optional grenade decoding must not discard the base positional replay.
+  }
   return validateParsedReplaySnapshot({
     schemaVersion: 'parser-replay-snapshot@1',
     tickRate: request.tickRate,
     sampleRateHz: request.sampleRateHz,
     rounds: request.rounds,
-    rows
+    rows,
+    grenades,
   });
 }

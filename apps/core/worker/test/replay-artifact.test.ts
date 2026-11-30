@@ -2,7 +2,7 @@ import { access, mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { FileArtifactStore } from '@who-ruined/artifacts';
+import { FileArtifactStore, parseReplayVisualsArtifact, replayVisualsRelative } from '@who-ruined/artifacts';
 import type { MatchData } from '@who-ruined/contracts';
 import type { ParsedReplaySnapshot } from '@who-ruined/parser-adapter';
 import { syntheticValidMatch } from '@who-ruined/testkit';
@@ -91,6 +91,34 @@ describe('synthetic replay artifact', () => {
     const afterDeath = round?.frames.find((frame) => frame.tick >= match.rounds[0]!.freezeEndTick! + 32);
     expect(afterDeath?.states[5]?.[6]).toBe(false);
     expect(match.players[0]!.teamId).not.toBe(match.players[5]!.teamId);
+  });
+
+  it('publishes a bounded visual supplement bound to the original round checksum', async () => {
+    const { match, snapshot } = fixture();
+    const fixtureRound = match.rounds[0]!;
+    const tick = fixtureRound.freezeEndTick!;
+    const playerRow = snapshot.rows.find(row => row.tick === tick && row.steamid === match.players[0]!.id)!;
+    Object.assign(playerRow, { health: 50, inventory: ['AK-47', 'Flashbang'], active_weapon_name: 'AK-47' });
+    snapshot.grenades = {
+      flights: [{ kind: 'SMOKE', points: [[tick - 1, 0, 1, 2], [tick, 2, 3, 4], [tick + 4, 3, 4, 5]] }],
+      effects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], endTick: fixtureRound.endTick + 16 }],
+    };
+    const dataRoot = await mkdtemp(path.join(os.tmpdir(), 'wrc-replay-visuals-'));
+    roots.push(dataRoot);
+    const config = resolveWorkerRuntimeConfig({});
+    const index = await persistReplayArtifacts({ dataRoot, match, snapshot, config, assertOwned: async () => undefined });
+    const store = new FileArtifactStore(dataRoot, {
+      compressedBytes: config.maxResultCompressedBytes, decompressedBytes: config.maxResultJsonBytes, jsonDepth: config.maxResultJsonDepth,
+    });
+    const persisted = await store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id));
+    const [replay] = buildReplayRoundArtifacts(match, snapshot);
+    const sha = index.rounds[0]!.sha256;
+    expect(parseReplayVisualsArtifact(persisted, sha, replay!, 10)).toEqual({
+      loadouts: [[tick, 0, 50, ['AK-47', 'Flashbang'], 'AK-47']],
+      flights: [{ kind: 'SMOKE', points: [[tick, 2, 3, 4], [tick + 4, 3, 4, 5]] }],
+      effects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], endTick: fixtureRound.endTick }],
+    });
+    expect(() => parseReplayVisualsArtifact(persisted, 'f'.repeat(64), replay!, 10)).toThrow('BINDING_MISMATCH');
   });
 
   it('preserves missing coordinates as null and marks coverage partial', () => {

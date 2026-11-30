@@ -1,5 +1,5 @@
 import {
-  Body, Catch, Controller, Delete, Get, HttpCode, HttpException, Inject, Post, Put, Req, Res,
+  Body, Catch, Controller, Delete, Get, HttpCode, HttpException, Inject, Optional, Post, Put, Req, Res,
   type ArgumentsHost, type ExceptionFilter,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
@@ -12,9 +12,15 @@ import { AuthService, type Issued } from './service.js';
 import type { AuthConfig } from './runtime.js';
 
 export const authHttpConfig = Symbol('authHttpConfig');
+export const authLoopback = Symbol('authLoopback');
+type AuthEndpoint = { auth: AuthService; config: AuthConfig };
+
+function requestHost(request: Request, config: AuthConfig) {
+  return config.trustGateway ? request.headers['x-forwarded-host'] : request.headers.host;
+}
 
 export function assertBrowserOrigin(request: Request, config: AuthConfig, write: boolean): void {
-  const host = config.trustGateway ? request.headers['x-forwarded-host'] : request.headers.host;
+  const host = requestHost(request, config);
   const scheme = config.trustGateway ? request.headers['x-forwarded-proto'] : 'http';
   const fetchSite = request.headers['sec-fetch-site'];
   if (host !== config.origin.host || scheme + ':' !== config.origin.protocol
@@ -30,6 +36,7 @@ export function clientAddress(request: Request, trustGateway: boolean): string {
 }
 
 function cookieName(config: AuthConfig): string {
+  if (config.lan) return 'wrc_refresh_lan_dev';
   return config.local ? 'wrc_refresh_dev' : '__Host-wrc_refresh';
 }
 
@@ -80,24 +87,32 @@ export class AuthController {
     @Inject(AuthService) private readonly auth: AuthService,
     @Inject(authHttpConfig) private readonly config: AuthConfig,
     @Inject(PrismaClient) private readonly db: PrismaClient,
+    @Optional() @Inject(authLoopback) private readonly loopback?: AuthEndpoint,
   ) {}
 
-  private writeCookie(response: Response, issued: Issued) {
-    response.cookie(cookieName(this.config), issued.refreshToken, { ...cookieOptions(this.config), expires: issued.cookieUntil });
+  private endpoint(request: Request, write: boolean): AuthEndpoint {
+    const selected = this.loopback && requestHost(request, this.loopback.config) === this.loopback.config.origin.host
+      ? this.loopback : { auth: this.auth, config: this.config };
+    assertBrowserOrigin(request, selected.config, write);
+    return selected;
+  }
+
+  private writeCookie(response: Response, issued: Issued, config: AuthConfig) {
+    response.cookie(cookieName(config), issued.refreshToken, { ...cookieOptions(config), expires: issued.cookieUntil });
     return issued.body;
   }
 
   @Post('login')
   @HttpCode(200)
   async login(@Req() request: Request, @Body() payload: unknown, @Res({ passthrough: true }) response: Response) {
-    assertBrowserOrigin(request, this.config, true);
+    const { auth, config } = this.endpoint(request, true);
     if (!request.is('application/json')) throw new AuthFault('INVALID_REQUEST');
     const input = authLoginSchema.safeParse(payload);
     if (!input.success || Buffer.byteLength(input.data.password) > 1024) throw new AuthFault('INVALID_REQUEST');
     try {
-      const issued = await this.auth.authenticateWithPassword(input.data.username, input.data.password, clientAddress(request, this.config.trustGateway));
+      const issued = await auth.authenticateWithPassword(input.data.username, input.data.password, clientAddress(request, config.trustGateway));
       console.info(JSON.stringify({ event: 'auth_login_accepted', requestId: response.getHeader('x-request-id') }));
-      return this.writeCookie(response, issued);
+      return this.writeCookie(response, issued, config);
     } catch (error) {
       console.info(JSON.stringify({ event: 'auth_login_rejected', requestId: response.getHeader('x-request-id') }));
       throw error;
@@ -107,24 +122,26 @@ export class AuthController {
   @Post('register')
   @HttpCode(201)
   async register(@Req() request: Request, @Body() payload: unknown, @Res({ passthrough: true }) response: Response) {
-    assertBrowserOrigin(request, this.config, true);
+    const { auth, config } = this.endpoint(request, true);
     if (!request.is('application/json')) throw new AuthFault('INVALID_REQUEST');
     const input = authRegistrationSchema.safeParse(payload);
     if (!input.success) throw new AuthFault('INVALID_REQUEST');
-    const issued = await this.auth.register(input.data, clientAddress(request, this.config.trustGateway));
-    return this.writeCookie(response, issued);
+    const issued = await auth.register(input.data, clientAddress(request, config.trustGateway));
+    return this.writeCookie(response, issued, config);
   }
 
   @Post('refresh')
   @HttpCode(200)
   async refresh(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    assertBrowserOrigin(request, this.config, true);
+    const { auth, config } = this.endpoint(request, true);
     try {
-      const token = readRefreshCookie(request.headers.cookie, cookieName(this.config));
+      const token = readRefreshCookie(request.headers.cookie, cookieName(config));
       if (!token) throw new AuthFault('UNAUTHENTICATED');
-      return this.writeCookie(response, await this.auth.refresh(token));
+      const issued = await auth.refresh(token);
+      // A LAN refresh never writes a cookie that could overwrite a newer login or logout from another tab.
+      return config.lan ? issued.body : this.writeCookie(response, issued, config);
     } catch (error) {
-      if (error instanceof AuthFault && error.status === 401) response.clearCookie(cookieName(this.config), cookieOptions(this.config));
+      if (!config.lan && error instanceof AuthFault && error.status === 401) response.clearCookie(cookieName(config), cookieOptions(config));
       throw error;
     }
   }
@@ -132,37 +149,34 @@ export class AuthController {
   @Post('logout')
   @HttpCode(204)
   async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response): Promise<void> {
-    assertBrowserOrigin(request, this.config, true);
-    await this.auth.logout(readRefreshCookie(request.headers.cookie, cookieName(this.config)));
-    response.clearCookie(cookieName(this.config), cookieOptions(this.config));
+    const { auth, config } = this.endpoint(request, true);
+    await auth.logout(readRefreshCookie(request.headers.cookie, cookieName(config)));
+    response.clearCookie(cookieName(config), cookieOptions(config));
   }
 
   @Get('me')
   me(@Req() request: Request) {
-    assertBrowserOrigin(request, this.config, false);
-    return this.auth.me(bearer(request));
+    return this.endpoint(request, false).auth.me(bearer(request));
   }
 
   @Get('player-link')
   playerLink(@Req() request: Request) {
-    assertBrowserOrigin(request, this.config, false);
-    return this.auth.readPlayerLink(bearer(request));
+    return this.endpoint(request, false).auth.readPlayerLink(bearer(request));
   }
 
   @Put('player-link')
   savePlayerLink(@Req() request: Request, @Body() payload: unknown) {
-    assertBrowserOrigin(request, this.config, true);
+    const { auth } = this.endpoint(request, true);
     const token = bearer(request);
     if (!request.is('application/json')) throw new AuthFault('INVALID_REQUEST');
     const input = authPlayerLinkInputSchema.safeParse(payload);
     if (!input.success) throw new AuthFault('INVALID_REQUEST');
-    return this.auth.savePlayerLink(token, input.data);
+    return auth.savePlayerLink(token, input.data);
   }
 
   @Delete('player-link')
   deletePlayerLink(@Req() request: Request) {
-    assertBrowserOrigin(request, this.config, true);
-    return this.auth.deletePlayerLink(bearer(request));
+    return this.endpoint(request, true).auth.deletePlayerLink(bearer(request));
   }
 
   @Get('health')

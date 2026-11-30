@@ -2,13 +2,16 @@ import { Injectable } from '@nestjs/common';
 import {
   type ReplayIndexArtifact,
   type ReplayRoundArtifact,
+  type ReplayRoundVisuals,
 } from '@who-ruined/contracts';
 import {
   ArtifactError,
   parseReplayIndex,
   parseReplayRound,
+  parseReplayVisualsArtifact,
   replayIndexRelative,
   replayRoundRelative,
+  replayVisualsRelative,
 } from '@who-ruined/artifacts';
 import type { ReplayReaderPort } from '../application/ports.js';
 import { ApplicationError } from '../application/application-error.js';
@@ -16,6 +19,20 @@ import { BoundedGzipError, readBoundedGzipJson } from '../bounded-gzip.js';
 
 @Injectable()
 export class StoredReplayReader implements ReplayReaderPort {
+  async readRoundVisuals(index: ReplayIndexArtifact, round: ReplayRoundArtifact): Promise<ReplayRoundVisuals | null> {
+    const summary = index.rounds.find(candidate => candidate.id === round.round.id);
+    if (!summary) return null;
+    const { matchId, fileSha256 } = index.binding;
+    try {
+      const decoded = await readBoundedGzipJson(replayVisualsRelative(matchId, fileSha256, summary.id));
+      return parseReplayVisualsArtifact(decoded, summary.sha256, round, index.players.length);
+    } catch (error) {
+      // A missing or unsafe supplement cannot change the validated positional replay.
+      if (error instanceof BoundedGzipError || error instanceof ArtifactError) return null;
+      throw error;
+    }
+  }
+
   async readIndex(matchId: string, fileSha256: string): Promise<ReplayIndexArtifact | null> {
     let decoded: unknown;
     try {

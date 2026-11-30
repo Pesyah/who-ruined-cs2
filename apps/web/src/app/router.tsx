@@ -9,6 +9,7 @@ import { LoginPage, RegisterPage } from '../features/auth/index.js';
 const HomePage = lazy(() => import('../pages/HomePage.js').then(({ HomePage }) => ({ default: HomePage })));
 const JobPage = lazy(() => import('../pages/JobPage.js').then(({ JobPage }) => ({ default: JobPage })));
 const MatchPage = lazy(() => import('../pages/MatchPage.js').then(({ MatchPage }) => ({ default: MatchPage })));
+const MatchReplayPage = lazy(() => import('../pages/MatchReplayPage.js').then(({ MatchReplayPage }) => ({ default: MatchReplayPage })));
 const PlayerPage = lazy(() => import('../pages/PlayerPage.js').then(({ PlayerPage }) => ({ default: PlayerPage })));
 const PlayerProfilePage = lazy(() => import('../features/player-profile/index.js').then(({ PlayerProfilePage }) => ({ default: PlayerProfilePage })));
 const PersonalProfilePage = lazy(() => import('../features/player-profile/index.js').then(({ PersonalProfilePage }) => ({ default: PersonalProfilePage })));
@@ -25,6 +26,7 @@ export const router = (demoBuild ? createHashRouter : createBrowserRouter)([{
     { path: '/matches/:matchId/players/:playerId', element: <PlayerPage/> },
     { path: '/about', element: <AboutPage/> },
     ...(!demoBuild ? [
+      { path: '/matches/:matchId/replay', element: <MatchReplayPage/> },
       { path: '/login', element: <LoginPage/> },
       { path: '/register', element: <RegisterPage/> },
       { path: '/profile', element: <PersonalProfilePage/> },
