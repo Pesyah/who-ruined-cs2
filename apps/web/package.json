@@ -23,11 +23,13 @@
     "react-dom": "19.2.0",
     "react-i18next": "17.0.15",
     "react-router-dom": "7.9.4",
+    "three": "0.187.0",
     "zod": "4.1.11"
   },
   "devDependencies": {
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "5.0.4",
     "autoprefixer": "10.4.21",
     "postcss": "8.5.6",

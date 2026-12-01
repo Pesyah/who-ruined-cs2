@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { MatchData, ReplayEventKind, ReplayMetadata, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
@@ -13,9 +13,20 @@ import { Skeleton } from '../../shared/ui/Skeleton.js';
 import { countReplayEventsAtTick, elapsedReplaySeconds, eventFitsRound, eventReplayTick, orderedReplayEvents, replayPath, visibleReplayRange } from './playback.js';
 import { useReplayPlayback } from './useReplayPlayback.js';
 import { activeTacticalEvents, roundTacticalEvents, tacticalMarks } from './tactical-events.js';
+import type { LocalSceneFiles } from './scene-3d/asset.js';
 
 const speeds = [0.5, 1, 2, 4] as const;
 type Speed = typeof speeds[number];
+type ReplayMode = '2D' | '3D';
+const ReplayScene3D = lazy(() => import('./scene-3d/ReplayScene3D.js'));
+
+class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() { return { failed: true }; }
+
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
 
 function eventTitle(kind: ReplayEventKind, t: ReturnType<typeof useTranslation>['t']): string {
   if (kind === 'BOMB_PLANTED') return t('recorded-plant', { ns: 'translation', defaultValue: 'Bomb planted' });
@@ -71,6 +82,8 @@ function AvailableReplay({ metadata, calibration, rounds, initialRoundId, initia
   const [layerId, setLayerId] = useState('default');
   const [showTime, setShowTime] = useState(false);
   const [showTactical, setShowTactical] = useState(true);
+  const [mode, setMode] = useState<ReplayMode>('2D');
+  const [sceneFiles, setSceneFiles] = useState<LocalSceneFiles | null>(null);
   const numbers = useMemo(() => new Intl.NumberFormat(i18n.resolvedLanguage), [i18n.resolvedLanguage]);
   const layers = useMemo(() => [...calibration.layers].sort((a, b) => (b.minZ ?? 0) - (a.minZ ?? 0)), [calibration]);
   const layer = layers.find(item => item.id === layerId) ?? layers[0]!;
@@ -93,20 +106,21 @@ function AvailableReplay({ metadata, calibration, rounds, initialRoundId, initia
         {!compact && <button type="button" className="button secondary replay-round-step" aria-label={t('replay-next-round', 'Next round')} disabled={roundIndex === rounds.length - 1} onClick={() => selectRound(rounds[roundIndex + 1]!.id)}><Icon name="arrow" size={18}/></button>}
       </div>
       <label className="select-label"><span>{t('replay-player', 'Highlight player')}</span><select value={selectedPlayerId ?? ''} onChange={event => setSelectedPlayerId(event.target.value || null)}><option value="">{t('replay-all-players', 'All players')}</option>{metadata.players.map(player => <option key={player.id} value={player.id}>{player.displayName}</option>)}</select></label>
-      {!compact && <label className="replay-event-time"><input type="checkbox" checked={showTime} onChange={event => setShowTime(event.target.checked)}/>{t('replay-show-event-time', 'Show event times from playback start')}</label>}
-      {!compact && <label className="replay-event-time replay-tactics-toggle"><input type="checkbox" checked={showTactical} onChange={event => setShowTactical(event.target.checked)}/>{t('replay-tactical-events', 'Tactical events')}</label>}
+      <label className="replay-event-time"><input type="checkbox" checked={showTime} onChange={event => setShowTime(event.target.checked)}/>{t('replay-show-event-time', 'Show event times from playback start')}</label>
+      <label className="replay-event-time replay-tactics-toggle"><input type="checkbox" checked={showTactical} onChange={event => setShowTactical(event.target.checked)}/>{t('replay-tactical-events', 'Tactical events')}</label>
     </div>
-    {layers.length > 1 && <div className="replay-map-levels">{layers.map((item, index) => <button type="button" className="button secondary" key={item.id} aria-pressed={item.id === layer.id} onClick={() => setLayerId(item.id)}>{t('replay-map-level', 'Map level {{level}}', { level: numbers.format(layers.length - index) })}</button>)}<p className="data-note">{t('replay-map-level-note', 'Only players with a known height on this level are shown.')}</p></div>}
+    {mode === '2D' && layers.length > 1 && <div className="replay-map-levels">{layers.map((item, index) => <button type="button" className="button secondary" key={item.id} aria-pressed={item.id === layer.id} onClick={() => setLayerId(item.id)}>{t('replay-map-level', 'Map level {{level}}', { level: numbers.format(layers.length - index) })}</button>)}<p className="data-note">{t('replay-map-level-note', 'Only players with a known height on this level are shown.')}</p></div>}
     {!round && roundQuery.error ? <div className="inline-alert" role="status"><Icon name="warning"/><p>{errorMessage(roundQuery.error, t)}</p><button type="button" className="button secondary" onClick={() => void roundQuery.refetch()}>{t('retry', 'Try again')}</button></div>
       : !round ? <div className="replay-stage replay-loading" role="status"><Skeleton className="replay-skeleton"/><span>{t('replay-round-loading', 'Loading round coordinates…')}</span></div>
         : <ReplayRoundView key={`${round.round.id}:${focusTick}`} metadata={metadata} calibration={calibration} layer={layer}
           round={round} focusTick={focusTick} selectedPlayerId={selectedPlayerId} togglePlayer={togglePlayer}
           speed={speed} setSpeed={setSpeed} showTime={showTime} compact={compact} tacticalMatch={tacticalMatch}
-          visuals={roundQuery.data?.visuals ?? null} showTactical={!compact && showTactical}/>}
+          visuals={roundQuery.data?.visuals ?? null} showTactical={showTactical}
+          mode={mode} setMode={setMode} sceneFiles={sceneFiles} setSceneFiles={setSceneFiles}/>}
   </section>;
 }
 
-function ReplayRoundView({ metadata, calibration, layer, round, focusTick, selectedPlayerId, togglePlayer, speed, setSpeed, showTime, compact, tacticalMatch, visuals, showTactical }: {
+function ReplayRoundView({ metadata, calibration, layer, round, focusTick, selectedPlayerId, togglePlayer, speed, setSpeed, showTime, compact, tacticalMatch, visuals, showTactical, mode, setMode, sceneFiles, setSceneFiles }: {
   metadata: ReplayMetadata;
   calibration: ReplayRadarCalibration;
   layer: ReplayRadarLayer;
@@ -121,15 +135,29 @@ function ReplayRoundView({ metadata, calibration, layer, round, focusTick, selec
   tacticalMatch: MatchData | undefined;
   visuals: ReplayRoundVisuals | null;
   showTactical: boolean;
+  mode: ReplayMode;
+  setMode: (mode: ReplayMode) => void;
+  sceneFiles: LocalSceneFiles | null;
+  setSceneFiles: (files: LocalSceneFiles) => void;
 }) {
   const { t, i18n } = useTranslation('match');
   const { startTick, endTick } = visibleReplayRange(round.round);
-  const { tick, playing, seek, toggle } = useReplayPlayback({ startTick, endTick, tickRate: round.tickRate }, focusTick, speed, !compact);
+  const [sceneReady, setSceneReady] = useState(false);
+  const canPlay = mode === '2D' || sceneReady;
+  const { tick, playing, seek, toggle, pause } = useReplayPlayback({ startTick, endTick, tickRate: round.tickRate }, focusTick, speed, !compact, canPlay);
+  const onSceneReady = useCallback((ready: boolean) => {
+    if (!ready) pause();
+    setSceneReady(ready);
+  }, [pause]);
+  function chooseMode(next: ReplayMode) {
+    if (mode === next) return;
+    seek(tick);
+    setSceneReady(false);
+    setMode(next);
+  }
   const events = useMemo(() => orderedReplayEvents(round).filter(event => event.tick >= startTick), [round, startTick]);
   const tacticalEvents = useMemo(() => roundTacticalEvents(tacticalMatch, round), [tacticalMatch, round]);
   const activeTactics = showTactical ? activeTacticalEvents(tacticalEvents, tick, round.tickRate) : [];
-  const marks = tacticalMarks(activeTactics, calibration, layer);
-  const playerNames = useMemo(() => new Map(metadata.players.map(player => [player.id, player.displayName])), [metadata]);
   const numbers = useMemo(() => new Intl.NumberFormat(i18n.resolvedLanguage, { minimumIntegerDigits: 2, useGrouping: false }), [i18n.resolvedLanguage]);
   const speedsFormat = useMemo(() => new Intl.NumberFormat(i18n.resolvedLanguage), [i18n.resolvedLanguage]);
   const time = useCallback((value: number) => {
@@ -138,16 +166,22 @@ function ReplayRoundView({ metadata, calibration, layer, round, focusTick, selec
   }, [numbers, startTick, round.tickRate]);
   const seekEvent = useCallback((value: number) => seek(eventReplayTick(startTick, round.tickRate, value)), [seek, startTick, round.tickRate]);
 
-  const map = <div className="replay-stage"><ReplayCanvas metadata={metadata} calibration={calibration} layer={layer}
-    round={round} tick={tick} selectedPlayerId={selectedPlayerId} onSelect={togglePlayer} interpolate marks={marks}
-    playerEvidence={tacticalMatch} visuals={visuals} showTactical={showTactical} showGear={!compact}
-    label={t('replay-canvas-label', 'Top-down reconstruction of player positions for the selected round')}/></div>;
+  const map = <div className="replay-stage">{mode === '3D' ? <SceneBoundary
+    fallback={<p className="inline-alert" role="alert">{t('replay-3d-load-error', 'The 3D viewer could not load. Switch to 2D to continue.')}</p>}>
+    <Suspense fallback={<p className="data-note" role="status">{t('replay-3d-loading', 'Loading the 3D scene…')}</p>}>
+      <ReplayScene3D metadata={metadata} round={round} tick={tick} selectedPlayerId={selectedPlayerId}
+        match={tacticalMatch} files={sceneFiles} onFiles={setSceneFiles} onReady={onSceneReady}/>
+    </Suspense>
+  </SceneBoundary> : <ReplayCanvas metadata={metadata} calibration={calibration} layer={layer}
+    round={round} tick={tick} selectedPlayerId={selectedPlayerId} onSelect={togglePlayer} interpolate marks={tacticalMarks(activeTactics, calibration, layer)}
+    playerEvidence={tacticalMatch} visuals={visuals} showTactical={showTactical}
+    label={t('replay-canvas-label', 'Top-down reconstruction of player positions for the selected round')}/>}</div>;
   const rosters = <div className="replay-rosters">{metadata.teams.map((team, index) => <div key={team.id}><strong><i className={`team-${index}`} aria-hidden="true"/><bdi>{team.label}</bdi></strong>
     {metadata.players.filter(player => player.teamId === team.id).map(player => <button type="button" aria-pressed={selectedPlayerId === player.id}
       className={selectedPlayerId === player.id ? 'selected' : ''} key={player.id} onClick={() => togglePlayer(player.id)} title={player.displayName}><bdi>{player.displayName}</bdi></button>)}</div>)}</div>;
   const transport = <div className="replay-transport">
     <div className="replay-controls">
-      <button type="button" className="button primary replay-play" onClick={toggle}>{playing ? t('replay-pause', 'Pause') : t('replay-play', 'Play')}</button>
+      <button type="button" className="button primary replay-play" onClick={toggle} disabled={!canPlay}>{playing ? t('replay-pause', 'Pause') : t('replay-play', 'Play')}</button>
       <output aria-live="off" dir="ltr">{time(tick) ?? '—'}</output>
       <div className="replay-speeds" role="group" aria-label={t('replay-speed', 'Playback speed')}>{speeds.map(value => <button type="button" key={value}
         className={speed === value ? 'selected' : ''} aria-pressed={speed === value} onClick={() => setSpeed(value)}>{speedsFormat.format(value)}×</button>)}</div>
@@ -163,20 +197,23 @@ function ReplayRoundView({ metadata, calibration, layer, round, focusTick, selec
   </div>;
 
   return <>
+    {!compact && <div className="replay-toolbar">
+      <div className="replay-speeds" role="group" aria-label={t('replay-view-mode', 'Replay view')}>
+        <button type="button" className={mode === '2D' ? 'selected' : ''} aria-pressed={mode === '2D'} onClick={() => chooseMode('2D')}>2D</button>
+        <button type="button" className={mode === '3D' ? 'selected' : ''} aria-pressed={mode === '3D'} onClick={() => chooseMode('3D')} disabled={metadata.map !== 'de_dust2'}>3D</button>
+      </div>
+      {metadata.map !== 'de_dust2' && <p className="data-note">{t('replay-3d-map-support', '3D is currently available for Dust2.')}</p>}
+    </div>}
     {round.coverage === 'PARTIAL' && <div className="inline-alert" role="status"><Icon name="warning"/><p>{t('replay-partial', 'Some coordinate snapshots are missing. Gaps are not interpolated.')}</p></div>}
-    {compact ? <>
-      <div className="replay-layout">{map}{rosters}</div>
-      {transport}
-      {!demoBuild && <Link className="button secondary replay-expand" to={replayPath(metadata.matchId, { roundId: round.round.id, tick, playerId: selectedPlayerId })}><Icon name="expand" size={16}/>{t('replay-open-full', 'Open in full replay')}</Link>}
-      <div className="replay-events">{events.map(event => <button type="button" key={event.id} onClick={() => seekEvent(event.tick)}><span>{eventTitle(event.kind, t)}
-        {event.actorId && event.targetId ? <small>{playerNames.get(event.actorId)} → {playerNames.get(event.targetId)}</small> : null}</span><time dir="ltr">{time(event.tick)}</time></button>)}</div>
-    </> : <div className="replay-viewer-layout">
+    {!visuals && <p className="data-note">{t('replay-visuals-partial', 'This round has limited equipment and grenade details. Only recorded data is shown.')}</p>}
+    <div className="replay-viewer-layout">
       {map}
       {transport}
       <aside className="replay-sidebar">{rosters}<ReplayKillFeed metadata={metadata} events={events} reachedCount={countReplayEventsAtTick(events, tick)}
         time={time} showTime={showTime} seekEvent={seekEvent}/></aside>
-    </div>}
-    <p className="data-note">{t('replay-map-version-note', 'The radar comes from a versioned map catalogue. Older demos may use a different map layout.')}</p>
+    </div>
+    {compact && !demoBuild && <Link className="button secondary replay-expand" to={replayPath(metadata.matchId, { roundId: round.round.id, tick, playerId: selectedPlayerId })}><Icon name="expand" size={16}/>{t('replay-open-full', 'Open in full replay')}</Link>}
+    {mode === '2D' && <p className="data-note">{t('replay-map-version-note', 'The radar comes from a versioned map catalogue. Older demos may use a different map layout.')}</p>}
   </>;
 }
 

@@ -24,11 +24,17 @@ function coordinate(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
-export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchEvent[] {
-  if (!match || match.matchId !== replay.binding.matchId || match.fileSha256 !== replay.binding.fileSha256 || match.tickRate !== replay.tickRate) return [];
+export function boundReplayRound(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchData['rounds'][number] | undefined {
+  if (!match || match.matchId !== replay.binding.matchId || match.fileSha256 !== replay.binding.fileSha256 || match.tickRate !== replay.tickRate) return;
   const round = match.rounds.find(item => item.id === replay.round.id);
   if (!round || round.startTick !== replay.round.startTick || round.endTick !== replay.round.endTick
-    || round.freezeEndTick !== replay.round.freezeEndTick) return [];
+    || round.freezeEndTick !== replay.round.freezeEndTick) return;
+  return round;
+}
+
+export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchEvent[] {
+  const round = boundReplayRound(match, replay);
+  if (!match || !round) return [];
   const range = visibleReplayRange(replay.round);
   const seen = new Set<string>();
   const events: MatchEvent[] = [];

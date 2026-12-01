@@ -191,33 +191,57 @@ export function drawPlayerDot(
 
 export type ChipBounds = { x: number; y: number; w: number; h: number };
 
+export function placeEquipmentChip(point: Point, bounds: readonly ChipBounds[], size: number, width: number, selected: boolean): ChipBounds | null {
+  const height = 18;
+  if (width + 4 > size || height + 4 > size) return null;
+  const above = selected ? 38 : 24;
+  for (const offset of [-above, -above - 16, -above - 32, 24]) {
+    const y = Math.max(2, Math.min(size - height - 2, point.y + offset - height / 2));
+    for (const shift of [0, -width * .75, width * .75, -width * 1.5, width * 1.5]) {
+      const x = Math.max(2, Math.min(size - width - 2, point.x - width / 2 + shift));
+      if (!bounds.some(box => box.x < x + width + 2 && box.x + box.w + 2 > x
+        && box.y < y + height + 2 && box.y + box.h + 2 > y)) return { x, y, w: width, h: height };
+    }
+  }
+  return null;
+}
+
 export function drawEquipmentChip(
   ctx: CanvasRenderingContext2D, point: Point, gear: Equipment, bounds: ChipBounds[], size: number, selected: boolean,
 ): void {
-  const items = replayEquipmentItems(gear).slice(0, size < 360 ? 3 : 5);
-  if (items.length === 0) return;
-  ctx.save();
+  const available = replayEquipmentItems(gear).slice(0, size < 360 ? 3 : 5);
   const iconSize = 14;
   const gap = 2;
-  const w = 6 + items.length * (iconSize + gap) - gap;
-  const x = Math.max(2, Math.min(size - w - 2, point.x - w / 2));
-  const h = 18;
-  for (const offset of selected ? [38, 54] : [24, 40, 56]) {
-    const y = Math.max(2, point.y - offset - h / 2);
-    if (bounds.some(box => box.x < x + w + 2 && box.x + box.w + 2 > x && box.y < y + h + 2 && box.y + box.h + 2 > y)) continue;
-    bounds.push({ x, y, w, h });
+  for (let count = available.length; count > 0; count--) {
+    const box = placeEquipmentChip(point, bounds, size, 6 + count * (iconSize + gap) - gap, selected);
+    if (!box) continue;
+    const { x, y, w, h } = box;
+    bounds.push(box);
+    ctx.save();
+    const center = x + w / 2;
+    if (Math.abs(center - point.x) > w / 3 || y > point.y) {
+      const anchorY = y > point.y ? y : y + h;
+      const endX = Math.max(x + 4, Math.min(x + w - 4, point.x));
+      ctx.beginPath();
+      ctx.moveTo(point.x, point.y);
+      ctx.lineTo(endX, anchorY);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#f1e3c370';
+      ctx.stroke();
+    }
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, 4);
     ctx.fillStyle = '#100d0beb';
     ctx.fill();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = items[0]?.active ? '#f1e3c35c' : '#a69e9480';
+    ctx.strokeStyle = available[0]?.active ? '#f1e3c35c' : '#a69e9480';
     ctx.stroke();
-    items.forEach((item, i) => {
+    for (let index = 0; index < count; index++) {
+      const item = available[index]!;
       ctx.fillStyle = item.active ? '#ffffff' : '#a59d92';
-      drawReplayEquipmentIcon(ctx, item.icon, x + 3 + i * (iconSize + gap), y + 2, iconSize);
-    });
-    break;
+      drawReplayEquipmentIcon(ctx, item.icon, x + 3 + index * (iconSize + gap), y + 2, iconSize);
+    }
+    ctx.restore();
+    return;
   }
-  ctx.restore();
 }

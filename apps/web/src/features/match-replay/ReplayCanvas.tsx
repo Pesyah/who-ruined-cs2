@@ -12,7 +12,7 @@ function pointerOnCanvas(canvas: HTMLCanvasElement, clientX: number, clientY: nu
   return { x: (clientX - bounds.left) / bounds.width, y: (clientY - bounds.top) / bounds.height };
 }
 
-export function ReplayCanvas({ metadata, calibration, layer, round, tick, selectedPlayerId, onSelect, interpolate, label, marks, playerEvidence, visuals, showTactical, showGear }: {
+export function ReplayCanvas({ metadata, calibration, layer, round, tick, selectedPlayerId, onSelect, interpolate, label, marks, playerEvidence, visuals, showTactical }: {
   metadata: ReplayMetadata;
   calibration: ReplayRadarCalibration;
   layer: ReplayRadarLayer;
@@ -26,7 +26,6 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
   playerEvidence?: MatchData | undefined;
   visuals?: ReplayRoundVisuals | null;
   showTactical?: boolean;
-  showGear?: boolean;
 }) {
   const { t } = useTranslation('match');
   const [attempt, setAttempt] = useState(0);
@@ -132,15 +131,13 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
           context.fillStyle = '#fff4e6'; context.fillText(player.displayName, labelX, labelY, width - 12);
           boxes.push({ x: labelX - width / 2, y: labelY - 15, w: width, h: 18 });
       }
-      if (showGear) {
-        if (selected?.state.alive) drawEquipmentChip(context, selected.center, selected.equipment, boxes, cssSize, true);
-        for (const item of displayed) {
-          if (item.state.alive && item !== selected) drawEquipmentChip(context, item.center, item.equipment, boxes, cssSize, false);
-        }
+      if (selected?.state.alive) drawEquipmentChip(context, selected.center, selected.equipment, boxes, cssSize, true);
+      for (const item of displayed) {
+        if (item.state.alive && item !== selected) drawEquipmentChip(context, item.center, item.equipment, boxes, cssSize, false);
       }
     };
     draw();
-  }, [canvasSize, evidence, image, marks, points, projection, round.tickRate, selectedPlayerId, showGear, showTactical, teamIndex, tick]);
+  }, [canvasSize, evidence, image, marks, points, projection, round.tickRate, selectedPlayerId, showTactical, teamIndex, tick]);
   return <div className="replay-map-surface" aria-busy={!image && !failed}>
     <canvas ref={canvasRef} className={hovered ? 'replay-canvas has-hovered-player' : 'replay-canvas'} role="img" aria-label={label}
       style={{ visibility: image ? 'visible' : 'hidden' }}

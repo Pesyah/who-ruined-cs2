@@ -3,6 +3,7 @@ import type { MatchData, MatchEvent, ReplayRadarCalibration, ReplayRoundArtifact
 import { activeTacticalEvents, roundTacticalEvents, tacticalAppearance, tacticalMarks } from './tactical-events.js';
 import { flightTrailAt, projectGrenadeVisuals, replayPlayerEvidence } from './visual-evidence.js';
 import { replayEquipmentItems } from './equipment-icons.js';
+import { placeEquipmentChip, type ChipBounds } from './draw-replay-visuals.js';
 
 const replay: ReplayRoundArtifact = {
   schemaVersion: 'm4.7-replay-round@1',
@@ -124,6 +125,20 @@ describe('synthetic tactical replay events', () => {
       { icon: 'flash', active: false }, { icon: 'knife', active: false },
     ]);
     expect(replayEquipmentItems({ active: null, inventory: ['Smoke Grenade'] })).toEqual([{ icon: 'smoke', active: false }]);
+  });
+
+  it('finds space for equipment at the top of a crowded compact map', () => {
+    const players = [{ x: 120, y: 29 }, { x: 136, y: 34 }, { x: 156, y: 31 }];
+    const occupied: ChipBounds[] = players.map(({ x, y }) => ({ x: x - 9, y: y - 9, w: 18, h: 18 }));
+    for (const point of players) {
+      const box = placeEquipmentChip(point, occupied, 280, 50, false);
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(2);
+      expect(box!.x + box!.w).toBeLessThanOrEqual(278);
+      expect(box!.y).toBeGreaterThanOrEqual(2);
+      occupied.push(box!);
+    }
+    expect(occupied).toHaveLength(6);
   });
 
   it('shows legacy inventory only on its recorded freeze-end tick', () => {

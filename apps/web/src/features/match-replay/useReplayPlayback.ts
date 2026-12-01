@@ -4,7 +4,7 @@ import { clampReplayTick, initialReplayTick, resumeReplayTick, type ReplayRange 
 const interactive = 'input, select, textarea, button, a, summary, [role="button"], [role="link"], [contenteditable]:not([contenteditable="false"])';
 const seekSeconds = 5;
 
-export function useReplayPlayback({ startTick, endTick, tickRate }: ReplayRange & { tickRate: number }, focusTick: number | null, speed: number, keyboard: boolean) {
+export function useReplayPlayback({ startTick, endTick, tickRate }: ReplayRange & { tickRate: number }, focusTick: number | null, speed: number, keyboard: boolean, canPlay = true) {
   const [tick, setTick] = useState(() => initialReplayTick(startTick, endTick, tickRate, focusTick));
   const tickRef = useRef(tick);
   const [playing, setPlaying] = useState(false);
@@ -31,10 +31,12 @@ export function useReplayPlayback({ startTick, endTick, tickRate }: ReplayRange 
     setPlaying(false);
     setTick(clampReplayTick(value, startTick, endTick));
   }, [startTick, endTick]);
+  const pause = useCallback(() => setPlaying(false), []);
   const toggle = useCallback(() => {
+    if (!canPlay) return;
     setTick(value => resumeReplayTick(value, startTick, endTick));
     setPlaying(value => !value);
-  }, [startTick, endTick]);
+  }, [canPlay, startTick, endTick]);
 
   useEffect(() => {
     if (!keyboard) return;
@@ -56,5 +58,5 @@ export function useReplayPlayback({ startTick, endTick, tickRate }: ReplayRange 
     return () => window.removeEventListener('keydown', onKey);
   }, [endTick, keyboard, startTick, tickRate, toggle]);
 
-  return { tick, playing, seek, toggle };
+  return { tick, playing, seek, toggle, pause };
 }
