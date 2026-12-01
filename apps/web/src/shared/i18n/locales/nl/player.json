@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} rondes",
   "profile-service-unavailable": "Spelersprofielen zijn tijdelijk niet beschikbaar.",
   "profile-stale": "Dit profiel is mogelijk verouderd. De laatst opgeslagen gegevens worden getoond.",
+  "profile-steam-unverified": "Eigendom van het Steam-account is niet geverifieerd",
+  "profile-steam-verified": "Geverifieerd via Steam",
   "profile-tab-about": "Over mij",
   "profile-tab-matches": "Alle wedstrijden",
   "profile-tab-stats": "Statistieken",

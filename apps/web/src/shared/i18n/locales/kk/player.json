@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{expected}} раундтың {{observed}}-і",
   "profile-service-unavailable": "Ойыншы профильдері уақытша қолжетімсіз.",
   "profile-stale": "Профиль ескірген болуы мүмкін. Соңғы сақталған деректер көрсетілген.",
+  "profile-steam-unverified": "Steam аккаунтына иелік ету расталмаған",
+  "profile-steam-verified": "Steam арқылы расталған",
   "profile-tab-about": "Өзім туралы",
   "profile-tab-matches": "Барлық матчтар",
   "profile-tab-stats": "Статистика",

@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{expected}} raunddan {{observed}}",
   "profile-service-unavailable": "Oyunçu profilləri müvəqqəti əlçatan deyil.",
   "profile-stale": "Profil köhnəlmiş ola bilər. Son saxlanmış məlumatlar göstərilir.",
+  "profile-steam-unverified": "Steam hesabının sizə məxsus olduğu təsdiqlənməyib",
+  "profile-steam-verified": "Steam vasitəsilə təsdiqlənib",
   "profile-tab-about": "Haqqımda",
   "profile-tab-matches": "Bütün matçlar",
   "profile-tab-stats": "Statistika",

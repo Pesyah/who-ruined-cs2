@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { createBrowserRouter, createHashRouter } from 'react-router-dom';
 import { demoBuild, previewEnabled } from '../shared/env.js';
+import { SteamReturnPage } from '../features/auth/SteamSignIn.js';
 import { Layout } from './Layout.js';
 import { LandingPage } from '../pages/LandingPage.js';
 import { RouteError } from './RouteError.js';
@@ -26,6 +27,7 @@ export const router = (demoBuild ? createHashRouter : createBrowserRouter)([{
     { path: '/matches/:matchId/players/:playerId', element: <PlayerPage/> },
     { path: '/about', element: <AboutPage/> },
     ...(!demoBuild ? [
+      { path: '/auth/steam', element: <SteamReturnPage/> },
       { path: '/matches/:matchId/replay', element: <MatchReplayPage/> },
       { path: '/login', element: <LoginPage/> },
       { path: '/register', element: <RegisterPage/> },

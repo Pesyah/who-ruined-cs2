@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} dari {{expected}} ronde",
   "profile-service-unavailable": "Profil pemain sementara tidak tersedia.",
   "profile-stale": "Profil ini mungkin belum mutakhir. Data tersimpan terakhir ditampilkan.",
+  "profile-steam-unverified": "Kepemilikan akun Steam belum terverifikasi",
+  "profile-steam-verified": "Terverifikasi melalui Steam",
   "profile-tab-about": "Tentang saya",
   "profile-tab-matches": "Semua pertandingan",
   "profile-tab-stats": "Statistik",

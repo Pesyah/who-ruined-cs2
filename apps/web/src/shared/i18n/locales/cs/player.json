@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} z {{expected}} kol",
   "profile-service-unavailable": "Profily hráčů jsou dočasně nedostupné.",
   "profile-stale": "Profil může být neaktuální. Zobrazují se naposledy uložené údaje.",
+  "profile-steam-unverified": "Vlastnictví účtu Steam nebylo ověřeno",
+  "profile-steam-verified": "Ověřeno přes Steam",
   "profile-tab-about": "O mně",
   "profile-tab-matches": "Všechny zápasy",
   "profile-tab-stats": "Statistiky",

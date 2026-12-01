@@ -1799,6 +1799,16 @@
         "targetHash": "c8386c22e99f1cbb24ddae59d8ee7fb1ccaeb4eb303ac0514bb7d8f379b91df9",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "7aad3de1b54d80df2fbf373de52263267fdc47a036e880ea3a3ec30dcf98a6ae",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "2f3f1d3ed04c1278b4c5549dc3794f823e98ed45354fb725c1d77bd6bd85f3e3",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "9c65898fb890523eb8e4147ed53034ae822f544fe9e7cdbe1896d1ba343073e8",
@@ -2246,6 +2256,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "752828fcf38cd6bf0a78d181d0d0478dabe3cfd600f238b202b566e95f08d727",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "f03ef87fd29e3b28dee43d74f9959cf16051f7b4b55825eacfc3e28e29eff99d",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "a6ae9b125f0cfcacdacdb5ee67fe249623a929572aa1db4133be5a1017d8cafb",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "1f2c107666259d797cbd0eb72c4efa42fdbe1258fb1aa3d60aec6b26edf805f7",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "d036001ffb6323ea828b4f9152b0075767b1988928dd19ea8aea81f5301a6c30",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "a7edf7ec8a8f0207f126f9fba459b8eba881a3ede8304538df39d33f4fb2fc4b",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "365bcd7b65ebc022a83f4b081dc28c426ff98778255c5fd4853f848b848f97e0",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "7873afa45a94bc5d8de54c5de668850d3f8242b6e7b221cc29f5226597529bf0",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "c8b6a507cc0b9f92c047990a2fce5f64b014a620aba41f977f2d9f0a7b4953f6",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "5643bda35bc7e7293623827920da663a93e200cac609d5f9392d6167d2ac5871",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "8ce1b59c0be1472a775c660ec2de0726d6a146c942f9aeb63cc97b47db7dfcc9",
         "stale": false
       },
       "auth-unavailable": {
@@ -4425,6 +4485,16 @@
         "targetHash": "a68ea5d9865ff4d9b11ee5dec66651af56a8ac47dcf187aacc4cb4c684d638c0",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "25f0b3f9787bff82213acc6f1e27b7e9ea021db427d391700e6d4613dca9fb1c",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "d33b592771f7d032ea33afe6af6ebed1460175547ca5c904a83f4078ae9b9b12",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "fd95691f2e7be8d1fde323eb4545bb294cacd68c9f9855780e5b986ddcd7f2f0",
@@ -4872,6 +4942,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "bf3df5639a89b2567ead3a952b1dcea56045068dde9856edab60f626ab677a0c",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "65504042e4561454dece5409acd944a701a96d69e74ea6e6f3b8bdff609576a1",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "acbbdecfebb37d7df78b754f744cccc2782015fc5a1f53e6b45583571961b666",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "1a8e53235f7bca51e7466a2df24afcc534aca85e8474d907edfe4483c157930d",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "1c962792ea2ba338322d5cda4b21da6f7d7ad1bab6fa7b5571d45dfc3d66beb3",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "176ea81a66b0172023cfac20d52108832f7f069a9b2c64d104c67d375c472ed5",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "3aad3fbd223fe34c7f66363fc9222463f699e6136654ce433d7ee2823680d504",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "b97958221122b8ad9f1488070254f9e04cde5a22f02a6b216785e9d20c9852cf",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "b85c87759248509a00a675cbf584f06a887b51210bd54fcf32136149652f5f46",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "c0e08999e6f71fe3a80a97046d545a40a1a650bed98ce8f5af11abe9751674c5",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "69f4c809f4f495ab968c47af53d54cdcefbc4dbf9672a7db8d422da8a5e0330b",
         "stale": false
       },
       "auth-unavailable": {
@@ -7036,6 +7156,16 @@
         "targetHash": "6d618572584ee7e6267363783554797e8bcd46d37d40d7b7379e0a010078a802",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "56f22fb56bead2bdf75685258c2f6aafdd6e01b0951eff12aa3c47c83cd112f0",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "114bfee6185a77a391db12fa5ab1f625e26f006d5e7d7dc877fa28ebc386ae87",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "9f790769cfca08a1cf596b1992058a51f3cee7da47be15da36863e325becb5a7",
@@ -7483,6 +7613,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "8fb11751520a0baf2b081ff2b5701565da0a6b92e60f7d23ac70fa399b022ec8",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "0e18c88d678a0b382842018acb9be0383f885d1d7ec80d0569486a9871dc4ecc",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "ab321be6d93c5732c860e51a11f1cc1834eb5fa5d5799f072a1469cbe821b722",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "5269d1a2607acaedb38dd18391f5fd12353c92462d8afd0d82e97130348984ec",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "422039f033531b2f96aafec57089c1c97dc9c0c8310abef104cb03a7fef184c2",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "c0e47b0fb60e56124af93f502ad6fb441e2b611c98ee8f0084c8677cfeb9585b",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "8973383cc42a16200d54760885681589ab35d60a18bb98790a09ece0bee7505e",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "5ed58c7a5e03dc4e5e6ee441cb62e819cab31e60f3f0257bfc8e9ecb61e3e693",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "da687a56442bd327e58e28578a7b3def0fc413a9f9ace6c5d51655be6a573bdf",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "d087659f1c8a2053dab526777305e1049f80e56e549ad6aa241a41655cdfade0",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "ef6b4b083152ce437139109d9d9b85e756a2b0ab8d06a3d309b5d0daaa590f88",
         "stale": false
       },
       "auth-unavailable": {
@@ -9632,6 +9812,16 @@
         "targetHash": "d03ea61b17adba4d84d74e330d279308b4f102750de937295dc4dfa7193180c2",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "9e7c705429650260620aa604987664c7add6979ba3dd5462803d118a668e2dcc",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "9a6201fe03873c80fc3a933dbdf4565ec32614203dfdcfc5b27c7a5472c1f15a",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "3f8ab8360131ded2ce51fbb4014289fa685a50650cbb54e229284a3c64242be7",
@@ -10079,6 +10269,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "5d25e65bf44bb182fe845e1b566844b79ed26f8814b97a0d852eeba22480a275",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "7c3004b138cc77c11880231a9f882e8d2c1a2baf32f458b8a3a1f6fe7419a0f6",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "5354bf0952feeaf416688b671a3991dcac4d41f86199b338dbfcacdfe5aa547e",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "6887dbb3413d27e33e4b5f9d7c63b4d94650c5cece9481bec94a4dd5b68e2d1f",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "07ae10c29bcdd71fa3c76722ecff2f1e09e0ca008b6facc8710f2196b46bd4fb",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "fe0ddf63e8d3148842e6393537f4698b3ba172056da26472cb193dab3c42b8c5",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "1b9d256fbc0bd0b7332e5672eb356ac5cad2da54a83a673865374d391a424f9b",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "638744892a0cfac06f5a1a417bc7cc524c2e7e79ef0ebae520f6938206e25765",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "c1e69fcfdc650bd7157d74184bdf777c5c4ba12646b01de0bde1d38eed86f648",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "cac3f9578f6f9acc259c020b1e79056d76518b78e8a56eca932433e30f625df8",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "aebe4cf45c2a7cd31caf9712b9822d7188b4c0b4a86124ec1546aa4a01318670",
         "stale": false
       },
       "auth-unavailable": {
@@ -12243,6 +12483,16 @@
         "targetHash": "adcc9c207ee77ed6414f1d64395e5730939c29282e8e73bbb3af9262425e3da9",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "e662e49c8587564817e0282c6385a55aca17aca3021873ff642279ae7bc9e68b",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "198e87863f783123500ccfaafb37f13130cc36e5f5357a8509c30106f3e7ee55",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "ee6d6aedc0ae76956d66653aa3ad9804006ac76f9372582942a0e3f47279bbd8",
@@ -12690,6 +12940,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "e46c859377a74a98656a4875d32060b5e13c0431dab6c624ac3c4906de2d1711",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "33142ec910ac71967a6fbdff036a2a5ea0b33c28442ba17ba83c5856579a33ef",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "56646819ae6c5fdc44a45ba5911051eeba0520fdf230a06fe8e8957753495ae8",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "2449bf394ee179b24a830274f82ab96e8fdabacbe5592d757c61210b0b0dfea8",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "c889af215ce7c8eb9e58defd5e7cc052148e68e8770afca505db0c433c0406dd",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "8208001343eb7ed58bb8538266a86bfef29c0aeaa92b96a6059b3b4c5d56b5ea",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "3fe7f5cc3fc5a23410b360f0a574e29b3ccddc2b94ba400e8d94068f965765d1",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "fe8771471c44c42957d9f9ec7dd80765507645fc6ef28836dabfac712537c6c0",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "2015a05c8630fcdc4b30c9e21ce92f91a00c8015e5a8bbd1380650147241023c",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "839f128d9e655a42297af989aa2c89599d5f56a65ed0afd15da1c351ca5b4f69",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "f8005b319c34881fa0397ec43f84032abcdfceed17eb235f022fb94ecbee9f57",
         "stale": false
       },
       "auth-unavailable": {
@@ -14854,6 +15154,16 @@
         "targetHash": "d193c2dc5477aabf3ff404104912c9265e61dd5ff17edf12578379f9c3c9ed4f",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "673cb258cacaaa53c0b70d00271e8fb9e80b90b00843e495570afee564896738",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "041504814e41a4b7a14a1dccb2123ce530d027f4662241f9098bed209c1c4464",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "4cadb7f9efaaa5ab0a3e95a39f80c04925fb0b99b7683aaedf7294cb07bf020b",
@@ -15301,6 +15611,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "3872dd2b2cae9c664d60be435d687d1cb2994015a7942a179f7fff3f40ee0aee",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "9614e5b7417268522aacf2afd513a588d2740a3500f2f91a4f026db7d8b6e5be",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "84dc376bd5422ce22a2b07173ad7ce740149791dd8f28c869a14897c7609f9d7",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "60a4269a8d16ec4347eb7d3d4b259b954d059e43dadc6274e3bffd0cc9150289",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "3c4077cff1820def463ea1bf86ee19e79b9e9bb864ee35d51d9c8ad9c2964cfd",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "5e28182181a64f86d3a26e75c99d007784d884f82e1a81e53b51d572bfa5d436",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "0e0598f2619d7088f4200e49992812f1e8599982b61d4368aadd7afc4ce7e66e",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "b4ee160917932ae45951fbc78aaf126f38b6e1e1aa214de723d19b399ab86da1",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "e5fa455d324fca8cf802cd21fb1d632a6423c288e0a8e32a5b7e840b86375142",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "d23998826296fc91fc13b9fa1a3a4ebf8f5bdbf4cced1a085a42fcc6b2bd9ecb",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "13739ec114d22e8f2e2f6443eab8ae2e244605c20ec674b0734804fcc51053f8",
         "stale": false
       },
       "auth-unavailable": {
@@ -17450,6 +17810,16 @@
         "targetHash": "b33dc30b211694de83ae0c83449c3b58f5f8f4d4683d877f32a867c61709d9c0",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "6fbebe32a72a8f82e24be88730d416c7a7707a28f67403e6e2f2b5a92b001d5c",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "858c244b61b95cb7188a023ac71f0242e4cf695fba5ceb790c836ed00260d4c4",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "b6ae8d64960baff07d863715eddb20a5c5e6741d29e96f84cb619c69a4a5aa80",
@@ -17897,6 +18267,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "378cf9ac2fd992dba96ff52f938e6ac2ab35d22541920df6be3b0313f9b54d08",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "55e1e110bf4570b0cd2ba7450ad47cef2dd58f600edc5be2cc903e4c71155dd8",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "50f603335bedf411e0d4dde4170495902239ed73392c4967f168be48381d0d87",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "b2a3805a18cea7d45d14a5c11caed461b7b23b2eeda893162a913296fe11df56",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "e8bae1068ec50e5a50f4382c598ee1bc6f58372053b5e180b24c011e89bba24d",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "ed0c550a09f1488176a8917134fce35c918993a964e88d2aa66cb9771bf4f164",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "86c76e50b1c1367528f3318f531bdf4ef98cf125483fd77b76396a345f22c081",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "7388efeb9c5328ef9ea0d20365f4d46952b3d50497a1c2d144cc324940b67334",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "1004542a003aa21f0babdaae3db79d413717807ef7cbb5ec3db9bdc3648e62f0",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "18fbb975f6f2a8b413a76d87d98225791748451dcdcfab0f162bb0bde8b6ea1b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "eee8f409f77dc069f8b1d3eb27a7fb18e8fbb90654b46d8f963dcbbfd3b9a558",
         "stale": false
       },
       "auth-unavailable": {
@@ -20046,6 +20466,16 @@
         "targetHash": "6ad5345edf24ea8079024204dab374076ad8692dbfbd7df6de4b43f37977ade8",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "d880905d02427c47562a539643c289de582b4b9d619f91c352977f90efcdd9eb",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "3ef7f9cbc058e90c55a59da527cb2981667848712caeff3b8ec2058ede89ebc1",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "232278d640ad49fcf1bf56eda4fb54aeb54ac4bf0d8baeb8477365807bd7e4f7",
@@ -20493,6 +20923,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "a721656ea73417d65ef781eb00eaa582307d8191b17f65ba89265c90297bd459",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "78fa5a4bfea2fc1102c3968513dbb23abbb33e37298e00bb5e9fa7ada1b7de02",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "168007415bcb7c1591c78902c7301bdde683c6a2c0a0b6f00c0779d66934eddb",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "6a05bf701f88a6fb9a13b16f219dd7dfb12417da0bd6ffad7ca6da840ff2910a",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "de41fb2503e8ed0f012248d82649edc468d50aae5a4a2fb03f1beca6c0ebe3da",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "96fddc010cc94d5cdcae1ae7d678b0ea3df5ede553b9fd23fab0ef1dd8c25262",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "86c76e50b1c1367528f3318f531bdf4ef98cf125483fd77b76396a345f22c081",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "5e90ffeed9bce4c6b339e52360741ede3853ce19b8541078fcedcedd31121b22",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "90acca56dd4c26067ca99778e7ea280c779dad74bdbe29edb5ff27dd2f248ff9",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "44fb47d2eee14c17f5c2f166b94f96f200d37eff0fca4e66a7863b885d13175f",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "ab47062eda6137d5f49be20e79ea6a2a785b17508b4e8509d251981982fbfa90",
         "stale": false
       },
       "auth-unavailable": {
@@ -22642,6 +23122,16 @@
         "targetHash": "f9e7f63b2066a06db3db47a2f2dba747a39859bd2f35d5a905514af6487e70c5",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "03566080be01d814880aa4c2fd56783df4ac01e7d1975fc30eac4ec0a346cdd1",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "283ae55751d287e9ff159eb69848dc1ddfd9e420e8dac994cea9c8fe3142ae76",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "052b94b42615178c0ccb31ddbdd60971f1483196326f3b2c61051d067b65dd24",
@@ -23089,6 +23579,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "787279a946d6c5d0ae5d4bfe4c57c1a4a0b782df45778528bc3c67c1e10e9559",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "b411dffbdabe17693f520494bfa5df44c2e7da6b3bd0d77227b722b5124e1a95",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "aba49dee4ecaa9447356b820741362aceb0639b48b2c571be687864ee57c8452",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "9390bdbbc7497a162b3754c8b74b1e5a36c89d95c526134e08877bcf65e7512b",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "fd7414500a18fd5202de5a3b32c933f118e4ab3b39f3b04d93ee6217293b2e0d",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "80c0133f37369db5af091d0039432f98f4cc5f72d2fd51f143423ad0fa12fd27",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "62530b5c554c6c904dc9e3f4b962b8c1acd64a8fe63d33c88cf3694a730c81ed",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "eeb2f235bba3eefb32087286046ccd9d60e36ef7e30787df2a46b2625bc88da3",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "79ac29f1395941d449f9def83fb1ce7a24f2a31a4f10d531bd9b418772eeb4bf",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "ad42a1216436ada4b592a100dffeb2f40d35cf5d58ed65eced368ac552abbe43",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "d514e188fde3084b098902887b48b52011398cc667cf415162d76ad24ed1c4d5",
         "stale": false
       },
       "auth-unavailable": {
@@ -25238,6 +25778,16 @@
         "targetHash": "b2be9f693c163d3f933fbd7e54d95f0d0e89f9df93d46b13cee156e823721007",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "7508b9e557cb8b3c7e202f7f673d7fda628d12082c47bea265af736b1b0de043",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "268a9d4ddc61a2dd74cb64ed1888ec6ccb6040e1513d00fff8ab802c8a04f393",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "7613fcb8f2c43d409c0a73c8595939169a430b4c5145771fa8cb66b50b545b51",
@@ -25685,6 +26235,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "f359f464e5ebcce2e1d1c14d89797cc32cc6016a9503b7eb54c76cfa65733c1e",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "36905f135cef8a65549ffe2812344190cf4add7b9210d7441d9901a67c3b0700",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "207e0e7fe47d93be26dbb88ad388990c3d3e42a2d092197359e283193055eb78",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "06857941a9bbe5ebe5c0460e30acb8952c6f3cbd2fe2ca9484a46236fcaf3dfc",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "6496fdd63604460b3605547da295acd67f17a8fe661ac79976454e0b218d7a93",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "dce012efadf4ca88a6269ed6ff128ccf5a3a970bdca5127d08170e1626f5c0c3",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "51f283fcb52075171ae189d9749d3b3b403afc421f3b11e411824ee3303f3847",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "5225321257c8f81077b186a7557e8d88503241c803beda1091f646546bc5b326",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "a475b2d2c15bcf13adb0048831caf44877919f4d72620a89d89e8698be1004c7",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "df9a56fb16c73cf018ebe557dce189558f3601d836ad8b82e9e35611626b9cd5",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "82f5219e051143087ce5d3a348e7657e821c1b12695ed4e4c9a9a2fa05ac8c9b",
         "stale": false
       },
       "auth-unavailable": {
@@ -27819,6 +28419,16 @@
         "targetHash": "c53efa1fc98295c4feb8868fd58b45a27cc127fcaa1a677ae6fb12cf0ad91e5f",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "973e57b24672fc35f0954c8e53dd2f19e2da5a626754f3e9bcf25474dc4893df",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "9ac43e6551e69ae4083cc270d38a17552a3ebbc20bad8152b4cda49cbeb0a02d",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "89ae6c0fdf97fe18e5e7971ec4031832add69e7215733b8edc42d36415a6628a",
@@ -28266,6 +28876,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "d8712b0d82e63a46a5bdb8a99c03a64c223813b3302f4b39a143ec1e478dcd7a",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "624af059c93b3a33e720099a7b4d41ca5f2447f76457e79858aedea6c2151fd0",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "31721a4edfbdfb2125559a3b9bf238ba94a7794e2639d9973b29814f9442b4a2",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "1c752aba473c1c6d1ac59d8522ebc55e4e5c0be35b1dca89a4f012a1eae443b0",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "58fa76a6fdd112ce4292ab07ff42a51f71cc8bd6ce8f3d4f5ad4dfef8a4e6ced",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "95df1bc653f2a723bd3cafe278eed263752598840739e52c752373019f61c5c5",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "0229d8d233995531ba5c9f4c6b5eeff66b9ab2111f4221c7b8a79ecb1c542f3c",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "0f9af1ef468996ec8a5c3441c21b72bfd49b916fccc913521e4b91d20c5d804b",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "a0b13b7813c1136fc43ae6dbbc00ded84f65bb3ec1f98d46c896821e334c72cf",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "4a1c1cbe86ec594ae91b216e137c1a6720199a931136cba07a71a38174130232",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "1b0ab79b614936c3aa7c215807d8c7a6fe4a0bb140958f346df3718d5bb7ff42",
         "stale": false
       },
       "auth-unavailable": {
@@ -30400,6 +31060,16 @@
         "targetHash": "d8eafcdb00ee95cd7a06b9a1923b38b49b23ef342b0db799beb9f172edf25044",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "182a586e3336386524f97c907d0d398c8b8625e6ba16668aaecfcd70e5252bc1",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "38cd22847f04cf3f2366f1fdffe9d25cc56500bc601cc9757f5bac3aec369662",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "25099e55232631a29fac3c3339911f8ae4a0c993dfab07bf8fd627884cb40f55",
@@ -30847,6 +31517,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "160bbcbde3df6dfa60740f4258c3deadb26ac50b8f9698568f6ca5af85dc31d0",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "945b8ca907f0d5e609faabd8f23b989e36bce67fa9773bea2345f982c2defb86",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "140d450c96684700afd0ebb4311ec170eaa71275330a010b793884b5c68f82c6",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "8ac6ef44210c664b4e2a77fd95850f7a8ea783616790163a149584a5c2fd79ae",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "9a89517f487f0292da06182574c76b1c4e60a898d85b4754f6b2e839909b554d",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "530a7d93393048037be93f79edcf1234f73adbc1cc3776959287a28549d91295",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "8b83d72ab2ece30e6f7bd68bc1484f645d4acba276f16dfd20b05319abf16137",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "c2c8acb59835a69489d8773a5bb39260ec7e51ac9287f65d47c53d2cede709f9",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "874e69238207c1609dc3eca6c1fb794b14984e898bb3cd42947ca88cbd2cbb22",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "1285da8cf64e65befbd3850dbf1db6e6cc27e65448efedfe1c81a50e74a0112e",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "28535db7e424128cbbadbe86e1b1285804e00e604c674d74f44246fd5d14f823",
         "stale": false
       },
       "auth-unavailable": {
@@ -32996,6 +33716,16 @@
         "targetHash": "122e6b46e7fda99b417a567ba60d7a91c7e8dd5d04d053b3cc5ccb9b31dfef38",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "8ea19b04230e42107662cdbb44801197fc12763d8683ea96df04011d28fa3121",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "8b82a15ffc40147fc4f72cc36cd6cdcf395096ba895d4c5140f43d6202226221",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "cd3eac14c69a9f0e40d02dcf23409e05a6120cde534da59ee1e43c31d3400150",
@@ -33443,6 +34173,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "c7a813808e7da8cfd27df6bc32dc23dd15ee156cb02d8a5ca1cef3794d1e8230",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "f01a51b9a3c9856b1c2eae03dfcd7c00de3f3114de2c543eae443a1ad27a0510",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "4fa9ca1d7260352898e0c2565390d2afeef9cd0494df961f4624fad849273ce9",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "a829d9a4e6dce32a83bd5faf0534e7c2a999d85f496d7e16547658573bdc1748",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "7716dd1640b3d7c2f037e6e2c7aeea7790478e360e36439fd1b0f84565c3479a",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "c5f0710c8cb53a09472f4f68d0d53156e27d3a2628a12b50c1644885b694158f",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "53a7aa8c781e8277d635f4ff0e4d61fcd171271f6126e2be7477ed55810b0888",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "c9cd680b8778f0756727f46a5ecf70c71d04969172f4ba710cd232f29c0aa892",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "ef8c50f9480ee2987e8df564c008a8ebb73422469cbde24072cf18f0efe1af91",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "02686595299fbb42c22dcfee19eb73655a1c6034b896e608aaa47d75d4cec2f1",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "179401e82b394a09cf2fb7ff800360dbdd50991fb311804794190757a7eec531",
         "stale": false
       },
       "auth-unavailable": {
@@ -35592,6 +36372,16 @@
         "targetHash": "c3b9394caeb69a3e8df266178154e5da106fbe1083d9411a5bd223544333fdde",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "50dc8696739caaf9e42c09238425cba3762acde96a616e65d190222350fbd3d1",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "5df008e5fcc702880790913d2f8a4a62399f44387bb5cfe18139cc85e7250f58",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "5e3c364795142a00ec51194573ec0ca002623bfff9998c9215bc752b2eee0055",
@@ -36039,6 +36829,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "509f7a8b7d26d14935a435a221082a2a39f86bf4e48c556fd2f85dec92b93b2d",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "5796540b85673e2660eb1471ac0fa369a8aba66294632a2aeac7e93f261090de",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "16408795ae320a38d4535ecbcf2cb0f315fd3f0ceac8dd543d21878ebaf572fc",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "346dbc70c905a001869b7d3f785c92ada995c72c6eef104d3f6fbbc121832cda",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "236ce922e16c73c890534c3931251ac32ab7129138e7837f668d82234bd1689b",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "1888a15cea574a226f32a10af960e1488cde7ed35f1b1c9919a4ed0aa6e85d0b",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "9a874c2f9e06154ceeb38694353bdf07b85271ebcfd252616f61e46a3fb516a2",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "3d709a71722b540a97641526647317c7cb5ce1ef09dadd80b584ec84bded8fbc",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "1bdc58643606c5a46612498ec98ea16f9155c6ad09172e3d7d2e514a76eec069",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "486a4f16e2fe9a447f8231c5b9032889b1bdbdb4c29877f10818209b9b06326a",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "1c9ad7ff2bd5d70169521cbd9a4e0278e84e3cc31d1b600e8a4e887d7f5647b3",
         "stale": false
       },
       "auth-unavailable": {
@@ -38203,6 +39043,16 @@
         "targetHash": "2119a8d8b27ff949142568e573302707bbd1b31828b26e03aabbd40e207ff521",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "7270d3c18d3f81c9de8c041686439ee9f20c3e43238dffb38895823459924a35",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "0856ec610b05c6016b6d247bff2cfc3978d6b4141548f0bc146616054f886c73",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "d448b59c9fc6d9f82fddbf608a137cf36ec52e44c4c2dfc9282e9d08f198b58e",
@@ -38650,6 +39500,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "de6c558a8347119cce3b4a9ac38d9714686e3782a0ef83a47b8717e3e0191bb9",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "2eec4feb37c19c3b2156bd33b68cfce281574fb0321bc85c0746ee9ef5885f87",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "0f99bc8002da411fc45d2e1edd8a436505fd473b7fa1301cacaab98c4d83f4b6",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "f5d445a83785db42b25f74e0b5250a5e1ae732f6b3e90db03f8c999844fa61b4",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "c212ac8c4e033f69947ae0778b12efc2dae6c05bcf014139c2225ad0e81049f4",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "109d9c80f586fdf69f3831de36f9ad2dad545d3938e919611c362592b55a9c4f",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "96eadc5b5cee528caa1ba71cbc3d301dcaba95c0a78427e6b4123b806b7a688a",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "cbb55e7996f42d89f6d315fe937b7b5ec114744e00fb0e095d4284d8ccdb8308",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "05783baeea4e36a776fb0d0d8157c7da1e292faaead44a0ca20662d6c2ee7412",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "951e86ebcb5663bcbb85c9f6eb7aea7263febaa77bc0b2accc70626b9bfdae38",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "63702f98b2217407fac881f4c8f9f65d4e8643c786a204dc68f5305723904242",
         "stale": false
       },
       "auth-unavailable": {
@@ -40799,6 +41699,16 @@
         "targetHash": "6ece2e5e3183d98c364d33eb3386656434ed614a8bd5f2e4037d4f189107cc3d",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "3b595f4fd4fb0e6962745ca64a46ec154413439acb1ec6c8f54ff595fc808b82",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "f91f9916db3157204f61990d0d21ed5bfec26f76271588232ef70d69845892a9",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "86c0d8e209e6525920b00dfc4c02be222bdff82145ae582092e5ac09adc70a3d",
@@ -41246,6 +42156,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "8e897ce807a5658acfa2b75f2a209b95b5d0e15558e38310f42c6dae984c699c",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "d2dad03026db501ea4a0e20567d1c6f6603b1990d74a56fb9f83824c6a2f055f",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "e9110e85a206040d4bb3d3727b6992faad0e9c145d4be19ffab3b2f688f403ae",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "405cf1bd0c9d3c08f5f36c061cc8680a891c42c795399b5646f3d366e7fb0bfb",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "69efb70cdfe1904fd3e0f04ba8437e30b1f1d8d2d2b0eba14a34aa5bd371487a",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "d6785a91d1a00abd3b08bdde276ae60c2ab69d6d28ebe1ca70a04eb231fe65fd",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "9a20cf179a9c74f0f9cb1b75260214abf3001b8d80bd2bce7219c1822bb52bf5",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "848131db9143684da342c3d6c6037d0ad5bd1e6bfbc823bdae93ef57baf74ec8",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "d1d365a7cf6936ba978584dc05be7b66c653f17de8bfb0108fdc5cc59a0938b5",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "d2a5cea1986ef3ac6ebf15e366d27ae77ac1a60552ad1679fbae07efe315ae1c",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "ec582d3047483e7a25668bf6dd0e046a507bc3702b68c586b5a5035fca0348ac",
         "stale": false
       },
       "auth-unavailable": {
@@ -43425,6 +44385,16 @@
         "targetHash": "40673e8f88846e5a0e1d22884c8ec16b1b11cd2e64132cee8964db9889ad2fe8",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "04e9297d26bf34b0a0c7bfb30158f253e9ab9c32327f38e1ae06ae0db2e6cf6d",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "3e028c51d1c7100e62f6c392f65eb3a0f38da3612bc29ac8110274d2f55feb30",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "04bacd7488861c0a2353eb1f8ea968a778c9ceda1cbc4cdab6d4434c9d6406b2",
@@ -43872,6 +44842,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "b6bda8d798c839bbc4bc6a76430c8943359015954bc428e28ddd1eff0bf99d3f",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "b2e92e40fd5e4bfd8b98b75d675a54381cab35ab8768a94f0deb11247bff5363",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "52a7422656b420729e47cc709bd78a8e111cfa70ca80dc480462b906917db3f9",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "7d8e91938e5071c5ff10ecfcba5dfa246c809e158cdee1e6dee28d5343435871",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "2676b68331fa86680ff3eb9c4e1b0d9bfc2ca029f7fbd55fcfa8fcc1db4689f5",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "ea332c77201047d26260e30e9d87aecb75ddded6307f0002cb58ce63b6b523ce",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "57e9e010ffd95c0ca14bd398396cb598175a95dfb2f92fc6fc805f2ebc0c510e",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "6de69937a5073cc03077f09c153bc143bfa9dd167479a367a0711e1b7f8ad914",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "cb3c27a216fab71fa4798b053ea2d6f9fdf4a25fd32a4b6e03486084fd61e40b",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "863bf42eaf8d620591b17d74a9b6257e937578af236c4fd92ed8fb09649e84e2",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "2d650ff66d59770166e7232ffa004d56f428c7cf26f8a97afdb6289c86e40f75",
         "stale": false
       },
       "auth-unavailable": {
@@ -46051,6 +47071,16 @@
         "targetHash": "dfb2949c76c15299793e862bca31a3fecb53d38286bf0ab29caf5055c833e172",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "4d1ca7d3a501283f5e86f88aac08a64667d14229ab91d8cd1ca75bfbc312520e",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "314850d791f23e7dae3bf350cf2d9666aa6cbf6458484ed4cf67c3784592766d",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "dcc30e9e5409c6ff6542e4c22280ffd63882848da1e7099d50c0ae825acd8dcb",
@@ -46498,6 +47528,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "03aa34e3674acc610afbf5205dba65094cf02498814eae1e25261424f6e17ce6",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "d24e65dc7c4563cb629490c56f47f70930d69861502a9a016d3c5899d260cdf3",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "596056c5e97b244ceec54b972087ce7b95540187b18b9157a287f932ad959720",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "bc344090d24a9166df7e71ed3260b464e93cd1f7fcaaa2356db9790ca797a18c",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "84059b1448b920e44a3ae5bf95352071fe349b850736661e4eff72f5cab58e51",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "86765a94e9989c29df13f1c3a5b5574c9765f5344b721147a9af47da2749a311",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "562b59dba382a3ad7985c9422392d6664143dfa5a55519dd147572b6be50cb11",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "8bd23449cc8aaafc031a72562904ea4198895b96ac4e686fbe560438c661bce0",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "259f3e93353918cd3e8829b8e5a3e52737d209527fc3011330a4dea0923182fb",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "7f4754580e8397a823524a631203b8d9cf8b75cbca05fddd660694f360ca10d5",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "12806e565faf83f8382cc1ff1addb6d103aa8f5d8be52a4fb4643c49ea4e68ba",
         "stale": false
       },
       "auth-unavailable": {
@@ -48677,6 +49757,16 @@
         "targetHash": "d9dc57c7c48ba31989ae6a8d3951aec4c658b60fe6316cc18652403a3e3aabd1",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "83cb05da5d9fbfbf3e14f7c65d0cdab06b6ec1798a2d6602a325153d070ff088",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "a66f6b4f5085d6b7443d8e6d18341d4228c97fbd63a967036e3b33d906cd15a9",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "cdd97b03dd86e49acb898c57026380db5c6a3e2be6bd0626f65bb9b30e6b9d17",
@@ -49124,6 +50214,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "6328f7e15d3147ad299871151c3940fa527bedc37f2c8e3220d9845007c8593e",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "b3e2a515f7af650cb4162b43b745f6fa283b1898a42ff784136ee6a72853af31",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "c23163f94de1ae69a6453cb5680951d4a303978ba3fb56493be9501f21bc2226",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "261da450c6d6f0d448b580c5bfe9daddf4a80cd5ff8e13d848cf2d114da73dc7",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "d9926fda6e11edc451c45a496cb1d98bf94c664f9065b5cbc01d5329ec430858",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "592fe213c02dc8db743afee5e75d32df1b35597086b0def768d19775c45a4d38",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "a0cad6b86ac6916c9e50aef6b6da7312fe121b5941ba6ba25d172c5dc86161da",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "8d6e7fa57046e7897c7346ebc8e3e97752ba99de8d11b16b185f06d89bb9a3ad",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "bcd46c5a9eb6f2ef3cc37e5ba3e5297cc990c80e328239be3221a3db0c0c2ea6",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "b1bb29b6294d63effd7720f679810e62a6cfd750f779ac0336f0115bfefe8adb",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "8d88b60b7b58ea4ea68aad836b40ebfb56a57e4be7c9bd823ec6049213b60655",
         "stale": false
       },
       "auth-unavailable": {
@@ -51273,6 +52413,16 @@
         "targetHash": "098bf3197617b283cc8d58efea1c801a2e8c1af4996c5505dc7cdb0c0eff0835",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "b305610f25688f1c0ba6ed5d35958835e986a98c7a55dd85efa61784a26e6e49",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "61981289ec6ff9599da8c8e8edf8ab78486fd2861ec00a6f27a518f061535b63",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "2d8e543f1e55beb43a18d52c6641a5ffa1ffff5fde3758cd66760c5c2c50ef7e",
@@ -51720,6 +52870,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "1959ec81c294ccc2b2f356e8083f20fd409ad20d064928c9ce6d23cdbc676a49",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "bddbaee0e46f2d4b68239dfd221d7b704e16e57cffcde118ab17c3356afa2c99",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "ef8d6a17ebb5e6004085e0ea0c8219876979b3fe09b782888f4ae2fad6940eef",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "c1a23f5f31e9a93cbda0fd738fb656cc3d0727f07b869ee7679e5cfb8bf2df44",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "7e35cdb77b148a57c0d1dda866bed78480b7ce6307d814255ebb20fc8a409d99",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "1fef10e811df291bc094ed6c4d6b547509184ff79cb553325e53e423e1ead47b",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "973d4da4c3dd791fa7f4608fed9d19d7205fd8b66a547cb4004feac303c26768",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "998781e82a6f080863c718376e0967bf0d543c8bd6ac912a2522db7aa8a7f43f",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "ee3f4b6f2091a786d694897d824de12b67917b633eed4b01cb54f360fcb705c0",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "0145432980ae5585b75fcc05cb23d4cd3168fd49149a62f8d8f02f497477138b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "07e869a974efdfbeb100fc2af13ebc068151e6dfc43db5143420e761e758b3e3",
         "stale": false
       },
       "auth-unavailable": {
@@ -53869,6 +55069,16 @@
         "targetHash": "86d4934c66753014188c715ea9ff67f5d1e611ca759e016f58fa0336f7518702",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "0a39ae916224975121a3e4dbd2496b4f708f397b38db8d516365940ccfdf46ae",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "6c2ce37a88b3df4ad2ce08a0f921c7d4f57b40cb7fa8a81974fbda7026fac3b4",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "449f4e576350ceec8046d55b62b00f3c2cced1663d544e4748b66df6998fd852",
@@ -54316,6 +55526,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "19e63c53919b88c6437e5e2f4e651293925bda10e877a788640cf766fc7d41a3",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "71e7be6a56c85d881ccae1e20e2c6c857969fc1742b5b34fb01c9f07939914c4",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "e0ecc975a6783d29becd8d007ced7872fc45bd85f8b5fb971e4654f6d0792f6a",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "e9f09f4d90d65d12b86788fd3fb3a3bbba20ddf40bee8cbd221e67cebc6cc6f2",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "ecedc0485579748301d6a9c790105b8770fd582fec8f74b4510ef6a703dd8d37",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "8a749cb04aa754dc829b3921ead86d020ffd738c6f63e45ca1755043fa72c35f",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "fdf0807cfb2a3a73e4248d5b3180e703b4217f7fa26028cfb35a5f7debad9132",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "243256b18b6bb23b56a1a07917f245e6e34c285b0470d27df511a0a27b403aeb",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "75130527a422841f5de4f1271ad82a5143498e2259700bf377a846392cd863c9",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "3eb269d7e3cd33771266e280d8e2b2cbc70e5ccaafd2fd63ee6592e255e2e6de",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "63ee709f7ae05f35d492e739c16856b9229c0d57343e60c75eb35ae252d730ab",
         "stale": false
       },
       "auth-unavailable": {
@@ -56495,6 +57755,16 @@
         "targetHash": "0f5243e23ebd89eaeaff7414d3cfd137f63a045c64d78a93b12a4a6e420a8701",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "59a5d40af698dad64dc765eb17023c163b27e78abf161061a88f2122d0adaa36",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "9d3d3cae8e97816415743d9f5084c9ae64dd839cefa8e61a9720544cd225771b",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "d96e06e1423370539399a9cb47622b3b8d1119b93ab9b0d1af11788c749d21bd",
@@ -56942,6 +58212,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "5bc48c8f9b74ca470d1a25ccc2ae543206929e8ad9ae3c7e7e9aed2bd0ca242d",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "4ee4bdee2da4cd840099c364ddceb9c4db258e4e141c4c33d252731b35076f6d",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "fbe9530b5cfb5e5b4fd245cb79c6700c2a0eed33b05c59fb502ac7b09a9b2439",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "6cf4c82de788c8dc2b0ec660a6f96dc87b36e4e527636fa578edd30700061783",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "ca2df250a051af5f02ea87e077d246c8f383808da5d130188c2c5230a77807ef",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "ba682f2f9f822ef43629a68f01f3f7fa0a296bbcd460d63f502dc83b73776510",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "2fe1076196e53f9ffdf84a150498e5446f5322f2c67a3f4fdcf8121d0485951e",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "fde9b12f44a2a0a9413dc9df515a28db08843b9cbe947b90062aa5cc156828b1",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "dc3862d36741898e98639106ee6812d9d71b7c0c00169ec7bac71fd6687979c2",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "36a2f3e20352e69bf15419cea1751903d96681131ec3705555622a91c18e9f99",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "299c7bdc6d812ce65d24c3b9c43d4ac21b58fde44812fa4d651fb7f94c12336f",
         "stale": false
       },
       "auth-unavailable": {
@@ -59151,6 +60471,16 @@
         "targetHash": "e2adde734b9036c7dfb415e00d426265243728d7aa08a23154c74f21c738aba0",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "9ed8beeee6cf666152f6f7ccb635ca69f1e806aa1784fe051f472c5e86288318",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "2254db698ccfab7167f14470d70326c49d11e483ee039f255da2bb1300f4a76d",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "9d88aeeb52798cfa05dc29ebfc1be3bb09a48d6b2a9789b89f1360a754ffa6fd",
@@ -59598,6 +60928,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "3b1a88e2106087b9134402a27103ce9663663c0456528531a093ceb7a996e9d1",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "380e691795de8f6fdc6394de64f67973f9c369655a52f361916aaf09d9b3d324",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "2ccf0af7158429ff774f6f761fa9256ebc6c32f667ac636f84b6ab3f1dd5b77b",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "75788c131493f0a2480cecbb4294c08b48a8f3ebd84e5e233253d41362fd450c",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "0ff73cbafdcddd9a39da597535522a3058526c430370904bc7b75c421b19d648",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "5ecd7fc465422456fe39a6d20337320de1c2f611e7445c1f8d11263c050d9b19",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "fc7deada3623c4e9e8b086db9fc7a8ee35465f648c4cfec3be9a409a28816927",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "faf557d2d2839bff1bb2b4271179ba7286bb4cb0ef6758313644ed9ccded8ffd",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "4d7f6a29b0bce94681e1fd387405cf64e1e6f7b322db00ac1c92469277a8adfa",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "b973ca2cd37673fccbafacf411c34de06ce7c955fc1aeff1ecee9539dc6a168b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "e78458ff63f275c9d76f35530fea90d01875a11970277ec00df0eb3cb37d432c",
         "stale": false
       },
       "auth-unavailable": {
@@ -61747,6 +63127,16 @@
         "targetHash": "538dd24cc7f807ce51eea05da85c5e3e64aba71c75a6b767cdf1c8d52c8fde88",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "d190a0162e75bb9b94c5984a6399b09103632464c4bf6515d2fa0942149ff88e",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "38cafd0c778ef0082d0558300ff167febf1b8e89b4e846419ff9867ca284c173",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "ae6a67b3b8a6430e6bf49bfa5d95bb93ca098b5dec5ad7e36d703ce0b406508a",
@@ -62194,6 +63584,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "e0ccc0db3c3422ec705656b03c8213d5022e34b991723144f2d44973ee5a8e4e",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "e86759d25bc79a80cf76dbfc0fc582deb9de4e1c82c429f63ef1bb52fd0e5fad",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "3aaee76ac5605375060c5973a0f73b1657f8ad248768aca47fec0ac76cab09fe",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "7b1fc30937779734f1bbe7a06aaa5bb8bf16befa8464494e30b937ded6508e31",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "68487f3d0a3b38ea6663db124b93bf3488f89b466d1ce8b89aba4e47fa7bc8b0",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "0238afd9198074dda37f34805cc308a9e2efd0e2c24f77d318263047a3565c71",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "3c0dcf6e506e07de6d96c384b32b3421a09a134fd744a78a02499bbbfe96e855",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "463c1758dc0e41be4bb7043360a85b4d4a1540a386e8e0313aa850f5163f458c",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "e7f1a587523cbd4ad31b4ab3623d1a58bfb89b786c315d6fd07015b3303166f7",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "f2cf48649d6344284144cfa3688d745e455bfa3e5ed6f52790207bad522d93d9",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "959f00fce5053aa7b9a3165cd4688d62846cbb0cd6c4b0c9d677f356cba77a02",
         "stale": false
       },
       "auth-unavailable": {
@@ -64358,6 +65798,16 @@
         "targetHash": "4eff838da76e9715289fb77b9f5e8f208c2f2a1111eca0f0d2af3c9c5317acc6",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "b76fb9ac38b9a280265662c834d43201858434f76882c1c69c360eca98638828",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "3aefba772708507d11deaf46632ec920c9ab01df170f820aedf3f2ef10e2408b",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "2f578d908cf43aa7387eaeca8c5bb0e2e5a5fbdb6576b5e2935d79efcfbbc6a6",
@@ -64805,6 +66255,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "8610354131f14dec034730e334ab1fdf3042c88dd7bd9d099a268b7827bbeab0",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "6ede4405652b3674dfd4ae44f2eddad1e8437b9b71170ad825063cbe7cf2916f",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "51a66f449600ba68cd2b62f3885c768152805594796c787855d3769eb398bf9b",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "26fcffbec429f285640a619aff40e25233b1c8414413374e3455055351a8039a",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "c8341fb3d9ed508e83833286825df3f626d4dfc22e02bc37eef8b17dcb1f0333",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "5470ae9cf92a7e9184d1e2dfec21b910bc85d6b4628fd913a947a9dbd9dd57f3",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "805de153d14c134e207a0ed25a0e7b72bcead849cbbe0609d1e5c3d83aeb0648",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "242c83750ebd9eb55e49059c2790276ba7e747a46823fd345063fbc23a0be6ca",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "544d4967f254263a393ca34680154ae8aac86a960f3dafd72629e290d1de5246",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "9373629e612db0ba6ced883105668673e94e6466ad06056102ffdd3398f0c59b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "6bec3a73dab2dc6b064aac97978f5eb46210f7d2be39a87c7ddaf39d20eca18d",
         "stale": false
       },
       "auth-unavailable": {
@@ -66969,6 +68469,16 @@
         "targetHash": "1ff175fc75240e1855f03e13907b43b0f9d9df87c18027439cff88a60ed48c7e",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "457d73d70a8321a3a0424bca29388889bfe3a68c271e4dd12346df95db548a37",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "fe48af41d8b906efb30372d4299310d15eb77d731b35b22c7cf6ccac0ee0730b",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "c436cef906c1c8965514736ee5d405af7e3b11ec453c98858ce4c27c8cc0aa76",
@@ -67416,6 +68926,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "8931b4a0153bad6f83a464c90e046390e04773e28ed89a3078c46dabd081ea2f",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "70ccb26cc13c1c4ae5c73d0f8bc22f1ff2796aa6074978f5640bba1e082bb350",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "7da521a971aa9004c5290a57ccf2fbe4bf1415bd18e5449dade23b9bd2ad4def",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "f47ea7b4189816ecea839e50353b9453abd184e8af4062483bb522ac5b99d4ff",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "c3cab5c2807b382e4721632bbb968a1e75deb83d4bcb44823d2800551492840a",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "f021e51fca6c45019eb558f2d3a8fd2d5ce68576a1027768d28d897626067a49",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "dac3b95e4ffff2266ad526ba42e545b82099c699b41fbafed987cbb0acb5506a",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "a2c59611572c4a1bf3c52f6b8474af3a68146e4e162f24da714ea4251ba08094",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "baeb117507f873c8c046ec7c9a11025edf3ef2ac922cc73be320c54d7e421a2d",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "cd18acc08bd7380217babdf55a63612c1fc485ae823488ef107a3a24b7c64fc0",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "6dc76aed9c11e8f7827083fbc00307fa71a04c0493bf610c2acf06a756a002a8",
         "stale": false
       },
       "auth-unavailable": {
@@ -69595,6 +71155,16 @@
         "targetHash": "6052542256ad3beb1bf00d7ce0d879d4216e3e492c4f8942fd958af9d61c30f3",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "1418582b54fab463bba9b0aaec6a9699e45916d01aefb2c272c4c7d3d858b331",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "e382ae3d7399ac424e0c8675cbf4053f3f14c845981af069e23d2cf832b788c9",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "632642852e20f8ed2d45b603f83a253d42dc3c9c8238215947f6800ca5147df4",
@@ -70042,6 +71612,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "44f6268b313eb7aa7431942fb585294b7951db1917a3180ad23da56eadd47d40",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "c6cfa3c11bd334155530ebacab635c915746df9ad588c3fee26c3ab777d7e235",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "20a94d8e1dab95d5d5ed41d95df0f2f269a08c81c36a0e29e1140d2cdda197b0",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "e04574b0f49e49f8752f592c4c01094db91f6888d4c13152fb926aefa4b64894",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "4d85cbc1ff80705d06ca2b472ab7d556fb5ed0d60406fb016a2fc732396a7fb7",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "7b75cab9a89671a10bb329904246342718f23a184fdb21c8fe41c1ce1e16043e",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "4a88f34c5a635e1d819cdc06be759bee8df314fcca226e706a12f731cef78216",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "fc07c6617c41d29ed38b7ea9cc9f0eb07b0653045d6ab78a3062f5887d9c48ff",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "0efa879e6b32608b4dbff43715d9fd20d4a4fc01fc685e0c1d069ae05d11e5ad",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "d4bbdc964190a3179d7c15e9bdeac79cedb9f52c766d16d04225f11dfa6b8c79",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "c77fb9bbf6b6b0c75242e28affd976a9b2bd44e6744f33c1a0f91b2200bf5929",
         "stale": false
       },
       "auth-unavailable": {
@@ -72191,6 +73811,16 @@
         "targetHash": "6d0f3e3f0f5b148bb56b844dcf74ff291f0be574bff1097680dc8ec90a0d60d3",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "c07c5525c1b64dbdbcaee40ea1451abf039f3c2003b6ee73249b9a3d2ebdee64",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "dae57e5afa53c540ecda918a626226f989398db5f22d5f234334710ae02c6d16",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "251da5eeb4ece03a2a258214d58909ef82bc53b12e353834c3f04f766266e28f",
@@ -72638,6 +74268,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "c925bf9057205c939f078480d05e81555869cbc3b442b5e6afc795908d72833d",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "a819ec4023d6217408e57e884f8f55529805ea55696d7632b1f8fd3dde6ce11e",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "7d382afbd5cd52a665b99a48148696bdbc4e97dbb0fc9b13fda68f90c3948112",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "6a080cc25fe6425c14cd64abc2e1f019bf189ac87ebb93cfa11e96bb94c300f7",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "28f05a8540b3465a32d8972f368428edc54b0f588c838b3201583f6c0e4c4c8b",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "ab16a8c8e214a75c135a2043e337cf053bfe0758b6182296c7ed687e379e42a7",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "278bca4cfb69ea922f3d7ba078379286870af14231ef32fab1a1524aebe8cf83",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "57a3b1c7d5ab7147862ec87c25a1be084a1326b3ab69a6503fa39d96a535b01e",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "93fe426e9452d75c58e5f2561cde6a97dd1e9c891b7849d4be3459cd6ee4a761",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "05638e18be4643dbab3eb93e5893df435bcfa71f5cc2cd2f74c33c6b1bd6e6d5",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "03cdd91b8ae07c9770ce0605c3b7eab4cc6934e65e0a79395950b58dfa90c90c",
         "stale": false
       },
       "auth-unavailable": {
@@ -74787,6 +76467,16 @@
         "targetHash": "d3837e705d7a1f2b6eabbe386a65055176376ff2237a2887f5ec2e77a4fbfcef",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "d63659cfd44e149e70863a24c9529a4c69a13b00836c4ec1a17ff9d22cb8367b",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "662627233e17fde3ab57bddd0ef95277aa467d5d1b944f11f6f3b4635a6941b6",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "d4ee9c691e819429738410ee6254bc44c0922bf468d79e5819f472f348f45ad4",
@@ -75234,6 +76924,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "69f2d7b8814483097d6b8d86fcb515b40a9429cde38157069fff53121176dc10",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "15055348ca13b6e7140a09547d6324abf4e4da9a7cf206f0bd1761b378f5b2b9",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "cd03f2b7fb8f1f5b53d9fcba88b9cd75abffcbd73f39f9474a6e266f79409ed9",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "a22f343ce58fba1888cf1aa7218005176d93add0e7264d2dc98518246a41fc5b",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "c11ba0cbd2e11de56618bae9a284fafe8d445c40d33f0e409b9306330cec54a8",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "295045ab0a538134e1930046a057b5983aee887fa5c6b2da4729ecbaf6cdef1d",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "35b6249203323f48a16912287f3c2f50930e0e6ee81264f1b75aea7721b9e13d",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "0fe3ca60c21c189f7d2026604fa3e14b3dc659d7faf1f29d725c74bfa57289f3",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "0a6ae3c7a6daa0560c570ab1f49e7c048645f6e4793fce8af5b9d5e816320362",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "e3d4c34ca231debf72d824505d894d3f6422ea353a7780942e13b903360f9430",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "85129c1f36fa053e9c89bcf9839f5806fa976f0107b6ec6c0d3c4ae277255d06",
         "stale": false
       },
       "auth-unavailable": {
@@ -77383,6 +79123,16 @@
         "targetHash": "396cf371b210fd6655175d790eec785fce75f1e7193e7359df052d444ca16b7e",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "cc225545c6694a4158245bbddaa71a9a0f549733d2c3bff236bfc396c87bb6bb",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "4a5e26f0469c134edd04089e6cb01a3222a39aa34e07db7f4c95fcea6b586c3f",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "449f4e576350ceec8046d55b62b00f3c2cced1663d544e4748b66df6998fd852",
@@ -77830,6 +79580,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "279e81b7121b6ac088fbcda7647dee2797e6e761177dedcc6e7d2005ff5a3977",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "fbbbbea9931409daed5d7865b4bd6fd2d8c97d0e970858df735b19ed483ea958",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "2231398db7c5fc6452bb44fda9577634f289f80969ecc771e5176bd8809d8ecd",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "832c1f8b6af6b526058f073bc3b0993f53b57781c3d65d0dfd9f05aeca6464b5",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "2ef8ae874b2d90a782cabe949acc97c73bd398211e11b8172b0fed89dc2dfa7b",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "5d84cfcc3e5e9124e7156694c6803b2192e278099f5cb814fd2eb878983d85db",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "7100d4e1430227dc13e8d1c173de842d2ad1a21360794151ca0663f8645a4cdc",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "9fff1c8ac331a94230c0c539af092aa4b520843b107bc0191306bfbcb1c35542",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "04139a323156e160fc079f655f4f8fdbdf264322fb2f90c18371e5a79d8f5309",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "f0246e3f117228fc366541fa8b804fbcf59f8f8078124e0aa1b307217da75b0b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "dcb41691578c6f4dbfc99fa7a98a2ee7908d2bcf1190b3764c9d6bbc35dbee04",
         "stale": false
       },
       "auth-unavailable": {
@@ -79979,6 +81779,16 @@
         "targetHash": "a322c188739bf3ff7cfc08af51f71241c9dac24903162b0dbd4f573395e776a9",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "9a8357d1e640d9ddd78ff2892c709d9a0bdc8135bcf9058b93535bd34fd83179",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "e780074e573ff28e7bde4666eadaf0c0fd72f6ebc9adf92b0007b80a7f3d35e4",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "00a62da279f81ae49274b1547581d3aee5b1e57242c0575572b49dad4b245cca",
@@ -80426,6 +82236,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "ec5851e36ee6cc496b97b162ff1cf0d350890b36ba00137df2a978fa1265436c",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "658df96cb5a1b1665ab6261fbe9e7f3b6a03bd0cb11eefe2a9879415d3d5bc2e",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "4afd669ce4dd946899cff1c6b7ec349d4e07d4e8b3c68b3450dfce3f71658674",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "0b9641757e86de14106b04adacdea856cc46e8478c2d92fe191e48974a050497",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "39ba6f827ad05933fb2b767c2276bf1b3447e15990341362cfb0ea332a5bebf3",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "dfabe0ac6b0a08f8d3ec11c53a646e557deacc61a2413350d6e844a021660a38",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "efeddb51bf218f1312669f2f296f0ab4e4fc36574c24f5fb0ccf201e13640088",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "e7fe03282ceab01bb895928beb6579becf5951c95f5f70b28919951b0a42699d",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "14cab7b18c8fb2ff09fbaf637282cf9363bb845aaa9b19be0cd00c31190d37eb",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "c97e4f8f8889ef516383ac4aacfdda2522bf6e1771fe911b9c87cef0063d6493",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "5247f7a475f07fa84393c2e4ff78e8ba923bfc083f42a959ad45e763bafd63be",
         "stale": false
       },
       "auth-unavailable": {
@@ -82590,6 +84450,16 @@
         "targetHash": "0ab7dcb5cea1c27529a0c7819c11de41e7101a08a1a73d366af3759fd9bd6be5",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "1fb611f9708096c376ffed153359110b3b170375b3deb0d28b3a5dd9835a9930",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "801531f9169578818e672b09fdd77f6312e690a13ac712d1caad35db14845d1f",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "cdd97b03dd86e49acb898c57026380db5c6a3e2be6bd0626f65bb9b30e6b9d17",
@@ -83037,6 +84907,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "dce7795d1cf235dab7b6985c9853342fbe95252a6bcfc23393e2b1b8e3de0044",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "c6a94985d2ec22d746a38a87acaf392581c2e688d09ae299fe99a30b3a0efd22",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "829cb19661d31c236a48f981bf3e043cf7a92e43c353b2c7c4172380c851b553",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "2743a9dda8272793d4efea12292e7edef55f61c423b9516b6d6be6fe4685af14",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "7e281020d826195fa50c9f289760728d92a1ecba05139e3b7a90bc23c94c055a",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "a70b1a3dac974584f99d2d505b7ec190705ab3fcc73d0c3a3c38bf43f9e27604",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "2c6cc43ebd52fb3bf4ba0bee4f56879b9e1356dcb43e2ff7e834d67a6238adc0",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "e398e2a0e17fbe591fd0262eacfe4d7cf7a76f7d2a2f42b018a5bd65badf39fe",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "3d58b225368cbf5998ddbc92edd76a29efe3050550c9b6167d4e73827b19fde0",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "b5440bd82c97ccd5e1efb05e035cf4efc36daa204ccb421dfe4d6a460f7a6b12",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "2ee5c8f28b6cf9cbd95e053cacdc78e4f3df8f90d046a31278a43a2c86dac7d3",
         "stale": false
       },
       "auth-unavailable": {
@@ -85186,6 +87106,16 @@
         "targetHash": "86be2b20374596b19e408d1c82852f9e682e35d151764fa282bb6841ef3f98fc",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "c5ac36b90c5d6b0d17041259cbafda0d60557b99c11ab65b9cb8b23962535c1a",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "f10221cacf5494a468388bfa2488c1a36c103d8cbebd73cf1a5a8d03306df010",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "637d49c292d44d0a578a26b68c430f37c78c567c7db4367458e0ffca3d1b7518",
@@ -85633,6 +87563,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "3d293bcad2ce880d31779882080b487ab857cbe28999d68a91da4ff1ab6a997d",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "fc7897a9357cad15c5e2d74aa7bc337a2ab527e9687eca1a8e5ab9841135c773",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "d6162b8dbdd96eb33de9df0eaaa2edd0a47f2719bd83f1754477e547e39314c1",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "7b922a5c274b8b7209ba56878af4abc8cbda4f81c30a801616b44556bdff9c01",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "8d66790ebd25863a336589ad22602f9ef2f8dec59fb0ce7e043c37049f51d596",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "ca3f837ac1098def273f76e5e14e038ec9674fc20a07a06a1392b1a1f265395e",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "0a171a1ecaed70ff911023530705b223df7065f5ae90fa757920e2b4862fdd7a",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "a82f50ae48be641cf7dc09e893309fd341a3c9795cc18588e14173d3c511b141",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "5d8ae3e5ff4b825d1e41b27a95152c87a4c8dd868018bae9d87ca0b003801f07",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "dccf9af4b679925f387232a9a6f77259ad370507d92560bf71e91d6fca535a40",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "76dc3aecf6b8b96b39e3ad27f6ce1bcc2a50e22b968e941de61be95e992b990c",
         "stale": false
       },
       "auth-unavailable": {
@@ -87782,6 +89762,16 @@
         "targetHash": "6bde9ab29a2af433d34eae8a83a6e06ac2a64d906f060cf870952d7f2f91fa4f",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "241e4bff3c4c6248594053a2ec5c9bea644d4f8b352b258bed64854b007ca41c",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "5ca4a9fe43c303ef4298fe9a167a7a1f4ec36789d1f3a4e7f791fb591467e90d",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "ce3fdb0e9eed2b8ad4bf2dfea678f787c93b403c9980da9a7a2a107245bf2af6",
@@ -88229,6 +90219,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "e07ae33bef1a93a756fc35533baad1710d6392c094ea6901e5b3a8a3a3f22d4a",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "feb8cedb6bbb6292bdc1bce6424973858b0b868e46886e3bb6d82da5d471e1ca",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "f93bbdfc1ca3bd7693f155588d08ed50252b79b60c75e079e41db69a5d15fa7b",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "46de081acea7ba1699e353b738549bd61318c0908657006f32d2f550fd86db6d",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "a2016b3fcd9527a8c1634d432536c73b4cd6ea36a4ff9bd9b323eef20cfbb6b4",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "63b91515022b55073bc4e0ecf862126e4ac35b92a9779b6fa22f108300c3c51a",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "2b399b073a8dfc50c999feb6015a39d09e36e0cf1ae82b28ffe72fbc075d747c",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "bbf85ab7cd899ed9d5e81a5878a925cb525e67bc52b25574d99618d0c99d09cb",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "e94b551226c121e4af0b17ea5914b495dabc71deaa4e052e6468d6066f6a8058",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "f47521619c922c9a18d58eb44c9514af15d7f8311243f0926471d5cd28f0c13b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "e9f38d7d9e2c4b0a280089bc0410bc7e1723c4e7ae8891546b85163c84c3db15",
         "stale": false
       },
       "auth-unavailable": {
@@ -90378,6 +92418,16 @@
         "targetHash": "7cab2364ec5eda08e68b4159270dd4839dda1301f8edd6605306be0279509af7",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "5e9039558c74cecb14b3de83568dc2864b1da3e38a9a38477b64be7d0ec24f7b",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "d52cbfcb4c914ffbe030812350c1a7a07c08f994281dc740c2b893936fd81e46",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "1999eb302ad83fbe1eff1367093a935a3c6e279bc2f19aa74cf630eb6676ba9d",
@@ -90825,6 +92875,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "0aca98d2df13b1c6c63168fde21865a7df28dc9de9bb6277757009420604597a",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "39beb67cc6a4f73e06d008613e94ba1b8e27f18896bf78df608694845f88fa3e",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "66f9ed7a49968c2b6580b77304f9291647c30b36cce3479f6225299e7fba0cc2",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "96bf10a1d4b1d1ba80bbc9ea9d1c302320aec90fc8769a759d9e243e9b2dad10",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "9e5c9c27a801713191a0c559e52b5139b48bd07225b457b5be78ebde537b5ba2",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "67b1efd312f01a3a17107f9295a3f82355d157e29db32b9b5e8268150ea2d5cd",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "b657b0a92e032d7a3a2bc3b7fe0360eb778edd376e5481df232894f094ec412c",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "393df8c92e3fa11a84f4f522db467fa05261676156b09d32eded658de157b2c5",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "17ae07cff21190b67c0199322d4ac03673943f086c3deddaba06d0f179b50a0c",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "0eecb87f91073f5ab2f134bc4de7ee0a6278ef407f3467681bcd8181c9b5bab9",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "decbb8361f59b81da348a8825b70dcdd7055237e6d406c3723802fa3df9df105",
         "stale": false
       },
       "auth-unavailable": {
@@ -92974,6 +95074,16 @@
         "targetHash": "70c09203807f67dff000fb50a564908d5526c1b67e87ee9a477889837a08affe",
         "stale": false
       },
+      "profile-steam-unverified": {
+        "sourceHash": "fb17ff1e7e941e78df44ff740924873326432970a017ec017876e7fc57ab4a49",
+        "targetHash": "c1b46b6d4498f5050f84987ece3ca5d4808f254b49e69b79e3d12dd3987a7f29",
+        "stale": false
+      },
+      "profile-steam-verified": {
+        "sourceHash": "7ec9cfe221f7153dae89bbc4ce63353bde8160e6c4642c0291674a250de22351",
+        "targetHash": "74d9e10a875fb9104833a52a7105719c80d81982a66a0afcc9f9159015221d65",
+        "stale": false
+      },
       "profile-tab-about": {
         "sourceHash": "1359ec883b211e729ff91608fc944ffbb03ac804d3f951425af0cc33b3e187cc",
         "targetHash": "dcc4c04c9eb69594ed40ec42e8840f7e7800c7900dd991e7dbbc449db013f2f5",
@@ -93421,6 +95531,56 @@
       "auth-signing-in": {
         "sourceHash": "8b9d3de8ae00c89c3bdf6548b6acd402d64313654b93a3c8f4a4717324e13a00",
         "targetHash": "6a81161b6f536d1808e03cd34530f3d25d943bab00092ae1ed4d7b3e882754d5",
+        "stale": false
+      },
+      "auth-steam-cancelled": {
+        "sourceHash": "2a430ae991851e3adeb3dbdea8297b7f51cc79293b77aa41e6c440922dce82ba",
+        "targetHash": "bdcb6d34911eac04709d87b06bb796b31bfc01f0fa14865c177a46fa8ad27199",
+        "stale": false
+      },
+      "auth-steam-claim-help": {
+        "sourceHash": "42b8e4f483c1d12c3ff26615b58e877c4287e14a7bfb6e0bd971f391638da605",
+        "targetHash": "d66df360a96e849a1ba0e73e6853f5af3a221dc1566ae04759b38ae2cbcfc8fa",
+        "stale": false
+      },
+      "auth-steam-confirm-link": {
+        "sourceHash": "13bef6e129b882cea3781042be82e10dbe0f030635a158fc995aa2711c9b078f",
+        "targetHash": "1631bfecd3a887fc90d17b99ce9365c23c33e6fb10e91e07cc9ac8d031d9c265",
+        "stale": false
+      },
+      "auth-steam-conflict": {
+        "sourceHash": "c438fcac606d4ef4e03589568795a18989f1cf4eef300d38956bfaaa3831c29a",
+        "targetHash": "094cc785ba51b7575ec495a36e0011e3dc0ed1b2b17915b10b9e6ff4bf93248e",
+        "stale": false
+      },
+      "auth-steam-invalid": {
+        "sourceHash": "806fa9b45da612dd3e5b6ad423f22db520ce3d6a7e935b0866fc32b03d8164b1",
+        "targetHash": "c58ffe1af3f5f792af330bcfe722c3c4c58c03f5dfbdf463706c02c64580b7d0",
+        "stale": false
+      },
+      "auth-steam-link": {
+        "sourceHash": "2cd4192866ef40435059dc4bab2b92e653fd5be742a1ad9323178866da416d93",
+        "targetHash": "fa15e61f38c2c96c32f0171560239f58f18328a653de675ef94f3efdafa8eb6d",
+        "stale": false
+      },
+      "auth-steam-replace": {
+        "sourceHash": "bf43787d9a2c028ee8fbbbfc78997f71cb7bb6bd240b691fdb185a06c5e2737f",
+        "targetHash": "10f63002c620e230f989a9582ff7ae07b9c5e72c35a4b2999c8f47043c37bc3e",
+        "stale": false
+      },
+      "auth-steam-replace-help": {
+        "sourceHash": "9f17037026dd855f8f33f948902c398b0428bd1b1e60ebba2e9ea8ffcd0360eb",
+        "targetHash": "11ff953668788110e9aae555be9ef5eb939ea243ab22f4ca1f174cff176afd42",
+        "stale": false
+      },
+      "auth-steam-sign-in": {
+        "sourceHash": "aa3aac123b530a5223221d4509742a55e73942e6e06081ed045c94c6bc0b8f7d",
+        "targetHash": "63b23befa2578a75a4a222476fbe75dbcca56f736648edc2affaf1ce8703351b",
+        "stale": false
+      },
+      "auth-steam-unavailable": {
+        "sourceHash": "0f7ac5bc2331625dac9681f2a5860ee46fffae9dfe89991e9bed0f5552795c4d",
+        "targetHash": "b0da32dfef3a967a6b4db4ef88a7d8075b2434fce69e7d168ac90a86588e639f",
         "stale": false
       },
       "auth-unavailable": {

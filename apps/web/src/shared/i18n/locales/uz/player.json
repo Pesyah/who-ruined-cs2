@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{expected}} ta raunddan {{observed}} tasi",
   "profile-service-unavailable": "O‘yinchi profillari vaqtincha mavjud emas.",
   "profile-stale": "Profil eskirgan bo‘lishi mumkin. Oxirgi saqlangan maʼlumotlar ko‘rsatilgan.",
+  "profile-steam-unverified": "Steam hisobiga egalik tasdiqlanmagan",
+  "profile-steam-verified": "Steam orqali tasdiqlangan",
   "profile-tab-about": "Men haqimda",
   "profile-tab-matches": "Barcha o‘yinlar",
   "profile-tab-stats": "Statistika",

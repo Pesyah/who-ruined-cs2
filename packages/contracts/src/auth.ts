@@ -6,6 +6,7 @@ export const authErrorCodeSchema = z.enum([
   'INVALID_CREDENTIALS', 'UNAUTHENTICATED', 'SESSION_EXPIRED', 'AUTH_ORIGIN_NOT_ALLOWED',
   'RATE_LIMITED', 'AUTH_UNAVAILABLE', 'INVALID_REQUEST', 'NOT_FOUND', 'SIZE_LIMIT',
   'REQUEST_TIMEOUT', 'REQUEST_URI_TOO_LONG', 'USERNAME_TAKEN',
+  'STEAM_LINK_REQUIRED', 'STEAM_LINK_CONFLICT', 'STEAM_FLOW_INVALID',
 ]);
 export type AuthErrorCode = z.infer<typeof authErrorCodeSchema>;
 export const authErrorEnvelopeSchema = z.object({
@@ -51,7 +52,7 @@ export const authPlayerLinkInputSchema = z.object({
 export type AuthPlayerLinkInput = z.infer<typeof authPlayerLinkInputSchema>;
 
 const playerLinkVersion = z.literal('auth-player-link@1');
-export const authPlayerLinkSchema = z.discriminatedUnion('state', [
+export const authPlayerLinkSchema = z.union([
   z.object({ schemaVersion: playerLinkVersion, state: z.literal('UNLINKED') }).strict(),
   authPlayerLinkInputSchema.extend({
     schemaVersion: playerLinkVersion,
@@ -59,5 +60,23 @@ export const authPlayerLinkSchema = z.discriminatedUnion('state', [
     source: z.literal('MANUAL'),
     verificationStatus: z.literal('UNVERIFIED'),
   }),
+  authPlayerLinkInputSchema.extend({
+    schemaVersion: z.literal('auth-player-link@2'),
+    state: z.literal('LINKED'),
+    source: z.literal('STEAM'),
+    verificationStatus: z.literal('VERIFIED'),
+  }),
 ]);
 export type AuthPlayerLink = z.infer<typeof authPlayerLinkSchema>;
+
+export const authSteamStartSchema = z.discriminatedUnion('mode', [
+  z.strictObject({ mode: z.literal('LOGIN') }),
+  z.strictObject({ mode: z.literal('LINK') }),
+  z.strictObject({ mode: z.literal('REPLACE'), password: authLoginSchema.shape.password }),
+]);
+export type AuthSteamStart = z.infer<typeof authSteamStartSchema>;
+export const authSteamStateSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/u);
+export const authSteamFinishSchema = z.strictObject({ state: authSteamStateSchema, claim: z.boolean() });
+export const authSteamRedirectSchema = z.strictObject({
+  url: z.string().regex(/^https:\/\/steamcommunity\.com\/openid\/login\?/u),
+});

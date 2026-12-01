@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} kierrosta",
   "profile-service-unavailable": "Pelaajaprofiilit eivät ole tilapäisesti käytettävissä.",
   "profile-stale": "Profiili voi olla vanhentunut. Näytetään viimeksi tallennetut tiedot.",
+  "profile-steam-unverified": "Steam-tilin omistajuutta ei ole vahvistettu",
+  "profile-steam-verified": "Vahvistettu Steamissa",
   "profile-tab-about": "Tietoa minusta",
   "profile-tab-matches": "Kaikki ottelut",
   "profile-tab-stats": "Tilastot",

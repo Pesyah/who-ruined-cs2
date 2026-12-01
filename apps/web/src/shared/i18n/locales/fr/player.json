@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} manches",
   "profile-service-unavailable": "Les profils des joueurs sont temporairement indisponibles.",
   "profile-stale": "Ce profil est peut-être obsolète. Les dernières données enregistrées sont affichées.",
+  "profile-steam-unverified": "La propriété du compte Steam n’a pas été vérifiée",
+  "profile-steam-verified": "Vérifié via Steam",
   "profile-tab-about": "À propos de moi",
   "profile-tab-matches": "Tous les matchs",
   "profile-tab-stats": "Statistiques",

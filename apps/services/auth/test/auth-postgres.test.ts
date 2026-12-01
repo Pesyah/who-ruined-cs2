@@ -1,6 +1,7 @@
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { authPlayerLinkSchema } from '@who-ruined/contracts';
 import { PrismaClient } from '../generated/client/index.js';
 import { createLocalUser, maintainLocalUser } from '../src/local-users.js';
 import { readAuthConfig } from '../src/runtime.js';
@@ -32,6 +33,35 @@ describe.skipIf(!target)('Auth transactions on PostgreSQL', () => {
   let other: AuthService;
   const login = (username: string, password = fixturePassword) => auth.authenticateWithPassword(username, password, '192.0.2.1');
   const create = (username: string) => createLocalUser(db, username, 'Synthetic test account', fixturePassword, config.passwordCost);
+  const namespace = 'http://specs.openid.net/auth/2.0';
+  const verifySyntheticSteam: typeof fetch = async (url, init) => {
+    expect(url).toBe('https://steamcommunity.com/openid/login');
+    expect(init?.redirect).toBe('error');
+    expect(init?.body).toBeInstanceOf(URLSearchParams);
+    const form = init?.body as URLSearchParams;
+    expect(form.get('openid.mode')).toBe('check_authentication');
+    if (form.get('openid.sig') === 'offline') throw new Error('Synthetic Steam outage');
+    return new Response('ns:' + namespace + '\nis_valid:' + (form.get('openid.sig') === 'synthetic-valid') + '\n');
+  };
+  const begin = (accessToken?: string, service = auth, password?: string) => service.startSteam('192.0.2.92', accessToken, password);
+  function assertion(flow: Awaited<ReturnType<typeof begin>>, steamId: string, signature = 'synthetic-valid') {
+    const returnTo = new URL(flow.url).searchParams.get('openid.return_to')!;
+    const query = new URL(returnTo).searchParams;
+    const subject = 'http://steamcommunity.com/openid/id/' + steamId;
+    for (const [name, value] of Object.entries({
+      ns: namespace, mode: 'id_res', op_endpoint: 'https://steamcommunity.com/openid/login', claimed_id: subject,
+      identity: subject, return_to: returnTo, response_nonce: new Date().toISOString().replace(/\.\d{3}Z/u, 'Z') + randomUUID(),
+      assoc_handle: 'fixture', signed: 'op_endpoint,claimed_id,identity,return_to,response_nonce,assoc_handle', sig: signature,
+    })) query.set('openid.' + name, value);
+    return query;
+  }
+  const finish = (flow: Awaited<ReturnType<typeof begin>>, claim = false, token: string | null = null, service = auth) =>
+    service.finishSteam(flow.key, flow.key.split('.')[0]!, claim, token);
+  async function verified(steamId: string, accessToken?: string, service = auth, password?: string) {
+    const flow = await begin(accessToken, service, password);
+    await expect(service.acceptSteamCallback(assertion(flow, steamId).toString(), flow.key)).resolves.toMatchObject({ result: 'ready' });
+    return flow;
+  }
 
   beforeAll(async () => {
     const url = new URL(target!);
@@ -39,11 +69,14 @@ describe.skipIf(!target)('Auth transactions on PostgreSQL', () => {
     db = new PrismaClient({ datasourceUrl: url.href });
     second = new PrismaClient({ datasourceUrl: url.href });
     await db.$executeRawUnsafe(`CREATE SCHEMA "${schema}"`);
-    for (const migration of ['20261127220000_auth_initial', '20261128123000_auth_player_link']) {
+    for (const migration of ['20261127220000_auth_initial', '20261128123000_auth_player_link', '20261201120000_auth_steam_openid']) {
       const sql = await readFile(new URL(`../prisma/migrations/${migration}/migration.sql`, import.meta.url), 'utf8');
       for (const part of sql.split(';').map(value => value.trim()).filter(Boolean)) await db.$executeRawUnsafe(part);
     }
-    [auth, other] = await Promise.all([AuthService.create(db, config, keys), AuthService.create(second, config, keys)]);
+    [auth, other] = await Promise.all([
+      AuthService.create(db, config, keys, undefined, verifySyntheticSteam),
+      AuthService.create(second, config, keys, undefined, verifySyntheticSteam),
+    ]);
   }, 20_000);
 
   afterAll(async () => {
@@ -75,6 +108,118 @@ describe.skipIf(!target)('Auth transactions on PostgreSQL', () => {
     const replacement = await AuthService.create(second, config, keys);
     await expect(replacement.me(issued.body.accessToken)).resolves.toEqual(issued.body.user);
     await expect(replacement.refresh(issued.refreshToken)).resolves.toHaveProperty('body.user.id', user.id);
+  });
+
+  it('creates a Steam-only user, reuses its UUID and refuses to remove its verified link', async () => {
+    const steamId = '76561197960265801';
+    const flow = await verified(steamId);
+    const competingFlow = await verified(steamId, undefined, other);
+    const [issued, concurrent] = await Promise.all([finish(flow), finish(competingFlow, false, null, other)]);
+    const user = issued.body.user;
+    expect(concurrent.body.user.id).toBe(user.id);
+    expect(user.username).toBeNull();
+    expect(await db.authPassword.count({ where: { userId: user.id } })).toBe(0);
+    expect(authPlayerLinkSchema.parse(await auth.readPlayerLink(issued.body.accessToken))).toMatchObject({
+      schemaVersion: 'auth-player-link@2', steamId, source: 'STEAM', verificationStatus: 'VERIFIED',
+    });
+    await expect(auth.deletePlayerLink(issued.body.accessToken)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    await expect(auth.savePlayerLink(issued.body.accessToken, { steamId: '76561197960265810', nickname: 'Fixture' }))
+      .rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    await expect(begin(issued.body.accessToken, auth, fixturePassword)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    await expect(finish(flow)).rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    const repeat = await finish(await verified(steamId));
+    expect(repeat.body.user.id).toBe(user.id);
+    await expect(auth.refresh(repeat.refreshToken)).resolves.toMatchObject({ body: { user } });
+  });
+
+  it('requires authentication and explicit selection when several manual links use the same SteamID', async () => {
+    const steamId = '76561197960265802';
+    const first = await auth.register({ username: 'claim-first', password: fixturePassword, steamId }, '192.0.2.93');
+    const secondAccount = await auth.register({ username: 'claim-second', password: fixturePassword, steamId }, '192.0.2.93');
+    const unrelated = await auth.register({ username: 'claim-unrelated', password: fixturePassword }, '192.0.2.93');
+    const count = await db.authUser.count();
+    const flow = await verified(steamId);
+    await expect(finish(flow, false, first.refreshToken)).rejects.toMatchObject({ code: 'STEAM_LINK_REQUIRED' });
+    await expect(finish(flow, true)).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    await expect(finish(flow, true, unrelated.refreshToken)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    const unrelatedFlow = await verified(steamId, unrelated.body.accessToken);
+    await expect(finish(unrelatedFlow, false, unrelated.refreshToken)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    const passwordLogin = await login('claim-second');
+    expect((await finish(flow, true, passwordLogin.refreshToken)).body.user.id).toBe(secondAccount.body.user.id);
+    expect(await db.authUser.count()).toBe(count);
+    await expect(auth.readPlayerLink(first.body.accessToken)).resolves.toHaveProperty('verificationStatus', 'UNVERIFIED');
+    await expect(auth.readPlayerLink(secondAccount.body.accessToken)).resolves.toHaveProperty('verificationStatus', 'VERIFIED');
+    await expect(finish(await verified(steamId))).resolves.toHaveProperty('body.user.id', secondAccount.body.user.id);
+    const otherFlow = await verified(steamId, first.body.accessToken);
+    await expect(finish(otherFlow, false, first.refreshToken)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    await expect(login('claim-second')).resolves.toHaveProperty('body.user.id', secondAccount.body.user.id);
+  });
+
+  it('serializes competing accounts on different connections and binds each link to its original session', async () => {
+    const steamId = '76561197960265803';
+    await create('steam-first');
+    await create('steam-second');
+    const a = await login('steam-first');
+    const b = await login('steam-second');
+    const first = await verified(steamId, a.body.accessToken);
+    const secondFlow = await verified(steamId, b.body.accessToken, other);
+    await expect(finish(first, false, b.refreshToken)).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    const results = await Promise.allSettled([finish(first, false, a.refreshToken), finish(secondFlow, false, b.refreshToken, other)]);
+    expect(results.filter(result => result.status === 'fulfilled')).toHaveLength(1);
+    expect(results.find(result => result.status === 'rejected')).toMatchObject({ reason: { code: 'STEAM_LINK_CONFLICT' } });
+    expect(await db.authExternalIdentity.count({ where: { providerUserId: steamId } })).toBe(1);
+  });
+
+  it('requires the Who Ruined password and a fresh Steam assertion to replace an identity', async () => {
+    const oldId = '76561197960265804';
+    const newId = '76561197960265805';
+    await create('steam-replace');
+    const account = await login('steam-replace');
+    await finish(await verified(oldId, account.body.accessToken), false, account.refreshToken);
+    const oldSession = await finish(await verified(oldId));
+    await expect(begin(account.body.accessToken, auth, 'wrong-password')).rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    const plainLink = await verified(newId, account.body.accessToken);
+    await expect(finish(plainLink, false, account.refreshToken)).rejects.toMatchObject({ code: 'STEAM_LINK_CONFLICT' });
+    const replacement = await verified(newId, account.body.accessToken, auth, fixturePassword);
+    const kept = await finish(replacement, false, account.refreshToken);
+    expect(kept.body.user.id).toBe(account.body.user.id);
+    await expect(auth.me(oldSession.body.accessToken)).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    await expect(auth.readPlayerLink(kept.body.accessToken)).resolves.toHaveProperty('steamId', newId);
+    expect(await db.authExternalIdentity.count({ where: { providerUserId: oldId } })).toBe(0);
+  });
+
+  it('rejects forged, misbound and expired responses, consumes callbacks once and handles cancellation and outages', async () => {
+    const steamId = '76561197960265806';
+    const bad = await begin();
+    await expect(auth.acceptSteamCallback(assertion(bad, steamId, 'forged').toString(), bad.key))
+      .rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    await expect(auth.acceptSteamCallback(assertion(bad, steamId).toString(), bad.key))
+      .rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    for (const [field, value] of [
+      ['openid.return_to', 'https://wrong.example/callback'], ['openid.realm', 'https://wrong.example/'],
+      ['openid.op_endpoint', 'https://wrong.example/openid'], ['openid.signed', 'identity'],
+      ['openid.claimed_id', 'http://steamcommunity.com/openid/id/76561197960265807'],
+      ['openid.response_nonce', '2000-01-01T00:00:00Zold'],
+    ] as const) {
+      const flow = await begin();
+      const query = assertion(flow, steamId);
+      query.set(field, value);
+      await expect(auth.acceptSteamCallback(query.toString(), flow.key)).rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    }
+    const expired = await begin();
+    await db.authSteamFlow.update({ where: { digest: secretDigest(expired.key.split('.')[0]!) }, data: { expiresAt: new Date(0) } });
+    await expect(auth.acceptSteamCallback(assertion(expired, steamId).toString(), expired.key))
+      .rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    const cancelled = await begin();
+    const query = assertion(cancelled, steamId);
+    query.set('openid.mode', 'cancel');
+    await expect(auth.acceptSteamCallback(query.toString(), bad.key)).rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    await expect(auth.acceptSteamCallback(query.toString(), cancelled.key)).resolves.toEqual({ result: 'cancelled' });
+    await expect(finish(cancelled)).rejects.toMatchObject({ code: 'STEAM_FLOW_INVALID' });
+    const offline = await begin();
+    await expect(auth.acceptSteamCallback(assertion(offline, steamId, 'offline').toString(), offline.key))
+      .rejects.toMatchObject({ code: 'AUTH_UNAVAILABLE' });
+    expect(await db.authExternalIdentity.count({ where: { providerUserId: steamId } })).toBe(0);
   });
 
   it('registers one independent account and session for concurrent case variants', async () => {

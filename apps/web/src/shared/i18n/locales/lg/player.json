@@ -93,6 +93,8 @@
   "profile-round-coverage": "Enzirukanya {{observed}} ku {{expected}}",
   "profile-service-unavailable": "Ebikwata ku bazannyi tebiriwo mu kiseera kino.",
   "profile-stale": "Ebikwata ku muzannyi biyinza okuba nga byakaddiwa. Tulaga ebisembayo okuterekebwa.",
+  "profile-steam-unverified": "Obwannannyini bwa akawunti ya Steam tebukakasiddwa",
+  "profile-steam-verified": "Kikakasiddwa nga kiyita mu Steam",
   "profile-tab-about": "Ebikwata ku nze",
   "profile-tab-matches": "Emipiira gyonna",
   "profile-tab-stats": "Emiwendo",

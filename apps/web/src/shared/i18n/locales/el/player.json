@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} από {{expected}} γύρους",
   "profile-service-unavailable": "Τα προφίλ παικτών δεν είναι προσωρινά διαθέσιμα.",
   "profile-stale": "Το προφίλ ίσως δεν είναι ενημερωμένο. Εμφανίζονται τα τελευταία αποθηκευμένα δεδομένα.",
+  "profile-steam-unverified": "Η ιδιοκτησία του λογαριασμού Steam δεν έχει επαληθευτεί",
+  "profile-steam-verified": "Επαληθεύτηκε μέσω Steam",
   "profile-tab-about": "Σχετικά με εμένα",
   "profile-tab-matches": "Όλοι οι αγώνες",
   "profile-tab-stats": "Στατιστικά",

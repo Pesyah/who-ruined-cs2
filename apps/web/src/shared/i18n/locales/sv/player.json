@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} av {{expected}} rundor",
   "profile-service-unavailable": "Spelarprofiler är tillfälligt otillgängliga.",
   "profile-stale": "Profilen kan vara inaktuell. Senast sparade data visas.",
+  "profile-steam-unverified": "Ägarskapet till Steam-kontot har inte verifierats",
+  "profile-steam-verified": "Verifierat via Steam",
   "profile-tab-about": "Om mig",
   "profile-tab-matches": "Alla matcher",
   "profile-tab-stats": "Statistik",

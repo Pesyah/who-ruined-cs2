@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} din {{expected}} runde",
   "profile-service-unavailable": "Profilurile jucătorilor sunt temporar indisponibile.",
   "profile-stale": "Profilul poate fi neactualizat. Sunt afișate ultimele date salvate.",
+  "profile-steam-unverified": "Dreptul de proprietate asupra contului Steam nu a fost verificat",
+  "profile-steam-verified": "Verificat prin Steam",
   "profile-tab-about": "Despre mine",
   "profile-tab-matches": "Toate meciurile",
   "profile-tab-stats": "Statistici",

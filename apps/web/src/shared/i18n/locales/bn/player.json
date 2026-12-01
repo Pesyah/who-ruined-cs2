@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{expected}} রাউন্ডের মধ্যে {{observed}}",
   "profile-service-unavailable": "খেলোয়াড়দের প্রোফাইল সাময়িকভাবে অনুপলব্ধ।",
   "profile-stale": "প্রোফাইলটি পুরোনো হতে পারে। সর্বশেষ সংরক্ষিত তথ্য দেখানো হচ্ছে।",
+  "profile-steam-unverified": "Steam অ্যাকাউন্টের মালিকানা যাচাই করা হয়নি",
+  "profile-steam-verified": "Steam-এর মাধ্যমে যাচাইকৃত",
   "profile-tab-about": "আমার সম্পর্কে",
   "profile-tab-matches": "সব ম্যাচ",
   "profile-tab-stats": "পরিসংখ্যান",

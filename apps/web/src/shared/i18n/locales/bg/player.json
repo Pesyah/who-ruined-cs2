@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} от {{expected}} рунда",
   "profile-service-unavailable": "Профилите на играчите са временно недостъпни.",
   "profile-stale": "Профилът може да е остарял. Показани са последните запазени данни.",
+  "profile-steam-unverified": "Собствеността на акаунта в Steam не е потвърдена",
+  "profile-steam-verified": "Потвърдено през Steam",
   "profile-tab-about": "За мен",
   "profile-tab-matches": "Всички мачове",
   "profile-tab-stats": "Статистика",

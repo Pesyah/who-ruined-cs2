@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{expected}} раунддун {{observed}} бөлүгү",
   "profile-service-unavailable": "Оюнчу профилдери убактылуу жеткиликсиз.",
   "profile-stale": "Профиль эскирген болушу мүмкүн. Акыркы сакталган маалымат көрсөтүлдү.",
+  "profile-steam-unverified": "Steam аккаунтуна ээлик кылуу ырасталган эмес",
+  "profile-steam-verified": "Steam аркылуу ырасталды",
   "profile-tab-about": "Өзүм жөнүндө",
   "profile-tab-matches": "Бардык беттештер",
   "profile-tab-stats": "Статистика",

@@ -27,10 +27,12 @@ model AuthUser {
 
 enum AuthPlayerLinkSource {
   MANUAL
+  STEAM
 }
 
 enum AuthPlayerLinkVerification {
   UNVERIFIED
+  VERIFIED
 }
 
 model AuthPlayerLink {
@@ -42,6 +44,8 @@ model AuthPlayerLink {
   createdAt          DateTime                   @default(now())
   updatedAt          DateTime                   @updatedAt
   user               AuthUser                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([steamId])
 }
 
 model AuthPassword {
@@ -51,7 +55,7 @@ model AuthPassword {
   user         AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-/// Only a future verified provider adapter may write this mapping.
+/// Only verified provider flows may write this mapping.
 model AuthExternalIdentity {
   provider       String
   providerUserId String
@@ -89,6 +93,20 @@ model AuthLoginLimit {
   key       String   @id @db.Char(64)
   attempts  Int
   expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model AuthSteamFlow {
+  digest      String    @id @db.Char(64)
+  proofDigest String    @db.Char(64)
+  origin      String
+  userId      String?   @db.Uuid
+  sessionId   String?   @db.Uuid
+  replacesId  String?   @db.VarChar(17)
+  expiresAt   DateTime
+  claimedAt   DateTime?
+  steamId     String?   @db.VarChar(17)
 
   @@index([expiresAt])
 }

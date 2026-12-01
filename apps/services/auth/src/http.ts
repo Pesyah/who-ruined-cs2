@@ -5,11 +5,12 @@ import {
 import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import type { Request, Response } from 'express';
-import { authLoginSchema, authPlayerLinkInputSchema, authRegistrationSchema } from '@who-ruined/contracts';
+import { authLoginSchema, authPlayerLinkInputSchema, authRegistrationSchema, authSteamFinishSchema, authSteamStartSchema } from '@who-ruined/contracts';
 import { PrismaClient } from '../generated/client/index.js';
 import { AuthFault } from './fault.js';
 import { AuthService, type Issued } from './service.js';
 import type { AuthConfig } from './runtime.js';
+import { steamFlowLifetime } from './steam-openid.js';
 
 export const authHttpConfig = Symbol('authHttpConfig');
 export const authLoopback = Symbol('authLoopback');
@@ -19,14 +20,14 @@ function requestHost(request: Request, config: AuthConfig) {
   return config.trustGateway ? request.headers['x-forwarded-host'] : request.headers.host;
 }
 
-export function assertBrowserOrigin(request: Request, config: AuthConfig, write: boolean): void {
+export function assertBrowserOrigin(request: Request, config: AuthConfig, write: boolean, allowQuery = false): void {
   const host = requestHost(request, config);
   const scheme = config.trustGateway ? request.headers['x-forwarded-proto'] : 'http';
   const fetchSite = request.headers['sec-fetch-site'];
   if (host !== config.origin.host || scheme + ':' !== config.origin.protocol
     || (write && (request.headers.origin !== config.origin.origin
       || (fetchSite !== undefined && fetchSite !== 'same-origin')))) throw new AuthFault('AUTH_ORIGIN_NOT_ALLOWED');
-  if (request.originalUrl.includes('?')) throw new AuthFault('INVALID_REQUEST');
+  if (!allowQuery && request.originalUrl.includes('?')) throw new AuthFault('INVALID_REQUEST');
 }
 
 export function clientAddress(request: Request, trustGateway: boolean): string {
@@ -45,10 +46,23 @@ function cookieOptions(config: AuthConfig) {
 }
 
 export function readRefreshCookie(raw: string | undefined, name: string): string | null {
+  const value = readCookie(raw, name);
+  return value && /^[A-Za-z0-9_-]{43}$/u.test(value) && Buffer.from(value, 'base64url').toString('base64url') === value ? value : null;
+}
+
+function readCookie(raw: string | undefined, name: string): string | null {
   if (!raw || raw.length > 8192) return null;
   const pairs = raw.split(';').map(part => part.trim()).filter(part => part.startsWith(name + '='));
-  const value = pairs.length === 1 ? pairs[0]?.slice(name.length + 1) : undefined;
-  return value && /^[A-Za-z0-9_-]{43}$/u.test(value) && Buffer.from(value, 'base64url').toString('base64url') === value ? value : null;
+  return pairs.length === 1 ? pairs[0]!.slice(name.length + 1) : null;
+}
+
+function steamCookieName(config: AuthConfig): string {
+  if (config.lan) return 'wrc_steam_lan_dev';
+  return config.local ? 'wrc_steam_dev' : '__Host-wrc_steam';
+}
+
+function steamCookieOptions(config: AuthConfig) {
+  return { ...cookieOptions(config), sameSite: 'lax' } as const;
 }
 
 function bearer(request: Request): string {
@@ -90,10 +104,10 @@ export class AuthController {
     @Optional() @Inject(authLoopback) private readonly loopback?: AuthEndpoint,
   ) {}
 
-  private endpoint(request: Request, write: boolean): AuthEndpoint {
+  private endpoint(request: Request, write: boolean, allowQuery = false): AuthEndpoint {
     const selected = this.loopback && requestHost(request, this.loopback.config) === this.loopback.config.origin.host
       ? this.loopback : { auth: this.auth, config: this.config };
-    assertBrowserOrigin(request, selected.config, write);
+    assertBrowserOrigin(request, selected.config, write, allowQuery);
     return selected;
   }
 
@@ -144,6 +158,54 @@ export class AuthController {
       if (!config.lan && error instanceof AuthFault && error.status === 401) response.clearCookie(cookieName(config), cookieOptions(config));
       throw error;
     }
+  }
+
+  @Post('steam/start')
+  @HttpCode(200)
+  async steamStart(@Req() request: Request, @Body() payload: unknown, @Res({ passthrough: true }) response: Response) {
+    const { auth, config } = this.endpoint(request, true);
+    const input = authSteamStartSchema.safeParse(payload);
+    if (!request.is('application/json') || !input.success
+      || (input.data.mode === 'REPLACE' && Buffer.byteLength(input.data.password) > 1024)) throw new AuthFault('INVALID_REQUEST');
+    const flow = await auth.startSteam(clientAddress(request, config.trustGateway),
+      input.data.mode === 'LOGIN' ? undefined : bearer(request), input.data.mode === 'REPLACE' ? input.data.password : undefined);
+    response.cookie(steamCookieName(config), flow.key, { ...steamCookieOptions(config), maxAge: steamFlowLifetime * 1000 });
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    return { url: flow.url };
+  }
+
+  @Get('steam/callback')
+  async steamCallback(@Req() request: Request, @Res() response: Response): Promise<void> {
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    const { auth, config } = this.endpoint(request, false, true);
+    const key = readCookie(request.headers.cookie, steamCookieName(config));
+    const queryStart = request.originalUrl.indexOf('?');
+    const redirect = new URLSearchParams({ steam: 'invalid' });
+    if (key && queryStart >= 0) {
+      try {
+        const outcome = await auth.acceptSteamCallback(request.originalUrl.slice(queryStart + 1), key);
+        redirect.set('steam', outcome.result);
+        if (outcome.result === 'ready') redirect.set('state', outcome.state);
+        else response.clearCookie(steamCookieName(config), steamCookieOptions(config));
+      } catch (error) {
+        if (!(error instanceof AuthFault)) throw error;
+        if (error.code === 'AUTH_UNAVAILABLE') redirect.set('steam', 'unavailable');
+      }
+    }
+    response.redirect(303, '/auth/steam?' + redirect);
+  }
+
+  @Post('steam/finish')
+  @HttpCode(200)
+  async steamFinish(@Req() request: Request, @Body() payload: unknown, @Res({ passthrough: true }) response: Response) {
+    const { auth, config } = this.endpoint(request, true);
+    const input = authSteamFinishSchema.safeParse(payload);
+    if (!request.is('application/json') || !input.success) throw new AuthFault('INVALID_REQUEST');
+    const key = readCookie(request.headers.cookie, steamCookieName(config));
+    if (!key) throw new AuthFault('STEAM_FLOW_INVALID');
+    const issued = await auth.finishSteam(key, input.data.state, input.data.claim, readRefreshCookie(request.headers.cookie, cookieName(config)));
+    response.clearCookie(steamCookieName(config), steamCookieOptions(config));
+    return this.writeCookie(response, issued, config);
   }
 
   @Post('logout')

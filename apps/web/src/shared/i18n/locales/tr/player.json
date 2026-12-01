@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} raund",
   "profile-service-unavailable": "Oyuncu profilleri geçici olarak kullanılamıyor.",
   "profile-stale": "Profil güncel olmayabilir. Son kaydedilen veriler gösteriliyor.",
+  "profile-steam-unverified": "Steam hesabının sahipliği doğrulanmadı",
+  "profile-steam-verified": "Steam üzerinden doğrulandı",
   "profile-tab-about": "Hakkımda",
   "profile-tab-matches": "Tüm maçlar",
   "profile-tab-stats": "İstatistikler",

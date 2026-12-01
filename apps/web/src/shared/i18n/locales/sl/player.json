@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} od {{expected}} rund",
   "profile-service-unavailable": "Profili igralcev začasno niso na voljo.",
   "profile-stale": "Profil morda ni posodobljen. Prikazani so zadnji shranjeni podatki.",
+  "profile-steam-unverified": "Lastništvo računa Steam ni bilo preverjeno",
+  "profile-steam-verified": "Preverjeno prek Steama",
   "profile-tab-about": "O meni",
   "profile-tab-matches": "Vse tekme",
   "profile-tab-stats": "Statistika",

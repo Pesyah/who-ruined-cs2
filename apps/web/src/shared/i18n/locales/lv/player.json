@@ -93,6 +93,8 @@
   "profile-round-coverage": "{{observed}} no {{expected}} raundiem",
   "profile-service-unavailable": "Spēlētāju profili īslaicīgi nav pieejami.",
   "profile-stale": "Profils var būt novecojis. Parādīti pēdējie saglabātie dati.",
+  "profile-steam-unverified": "Steam konta īpašumtiesības nav apstiprinātas",
+  "profile-steam-verified": "Apstiprināts ar Steam",
   "profile-tab-about": "Par mani",
   "profile-tab-matches": "Visas spēles",
   "profile-tab-stats": "Statistika",
