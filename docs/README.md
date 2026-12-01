@@ -19,6 +19,7 @@ This index separates the current system contract from milestone evidence. A docu
 | Frontend | [frontend architecture](frontend.md) | Feature modules, routes, data ownership, i18n and browser checks |
 | Product backlog | [TODO](TODO.md) | Open product decisions and follow-ups |
 | Replay maps | [radar assets](replay-maps.md) | Catalogue updates, rollback, map layers and future Workshop acquisition |
+| 3D Replay | [local map bundles](replay-3d.md) | Browser setup, calibration, scene limits and asset verification |
 | Rating and reports | [scoring](scoring.md) | H2 semantics, explanation, important moments and historical compatibility |
 | H2 evolution research | [H2-E1 baseline](research/h2-evolution/README.md) | Evidence inventory, semantic differences, coverage and experiment protocol |
 | Offline H2/H3 comparison | [H3 comparison](h3-comparison.md) | Seven-family model, repeatable corpus parity and evidence limitations |

@@ -50,14 +50,16 @@ They use the original round start when the freeze boundary is absent or invalid.
 Valid event links start up to five seconds before the supplied tick, bounded by
 the visible start. The report keeps the compact viewer and its full-viewer links.
 
-The kill feed uses stored kills, plants and defuses for the selected round.
+The full viewer and the viewers embedded in rounds and highlights share the
+same kill feed, equipment, trajectories and tactical cues. The feed uses stored
+kills, plants and defuses for the selected round.
 It shows as many entries as fit in the space beside the map, with a bounded
 area below the player controls on mobile. New entries push out the oldest
 visible entries. Seeking rebuilds the feed history at the current tick.
 Optional timestamps use the visible start as zero. Only the selected round's
 coordinate artifact is fetched.
 
-The full viewer reads tactical events from the cached normalized match report.
+The viewer reads tactical events from the cached normalized match report.
 It checks match ID, file SHA, tick rate, and round boundaries against the replay
 before accepting recorded HE, flash, smoke, fire start/end and bomb explosion
 events. With coordinates it draws a brief local cue. A verified blind duration
@@ -65,12 +67,13 @@ drives an independent countdown ring on the affected player's marker. HP fills
 the marker from the bottom when a sample or a recorded remaining-HP update is
 available. An unknown HP uses a dim marker with an inset outline.
 
-For new analyses, the full viewer shows sampled equipment above the players.
+When the visual supplement is available, the viewer shows sampled equipment
+above the players.
 The active item is white and carried items are muted. The silhouettes come from
 [Game-icons.net](https://game-icons.net) under CC BY 3.0, with [asset credits](../apps/web/public/replay-icon-credits.txt).
 Models without a dedicated silhouette use the corresponding equipment category
-when known. The chip can move upward
-or show fewer items on small or crowded maps. The canvas follows measured
+when known. On small or crowded maps the chip can show fewer items or move
+nearby with a line back to the player. The canvas follows measured
 projectile points, drops segments that cross radar layers, and fades each
 segment over three replay seconds. Smoke, fire and decoy effects have recorded
 centers and start/end ticks. The smoke cloud and fire silhouette are schematic.

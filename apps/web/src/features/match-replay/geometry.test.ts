@@ -60,6 +60,23 @@ describe('synthetic replay presentation math', () => {
     expect(replayStatesAtTick(gap, 150, true)[0]?.x).toBe(0);
   });
 
+  it('uses spatial interpolation only when both adjacent samples have recorded height', () => {
+    const valid = round([{ tick: 100, states: [[0, 0, 0, 0, 0, 0, true]] }, { tick: 116, states: [[0, 16, 8, 24, 0, 0, true]] }]);
+    expect(replayStatesAtTick(valid, 108, true, true)[0]).toMatchObject({ x: 8, y: 4, z: 12, alive: true });
+    const missing = round([{ tick: 100, states: valid.frames[0]!.states }, { tick: 116, states: [[0, 16, 8, null, 0, 0, true]] }]);
+    expect(replayStatesAtTick(missing, 100, true, true)).toHaveLength(1);
+    expect(replayStatesAtTick(missing, 108, true, true)).toEqual([]);
+    expect(replayStatesAtTick(missing, 116, true, true)).toEqual([]);
+    const gap = round([valid.frames[0]!, { tick: 180, states: valid.frames[1]!.states }]);
+    expect(replayStatesAtTick(gap, 135, true, true)).toEqual([]);
+    const vanished = round([valid.frames[0]!, { tick: 116, states: [] }]);
+    expect(replayStatesAtTick(vanished, 108, true, true)).toEqual([]);
+    expect(replayStatesAtTick(vanished, 116, true, true)).toEqual([]);
+    const death = round([valid.frames[0]!, { tick: 116, states: [[0, 16, 8, 24, 0, 0, false]] }]);
+    expect(replayStatesAtTick(death, 108, true, true)[0]).toMatchObject({ x: 0, alive: true });
+    expect(replayStatesAtTick(death, 116, true, true)[0]).toMatchObject({ x: 16, alive: false });
+  });
+
   it('waits until the first real observation before showing a player', () => {
     const replay = round([
       { tick: 104, states: [[0, 0, 0, 0, 0, 0, true]] },

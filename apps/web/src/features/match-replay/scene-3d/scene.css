@@ -1,0 +1,28 @@
+.replay-3d {
+  display: grid;
+  gap: .75rem;
+  min-inline-size: 0;
+}
+.replay-3d-canvas {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #171519;
+  touch-action: none;
+}
+.replay-3d-canvas > canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.replay-3d-camera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.replay-3d-camera > bdi {
+  overflow-wrap: anywhere;
+}

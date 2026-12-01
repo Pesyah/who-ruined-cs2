@@ -5,7 +5,7 @@ import { revealSection } from '../../shared/ui/Disclosure.js';
 import { Icon } from '../../shared/ui/Icon.js';
 import { demoBuild } from '../../shared/env.js';
 
-const sections = ['scoreboard', 'rounds', 'statistics', 'moments'] as const;
+const sections = ['awards', 'scoreboard', 'rounds', 'statistics', 'moments'] as const;
 // Once stuck, the nav keeps following for this far down before it folds into a strip while reading.
 const COLLAPSE_AFTER_PX = 280;
 // After the strip was opened by hand, this much reading down folds it again.
@@ -49,7 +49,7 @@ export function ReportNav({ focus, score, initialSection }: {
   initialSection?: typeof sections[number] | undefined;
 }) {
   const { t } = useTranslation('match');
-  const [active, setActive] = useState<string>('scoreboard');
+  const [active, setActive] = useState<string>(sections[0]);
   const [docked, setDocked] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const motion = useRef({ anchorY: 0, peeked: false, landing: false });
@@ -138,7 +138,13 @@ export function ReportNav({ focus, score, initialSection }: {
     land(id);
   };
 
-  const labels = { scoreboard: t('scoreboard', 'Player scoreboard'), rounds: t('round-history-short', 'Rounds'), statistics: t('statistics', 'Statistics'), moments: t('moments', 'Key moments') };
+  const labels = {
+    awards: t('awards-nav', 'MVP and Who Ruined'),
+    scoreboard: t('scoreboard', 'Player scoreboard'),
+    rounds: t('round-history-short', 'Rounds'),
+    statistics: t('statistics', 'Statistics'),
+    moments: t('moments', 'Key moments'),
+  };
   return <><div ref={sentinelRef} className="report-nav-sentinel" aria-hidden="true"/>{/* Portalled to the body: the route wrapper keeps a transform from its entry animation, which
        would pin a fixed child to the top of the page instead of the viewport. */}
     {createPortal(<div className={`report-nav-handle ${collapsed ? 'is-active' : ''}`} aria-hidden="true" onPointerEnter={expand} onClick={expand}/>, document.body)}<nav ref={navRef} className={`report-nav ${collapsed ? 'is-collapsed' : ''}`} aria-label={t('report-sections', 'Report sections')} onFocus={expand}>
