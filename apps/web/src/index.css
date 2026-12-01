@@ -32,10 +32,12 @@
   --line: rgb(255 236 214 / .12);
   --line-strong: rgb(255 236 214 / .22);
   --shadow: 0 18px 50px rgb(8 4 2 / .38);
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-xs: 8px;
-  --blur: blur(18px) saturate(1.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 5px;
+  --blur: blur(14px) saturate(1.1);
+  --panel-base: #211914;
+  --control-radius: 6px;
   --dur-fast: 120ms;
   --dur: 180ms;
   --dur-slow: 240ms;
@@ -93,7 +95,7 @@ p { line-height: 1.6; }
 small { font-size: .78rem; }
 svg { flex-shrink: 0; }
 .container { width: min(1280px, calc(100% - 64px)); max-width: none; margin-inline: auto; }
-.match-score > div, .side-label, .event-tick { direction: ltr; unicode-bidi: isolate; }
+.side-label, .event-tick { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .back-link svg { transform: scaleX(-1); }
 
 /* ---------- Glass primitives ---------- */
@@ -106,7 +108,7 @@ svg { flex-shrink: 0; }
 a.panel:hover { color: var(--text); }
 .hairline { border-top: 1px solid var(--line); }
 .key-figure { animation: figure-in var(--dur-slow) var(--ease-out) both; }
-.key-figure, .match-score > div, .award-result > span, .team-score, .moment-confidence strong, .stat-card strong, .grenade-caption strong, .availability-list dd, .player-insights > article > strong { font-family: var(--font-num); }
+.key-figure, .award-result > span, .team-score, .moment-confidence strong, .stat-card strong, .grenade-caption strong, .availability-list dd, .player-insights > article > strong { font-family: var(--font-num); }
 td, .bar-row strong, .impact-column, .round-chip b, .event-tick, .detail-stats dd, .team-score, .stat-stage strong, .scoring-components > article > strong, .moment-confidence strong, .availability-list dd { font-family: var(--font-num-data); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; color: var(--accent); }
 .muted { color: var(--muted); font-size: .85rem; }
@@ -122,7 +124,7 @@ td, .bar-row strong, .impact-column, .round-chip b, .event-tick, .detail-stats d
 .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 20px;
-  border-radius: 999px; border: 1px solid transparent; font-size: .9rem; font-weight: 650;
+  border-radius: var(--control-radius); border: 1px solid transparent; font-size: .9rem; font-weight: 650;
   transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur);
 }
 .button:active:not(:disabled), .icon-button:active { transform: scale(.97); }
@@ -131,6 +133,10 @@ td, .bar-row strong, .impact-column, .round-chip b, .event-tick, .detail-stats d
 .primary:hover { color: var(--on-accent); background: #f6c47d; transform: translateY(-1px); }
 .secondary { background: rgb(var(--glass) / .06); border-color: var(--line-strong); color: var(--text); }
 .secondary:hover { background: rgb(var(--glass) / var(--tint-1)); border-color: var(--line-strong); color: var(--text); }
+.button.ghost { color: var(--text-2); background: transparent; }
+.button.ghost:is(:hover, [aria-pressed="true"]):not(:disabled) { color: var(--text); background: rgb(var(--glass) / var(--tint-1)); }
+.button.destructive { color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, var(--bg)); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.button.destructive:hover:not(:disabled) { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 13%, var(--bg)); }
 .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px; background: transparent; flex-shrink: 0; }
 .icon-button:hover { background: rgb(var(--glass) / var(--tint-1)); border-color: var(--line-strong); }
 select {
@@ -320,10 +326,8 @@ select option { background: var(--surface-solid); color: var(--text); }
 .band:before { content: ''; position: absolute; inset: -40px auto; left: 50%; width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgb(10 6 4 / 0), rgb(10 6 4 / .36) 120px, rgb(10 6 4 / .36) calc(100% - 120px), rgb(10 6 4 / 0)); }
 .stage {
   position: relative; display: grid; align-content: center; gap: 20px; min-width: 0; min-height: 434px; padding: 32px; overflow: hidden;
-  border-radius: 40px; border: 1px solid var(--line);
-  /* Frosted hard over a dark base, so the living backdrop barely shows through any stage. */
-  background: linear-gradient(rgb(var(--glass) / .1), rgb(var(--glass) / .1)), rgb(20 14 11 / .58);
-  -webkit-backdrop-filter: blur(32px) saturate(1.2); backdrop-filter: blur(32px) saturate(1.2);
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--panel-base);
 }
 .story.hero .stage { min-height: 480px; }
 /* The opening story fills the first screen, so the section nav only appears once the reader scrolls. */
@@ -577,19 +581,8 @@ a.recent-row:hover > svg:last-child { color: var(--accent); transform: translate
 /* ---------- Match report ---------- */
 .breadcrumb { display: flex; gap: 10px; color: var(--muted); font-size: .85rem; margin-bottom: 20px; }
 .breadcrumb > span:last-child { color: var(--text-2); }
-.match-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; padding: 24px 0 72px; border-bottom: 1px solid var(--line); }
-.map-art { position: absolute; inset: 0; pointer-events: none; }
-.map-art > * { display: none; }
-.map-art:before { content: ''; position: absolute; width: 520px; height: 420px; inset-inline-end: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 8%, transparent), transparent 65%); }
-.match-heading, .match-score { position: relative; z-index: 1; }
-.match-heading { min-width: 0; }
-.match-heading h1 { margin-top: 12px; }
 .match-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .88rem; margin-top: 14px; }
 .match-meta > span { display: flex; align-items: center; gap: 7px; }
-.match-score { text-align: end; min-width: 0; }
-.match-score > div { font-family: var(--font-display); font-size: 4.2rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-.match-score i { font-style: normal; padding-inline: 14px; color: var(--muted); font-weight: 400; }
-.match-score small { display: block; margin-top: 10px; color: var(--text-2); font-size: .85rem; overflow-wrap: anywhere; }
 .team-text-0 { color: var(--team-a); }
 .team-text-1 { color: var(--team-b); }
 .team-0 { background: var(--team-a); }
@@ -668,7 +661,7 @@ td { color: var(--muted); }
 .player-avatar { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-size: .7rem; color: var(--on-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .player-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 190px; }
 .player-name-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .45rem; min-width: 0; max-width: 100%; }
-.player-name-row > a { overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-weight: 600; color: var(--text); }
+.player-name-row > a { white-space: normal; overflow-wrap: anywhere; max-width: 100%; font-weight: 600; color: var(--text); }
 .player-name-row > a:hover { color: var(--accent); }
 .steam-link { font-size: .75rem; color: var(--muted); }
 
@@ -1095,9 +1088,6 @@ td { color: var(--muted); }
   .empty-matches .signal-art { width: 170px; height: 140px; }
   .site-footer { flex-wrap: wrap; gap: 12px; margin-top: 48px; }
   .site-footer p { order: 3; width: 100%; }
-  .match-hero { padding: 22px 20px; }
-  .match-score { text-align: start; }
-  .match-score > div { font-size: 2.8rem; }
   .awards-grid, .charts-grid, .player-insights, .scoring-components, .about-grid, .workflow-steps { grid-template-columns: minmax(0, 1fr); }
   .moment { grid-template-columns: minmax(0, 1fr); }
   .moment-confidence { grid-column: 1; grid-row: auto; text-align: start; padding-inline-start: 20px; display: flex; align-items: baseline; gap: 8px; }

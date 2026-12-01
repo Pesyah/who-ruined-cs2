@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { profileSteamIdSchema } from '@who-ruined/contracts';
 import { steamProfileUrl } from '../../entities/match/player.js';
@@ -66,7 +66,10 @@ export function PlayerProfileView({ steamId, nickname, personal, about }: {
       </div>
       {personal && <DemoUploadForm compact/>}
     </header>
-    <ProfileTabs id={id} personal={personal} tab={tab} select={select}/>
+    <div className="profile-navigation">
+      <ProfileTabs id={id} personal={personal} tab={tab} select={select}/>
+      {personal && <Link className="button secondary" to="/profile/analytics"><Icon name="chart" size={17}/>{t('profile-analytics', 'Player analytics')}</Link>}
+    </div>
     {steamId && profile && tab !== 'about' && <>
       <RefreshStatus fetching={query.isFetching} error={query.error} retry={retry}/>
       {syncState !== 'CURRENT' && <div className="inline-alert profile-freshness" role="status">

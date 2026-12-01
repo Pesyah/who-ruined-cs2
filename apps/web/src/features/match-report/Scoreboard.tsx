@@ -20,6 +20,8 @@ export function Scoreboard({ match, analytics, base, awards, banStatus, notice, 
 }) {
   const { t, i18n } = useTranslation('match');
   const [groupId, setGroupId] = useState('combat');
+  const [selectedId, setSelectedId] = useState(match.players[0]?.id);
+  const selected = match.players.find(player => player.id === selectedId) ?? match.players[0];
   const [sort, setSort] = useState({ id: 'rating', direction: 'desc' as 'asc' | 'desc' });
   const groups = metricGroups(t);
   const group = groups.find(item => item.id === groupId) ?? groups[0]!;
@@ -76,7 +78,28 @@ export function Scoreboard({ match, analytics, base, awards, banStatus, notice, 
     return <>{number(valueFor(id, column), column.id === 'rating' ? 3 : 1)}{column.id === 'rating' && metrics?.rating && <small title={t('rating-rank-title', 'Overall rank {{rank}}', { rank: metrics.rating.rank })}>#{number(metrics.rating.rank, 0)}</small>}</>;
   };
   return <section className="scoreboards"><div className="section-heading"><div><p className="eyebrow">{t('rosters', 'The full picture')}</p><h2>{t('scoreboard', 'Player scoreboard')}</h2></div><span className="muted">{t('scoreboard-help', 'Select a player to explore their match')}</span></div>
+
     {notice}
+    <div className="roster-layout">
+    {selected && <aside className="roster-player">
+      <label className="eyebrow">{t('player', 'Player')}
+        <select value={selected.id} onChange={event => setSelectedId(event.target.value)}>{match.players.map(player =>
+          <option value={player.id} key={player.id}>{player.displayName || t('unnamed-player', 'Unnamed player')}</option>)}</select>
+      </label>
+      <h3><Link to={playerPath(base, selected.id)}><bdi>{selected.displayName || t('unnamed-player', 'Unnamed player')}</bdi> <span aria-hidden="true">↗</span></Link></h3>
+      <dl className="roster-figures">{columns.slice(0, 3).map(column =>
+        <div key={column.id}><dt>{column.label}</dt><dd>{metricValue(selected.id, column)}</dd></div>)}</dl>
+      {match.rounds.length > 0 && <div className="roster-round-summary">
+        <p>{t('momentum', 'Round by round')}</p>
+        <div className="roster-round-strip" aria-hidden="true">{match.rounds.map(round => {
+          const winner = match.teams.findIndex(team => team.id === round.winnerTeamId);
+          return <i key={round.id} className={round.isValid ? `team-${winner}` : undefined}/>;
+        })}</div>
+        <div className="round-legend">{match.teams.map((team, index) => <span key={team.id}><i className={`team-${index}`}/><bdi>{team.label}</bdi></span>)}</div>
+      </div>}
+    </aside>}
+    <div className="roster-boards">
+
     <div className="metric-tabs" role="group" aria-label={t('metrics-group', 'Metric group')}>{groups.map(item => <button className="button secondary" type="button" key={item.id} aria-pressed={groupId === item.id} onClick={() => selectGroup(item.id)}>{item.label}</button>)}</div>
     <label className="scoreboard-group-select">{t('metrics-group', 'Metric group')}<select value={groupId} onChange={event => selectGroup(event.target.value)}>{groups.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
     <div className="scoreboard-sort"><label>{t('metrics-sort', 'Sort by')}<select value={sort.id} onChange={event => setSort({ id: event.target.value, direction: event.target.value === 'name' ? 'asc' : 'desc' })}><option value="name">{t('player', 'Player')}</option>{columns.map(column => <option key={column.id} value={column.id}>{column.label}</option>)}</select></label><button type="button" className="button secondary" onClick={() => setSort(current => ({ ...current, direction: current.direction === 'asc' ? 'desc' : 'asc' }))}>{sort.direction === 'asc' ? t('metrics-ascending', 'Ascending') : t('metrics-descending', 'Descending')} <span aria-hidden="true">{sort.direction === 'asc' ? '↑' : '↓'}</span></button></div>
@@ -84,14 +107,15 @@ export function Scoreboard({ match, analytics, base, awards, banStatus, notice, 
     {match.teams.map((team, teamIndex) => <article className="panel team-board" key={team.id}>
       <header><div className={`team-marker team-${teamIndex}`}/><h3>{team.label}</h3><span className="side-label">{match.rounds.at(-1)?.sideByTeamId[team.id] ?? '—'}</span><span className="team-score">{number(finalScore(match, team.id), 0)}</span></header>
       <div className="table-scroll" onScroll={event => event.currentTarget.classList.toggle('is-scrolled', Math.abs(event.currentTarget.scrollLeft) > 1)} role="region" tabIndex={0} aria-label={t('team-scoreboard', '{{team}} scoreboard', { team: team.label })}><table><thead><tr><th scope="col" aria-sort={sort.id === 'name' ? sort.direction === 'asc' ? 'ascending' : 'descending' : 'none'}><button type="button" onClick={() => changeSort('name')}>{t('player', 'Player')}</button></th>{columns.map(column => <th scope="col" key={column.id} aria-sort={sort.id === column.id ? sort.direction === 'asc' ? 'ascending' : 'descending' : 'none'}><button type="button" onClick={() => changeSort(column.id)}>{column.label}<span aria-hidden="true">{sort.id === column.id ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</span></button></th>)}</tr></thead>
-        <tbody>{sortedPlayerIds(team.playerIds).map(id => <tr key={id}><th scope="row">{playerIdentity(id, teamIndex, team.playerIds.indexOf(id))}</th>{columns.map(column => <td key={column.id} className={column.id === 'rating' ? 'accent-stat' : ''}>{metricValue(id, column)}</td>)}</tr>)}</tbody></table></div>
-      <ul className="mobile-team-list">{sortedPlayerIds(team.playerIds).map(id => <li key={id}>
+        <tbody>{sortedPlayerIds(team.playerIds).map(id => <tr key={id} className={id === selected?.id ? 'is-selected-player' : undefined}><th scope="row">{playerIdentity(id, teamIndex, team.playerIds.indexOf(id))}</th>{columns.map(column => <td key={column.id} className={column.id === 'rating' ? 'accent-stat' : ''}>{metricValue(id, column)}</td>)}</tr>)}</tbody></table></div>
+      <ul className="mobile-team-list">{sortedPlayerIds(team.playerIds).map(id => <li key={id} className={id === selected?.id ? 'is-selected-player' : undefined}>
         {playerIdentity(id, teamIndex, team.playerIds.indexOf(id))}
         <dl className="mobile-player-summary"><div><dt>K / D / A</dt><dd>{loading && !analytics ? <Skeleton className="skeleton-metric"/> : <bdi dir="ltr">{columns.slice(0, 3).map(column => number(valueFor(id, column), 0)).join('/')}</bdi>}</dd></div><div><dt>{group.columns[0]!.label}</dt><dd>{metricValue(id, group.columns[0]!)}</dd></div><div><dt>{t('rating', 'Rating')}</dt><dd className="accent-stat">{metricValue(id, columns.at(-1)!)}</dd></div></dl>
         <Disclosure key={group.id} className="mobile-player-metrics" variant="quiet" level={3} title={group.label}><dl className="detail-stats">{group.columns.map(column => <div key={column.id}><dt>{column.label}</dt><dd>{metricValue(id, column)}</dd></div>)}</dl></Disclosure>
       </li>)}</ul>
     </article>)}
     <Disclosure className="metric-guide" variant="quiet" level={3} title={t('metric-guide', 'What do these metrics mean?')}><p>{t('metric-definitions-rating', 'ADR is average damage per verified round. KAST is the percentage of rounds with a kill, assist, survival or trade. The dimensionless rating is experimental, uncalibrated and not a claim of intentional harm.')}</p>{group.note && <p>{group.note}</p>}</Disclosure>
+    </div></div>
   </section>;
 }
 
