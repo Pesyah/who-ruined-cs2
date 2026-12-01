@@ -109,7 +109,7 @@ function AuthForm({ registering }: { registering: boolean }) {
       <label htmlFor="auth-password">{t('auth-password', 'Password')}</label>
       <div className="password-control">
         <input id="auth-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete={registering ? 'new-password' : 'current-password'} required maxLength={1024} aria-describedby={error ? errorId : undefined}/>
-        <button type="button" className="button secondary" aria-controls="auth-password" aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>
+        <button type="button" className="button ghost" aria-controls="auth-password" aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>
           {showPassword ? t('auth-hide-password', 'Hide password') : t('auth-show-password', 'Show password')}
         </button>
       </div>

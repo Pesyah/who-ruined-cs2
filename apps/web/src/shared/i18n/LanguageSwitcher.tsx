@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { localeCatalog, type SupportedLanguage } from './locale-catalog.js';
 import { prepareLanguage, rememberLanguagePreference } from './client.js';
 import { Icon } from '../ui/Icon.js';
+import { usePresence } from '../ui/Disclosure.js';
 
 const englishNames = new Intl.DisplayNames(['en'], { type: 'language' });
 function searchable(value: string) {
@@ -22,6 +23,7 @@ export function LanguageSwitcher() {
   const busy = useRef(false);
   const mounted = useRef(true);
   const [open, setOpen] = useState(false);
+  const menu = usePresence(open);
   const [search, setSearch] = useState('');
   const [activeCode, setActiveCode] = useState<SupportedLanguage | null>(null);
   const [pending, setPending] = useState<SupportedLanguage | null>(null);
@@ -96,7 +98,7 @@ export function LanguageSwitcher() {
       <LanguageBadge code={current.code}/><span className="language-current" id={`${id}-current`} lang={current.code} dir={current.direction} title={current.name}>{current.name}</span>
       {pending ? <span className="spinner"/> : <Icon name="chevron" size={14}/>}
     </button>
-    {open && <div className="language-menu" id={`${id}-dialog`} role="dialog" aria-labelledby={`${id}-title`}>
+    {menu.mounted && <div className="language-menu" inert={menu.leaving} data-leaving={menu.leaving} id={`${id}-dialog`} role="dialog" aria-labelledby={`${id}-title`}>
       <div className="language-menu-heading"><strong id={`${id}-title`}>{t('language', 'Language')}</strong><button type="button" className="language-close" aria-label={t('language-close', 'Close language menu')} onClick={() => closeMenu(true)}><Icon name="close" size={18}/></button></div>
       <div className="language-search"><Icon name="search" size={18}/><input ref={input} type="text" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls={`${id}-list`} aria-activedescendant={active ? `${id}-${active.code}` : undefined} aria-label={t('language-search', 'Search languages')} placeholder={t('language-search', 'Search languages')} value={search} readOnly={!!pending} autoComplete="off" spellCheck={false} onChange={(event) => { setSearch(event.target.value); setActiveCode(null); }} onKeyDown={(event) => {
         if (event.nativeEvent.isComposing || busy.current) return;

@@ -1,3 +1,4 @@
+import { AnalysisSteps } from '../shared/ui/AnalysisSteps.js';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { brand } from '../brand.js';
@@ -16,6 +17,7 @@ export function LandingPage() {
       <h1>{brand.shortName} <b>{brand.suffix}</b></h1>
       <p>{t('site-description', 'CS2 match analysis. Explore players, rounds and the evidence behind every result.')}</p>
     </div>
+    <AnalysisSteps landing/>
     <nav className="landing-dock" data-spotlight="off" aria-label={t('navigation', 'Main navigation')}>
       <NavLink className="liquid-pill primary" to="/analyze"><Icon name="upload" size={17}/>{t('nav-analyze', 'Analyze a match')}</NavLink>
       <NavLink className="liquid-pill" to="/about">{t('nav-method', 'How it works')}</NavLink>

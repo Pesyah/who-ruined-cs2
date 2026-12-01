@@ -8,6 +8,7 @@ import '@fontsource-variable/inter';
 // Tabular monospace for every figure, so numbers scan as a column anywhere on the page.
 import '@fontsource-variable/jetbrains-mono/index.css';
 import './index.css';
+import './app/arena.css';
 
 await i18nReady;
 ReactDOM.createRoot(document.getElementById('root')!).render(

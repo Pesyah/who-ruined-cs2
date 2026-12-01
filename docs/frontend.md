@@ -8,6 +8,16 @@ The frontend owns routing, interaction, accessibility, localization, responsive 
 
 Server DTOs come from `@who-ruined/contracts`. A view adapter may reorganize a DTO for rendering, but it must preserve roster `teamId`, `null`, availability, coverage and typed errors.
 
+## Arena interface
+
+The shared [tokens](../apps/web/src/index.css) set the warm palette, type scales, focus ring, surfaces and motion durations. The [Arena layout](../apps/web/src/app/arena.css) applies them across routes. Use Inter for prose and JetBrains Mono for scores and aligned measurements. Use amber for primary actions and selection, roster colours for team identity and labelled status colours for availability.
+
+- Use `.button.primary` for the main action, `.secondary` for alternatives, `.ghost` for low-emphasis actions such as showing a password, and `.destructive` for removing a binding. Icon-only controls need accessible names. Use `Disclosure` for inline details and `Sheet` for modal content. A loading placeholder occupies the same region as the result. Transfers use XHR progress and jobs use their reported stage.
+- The sticky header groups navigation and account controls behind one disclosure below 56rem. The language control stays visible. Both controls support keyboard operation, Escape and focus return. Position overlays with logical insets and keep translated labels wrappable.
+- The match cover pairs each roster label with its reported final score. Vite reads the active [radar catalogue](../scripts/radar-catalog.json) at build time. Known maps use their shipped decorative radar. Unknown maps use the same textured surface. Replay uses its own version-bound calibration.
+- The scoreboard opens ahead of awards. Its player card links to the match-specific player report and reads the same metrics as the table. Round strips use confirmed winning roster IDs. Wide tables scroll inside their labelled region. At narrow widths, use the player list with expandable metrics.
+- Keep the ASCII landing background, use solid surfaces under dense content and reserve prominent display type for the match identity. Use the existing 120–240 ms motion tokens for controls. Respect reduced motion, including programmatic scrolling. The Full HD and wider type tiers remain in the base stylesheet.
+
 ## Module layout
 
 ~~~text
@@ -116,6 +126,8 @@ Use the Docker Gateway at `http://127.0.0.1:5173` for same-origin Auth, Profiles
 Persistent profiles use the validated SteamID64 and the supplied aggregate, revision string, freshness state and history cursor. They render H3 families per policy, awards and seven radar axes using the existing normalization caps. A retained summary remains visible during synchronization or a refresh failure. [Profiles integration](profiles-aggregation-frontend-handoff.md)
 
 Successful sign-in opens `/profile`. The same player page renders public and personal routes. The personal route loads the current account's manual SteamID and in-game nickname from Auth. The user can edit the setting on About me if Profiles is unavailable. The compact uploader in the header uses the workspace upload form and its existing Smart Upload behavior.
+
+The personal profile links to [player analytics](../apps/web/src/features/player-profile/analytics/README.md) at `/profile/analytics`. That route loads on demand outside standalone demo mode. It uses the current account's binding, redirects guests to sign-in and sends unlinked users to the About me tab.
 
 The selected tab is reflected by `?tab=stats`, `?tab=matches` or `?tab=about`. Statistics requests three recent matches. Opening All matches starts a separate 20-match cursor query. Opened tabs keep their local state, and history keys include the SteamID64 and page size. Private account-link queries are keyed by user UUID and released when the personal screen unmounts.
 
