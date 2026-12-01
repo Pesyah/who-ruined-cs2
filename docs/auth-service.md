@@ -1,6 +1,6 @@
 # Auth service
 
-Auth at `apps/services/auth` owns Who Ruined accounts, token lifecycles and manual player links. It runs as an optional NestJS process with its own Prisma Client, migrations and dedicated PostgreSQL 17 cluster. Gateway exposes the Auth routes listed below. Core and Profiles keep their public routes and their private publication protocol independently of Auth.
+Auth at `apps/services/auth` owns Who Ruined accounts, token lifecycles, local credentials and Steam identities. It runs as an optional NestJS process with its own Prisma Client, migrations and dedicated PostgreSQL 17 cluster. Gateway exposes the Auth routes listed below. Core and Profiles keep their public routes and their private publication protocol independently of Auth.
 
 ## Within Auth
 
@@ -8,8 +8,9 @@ Auth at `apps/services/auth` owns Who Ruined accounts, token lifecycles and manu
 | --- | --- |
 | `AuthUser` | Permanent UUID, display name, status and timestamps |
 | `AuthPassword` | Unique canonical login and Argon2id password hash |
-| `AuthExternalIdentity` | Reserved relation for provider-verified identities. The primary key is `(provider, providerUserId)`. |
-| `AuthPlayerLink` | User-selected SteamID64 and in-game nickname, keyed by the account UUID |
+| `AuthExternalIdentity` | Provider-verified identities, unique on `(provider, providerUserId)` |
+| `AuthPlayerLink` | Manual or Steam-verified SteamID64 and in-game nickname, keyed by account UUID |
+| `AuthSteamFlow` | Expiring OpenID challenges, browser binding digests, and one-time verified results |
 | `AuthSession`, `AuthRefreshToken` | Session family with absolute/idle expiry, revocation and token-digest history for reuse detection |
 | `AuthLoginLimit` | PostgreSQL counters for independent source-address and canonical-login limits |
 
@@ -35,15 +36,28 @@ The dedicated PostgreSQL container prevents Core's existing PostgreSQL admin rol
 | `POST /api/v1/auth/refresh` | 200, new tokens DTO and rotated cookie | Refresh cookie |
 | `POST /api/v1/auth/logout` | 204, cleared cookie | Refresh cookie when present |
 | `GET /api/v1/auth/me` | 200, account DTO | Bearer access JWT and active Auth session |
-| `GET /api/v1/auth/player-link` | 200, current user's `auth-player-link@1` | Bearer access JWT and active Auth session |
+| `GET /api/v1/auth/player-link` | 200, `auth-player-link@1` for manual or absent links, `auth-player-link@2` for verified links | Bearer access JWT and active Auth session |
 | `PUT /api/v1/auth/player-link` | 200, saved link | Bearer access JWT, active Auth session and same-origin JSON with `steamId` and `nickname` |
 | `DELETE /api/v1/auth/player-link` | 200, `UNLINKED` | Bearer access JWT, active Auth session and same origin |
+| `POST /api/v1/auth/steam/start` | 200, Steam redirect URL and 10-minute OpenID cookie | Same-origin JSON with `mode`, access JWT for `LINK` or `REPLACE`, and the Who Ruined password for `REPLACE` |
+| `GET /api/v1/auth/steam/callback` | 303, fixed application return page | OpenID response and matching OpenID cookie |
+| `POST /api/v1/auth/steam/finish` | 200, tokens DTO and refresh cookie | Same-origin JSON with `state` and `claim`, OpenID cookie, and an active refresh cookie to link or claim |
 
 The Auth schemas live at [packages/contracts/src/auth.ts](../packages/contracts/src/auth.ts). Private `/api/v1/auth/health` and `/api/v1/auth/ready` are available on the service network. Readiness queries the owned schema. Operator commands and diagnostic routes are private. If Auth is stopped, Gateway returns `503 AUTH_UNAVAILABLE` for its routes. Public reads and jobs continue on their existing upstreams.
 
 Registration uses the same password rules as the operator CLI and creates an active account, its credential, an optional manual player link and the first session in one transaction. The login keeps its entered case for display and is canonicalized for authentication and uniqueness. If that login already exists, the endpoint returns `409 USERNAME_TAKEN`. After a lost response, use the login form with the same credentials. Registration has a separate maximum of five attempts per minute per source IP, capped by the configured login IP limit, and shares the existing per-process Argon2 limit. A linked account uses the login as a fallback nickname until the user changes it in About me.
 
-The player link is an account setting saved in one `AuthPlayerLink` row per user UUID. The response is either `UNLINKED` or `LINKED` with `steamId`, `nickname`, `source: MANUAL` and `verificationStatus: UNVERIFIED`. The SteamID64 uses the Profiles identifier rules and may be selected by more than one account. The authenticated session supplies the only user ID for the operation. Removing the link only removes that account setting. Public player history reads from Profiles and manual links never write to `AuthExternalIdentity` or award ownership.
+Manual links use `source: MANUAL` and `verificationStatus: UNVERIFIED`. Several accounts may have entered the same SteamID64 before verification. Verified links use `source: STEAM` and `verificationStatus: VERIFIED` and reject manual edits and deletion with `STEAM_LINK_CONFLICT`. Public player history still reads from Profiles.
+
+## Steam sign-in and linking
+
+The browser opens [Steam OpenID](https://partner.steamgames.com/doc/features/auth#website) directly. Auth verifies the assertion at the trusted Steam HTTPS endpoint. It binds the signed return URL to the configured site origin and one-time state. A separate `HttpOnly; SameSite=Lax` cookie makes the top-level callback possible while refresh cookies retain `SameSite=Strict`. The callback redirects to a fixed application page. Only the subsequent same-origin finish request can issue the JWT and refresh cookie. PostgreSQL serializes writes for the same SteamID and rejects reuse of a consumed flow.
+
+- A verified Steam identity signs in to its existing account. A SteamID with no prior link creates a passwordless account. OpenID supplies the SteamID64, so the account uses a fallback display name and requires no Steam Web API key.
+- When a SteamID is present only as a manual link, Auth returns `STEAM_LINK_REQUIRED`. Sign in to the intended Who Ruined account and explicitly confirm the link within the original challenge. The confirmation checks that the account already has that SteamID. It preserves the account UUID and nickname.
+- The action in About me binds the Steam challenge to the current session. A SteamID verified on another account cannot be moved. To change the verified Steam identity, confirm the current Who Ruined password and prove ownership of the new Steam account. Replacement revokes the existing Auth sessions and creates a new one. Steam-only accounts retain their sole sign-in method.
+
+The migration `20261201120000_auth_steam_openid` adds verified link states, a SteamID lookup index and the temporary flow table. Existing links remain unverified. Compose gives Auth a dedicated egress network for Steam HTTPS. Auth exposes no host port, and its database remains on its private network.
 
 ## Operator workflow
 
@@ -61,6 +75,6 @@ For a public deployment, terminate HTTPS at the trusted Gateway and configure th
 
 ## Future sign-in and authorization
 
-`authenticateWithPassword` verifies a local credential, then calls the shared `issueTokens(userId)` path. A future Steam or FACEIT entry point can verify the provider response, use the unique provider identity to find or create the account under a transaction, and call the same issuance path. Adding a provider leaves the access token contract unchanged. Do not bind accounts on the basis of a SteamID submitted by the client. Account linking and conflict handling will be defined with the provider integrations. RBAC is a separate future task.
+`authenticateWithPassword` verifies a local credential. Password and Steam sign-ins share the same session and token issuance. A future FACEIT integration can verify the provider response, resolve the unique provider identity and use the same issuance path. RBAC remains a separate task.
 
 Services can verify access JWTs independently using an operator-distributed trusted public key and configured issuer/audience. Pin ES256 and check signature, key ID, token type, expiry, issued-at time and UUID claims. The existing verifier is in [tokens.ts](../apps/services/auth/src/tokens.ts). Distribute public keys through trusted configuration, and plan overlapping verification keys before introducing signing-key rotation. Treat headers or a user ID supplied separately by a client as untrusted. Local signature verification has no revocation feed, so a previously issued JWT can still verify offline until its expiry. `/me` checks live session and account state. Future sensitive operations that require immediate revocation need their own fail-closed server-side check.

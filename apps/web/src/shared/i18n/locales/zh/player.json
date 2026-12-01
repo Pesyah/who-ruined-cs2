@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} 个回合",
   "profile-service-unavailable": "玩家档案暂时不可用。",
   "profile-stale": "档案可能未更新，当前显示最近保存的数据。",
+  "profile-steam-unverified": "尚未验证 Steam 账户的归属",
+  "profile-steam-verified": "已通过 Steam 验证",
   "profile-tab-about": "关于我",
   "profile-tab-matches": "所有比赛",
   "profile-tab-stats": "统计",

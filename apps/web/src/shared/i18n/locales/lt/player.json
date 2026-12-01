@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}} iš {{expected}} raundų",
   "profile-service-unavailable": "Žaidėjų profiliai laikinai nepasiekiami.",
   "profile-stale": "Profilis gali būti pasenęs. Rodomi paskutiniai išsaugoti duomenys.",
+  "profile-steam-unverified": "„Steam“ paskyros nuosavybė nepatvirtinta",
+  "profile-steam-verified": "Patvirtinta per „Steam“",
   "profile-tab-about": "Apie mane",
   "profile-tab-matches": "Visos rungtynės",
   "profile-tab-stats": "Statistika",

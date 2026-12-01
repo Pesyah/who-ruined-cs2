@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}} af {{expected}} runder",
   "profile-service-unavailable": "Spillerprofiler er midlertidigt utilgængelige.",
   "profile-stale": "Profilen kan være forældet. De senest gemte data vises.",
+  "profile-steam-unverified": "Ejerskabet af Steam-kontoen er ikke bekræftet",
+  "profile-steam-verified": "Bekræftet via Steam",
   "profile-tab-about": "Om mig",
   "profile-tab-matches": "Alle kampe",
   "profile-tab-stats": "Statistik",

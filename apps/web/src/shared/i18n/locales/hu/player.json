@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}} / {{expected}} kör",
   "profile-service-unavailable": "A játékosprofilok átmenetileg nem érhetők el.",
   "profile-stale": "A profil elavult lehet. Az utolsó mentett adatok láthatók.",
+  "profile-steam-unverified": "A Steam-fiók tulajdonjoga nincs igazolva",
+  "profile-steam-verified": "A Steam igazolta",
   "profile-tab-about": "Rólam",
   "profile-tab-matches": "Összes meccs",
   "profile-tab-stats": "Statisztikák",

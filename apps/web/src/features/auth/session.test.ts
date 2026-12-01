@@ -37,13 +37,28 @@ function browser(canRefresh = true) {
 
 function api() {
   return { login: vi.fn(async () => tokens), register: vi.fn(async () => tokens), refresh: vi.fn(async () => tokens),
-    logout: vi.fn(async () => undefined), me: vi.fn(async () => user) };
+    logout: vi.fn(async () => undefined), me: vi.fn(async () => user),
+    steamFinish: vi.fn<(state: string, claim: boolean) => Promise<AuthTokensDto>>(async () => tokens) };
 }
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); });
 
 describe('Auth session on a shared browser origin', () => {
+  it('finishes Steam through the same coordinated session and preserves the guard on a required manual claim', async () => {
+    const service = api();
+    const coordination = browser()();
+    const auth = new AuthSession(true, service, coordination);
+    const state = 'a'.repeat(43);
+    service.steamFinish.mockRejectedValueOnce(new ApiClientError('STEAM_LINK_REQUIRED', 409));
+    await expect(auth.finishSteam(state, false)).resolves.toBe(false);
+    expect(coordination.guard()).toBe('ready');
+    expect(auth.getSnapshot().error).toMatchObject({ code: 'STEAM_LINK_REQUIRED' });
+    await expect(auth.finishSteam(state, true)).resolves.toBe(true);
+    expect(auth.getSnapshot()).toMatchObject({ state: 'AUTHENTICATED', user });
+    expect(service.steamFinish.mock.calls).toEqual([[state, false], [state, true]]);
+  });
+
   it('uses the same session for registration, preserves the cookie guard on conflict and rejects duplicate submits', async () => {
     const service = api();
     const coordination = browser()();

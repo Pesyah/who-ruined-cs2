@@ -94,6 +94,8 @@
   "profile-round-coverage": "Duru {{observed}} kati ya {{expected}}",
   "profile-service-unavailable": "Wasifu wa wachezaji haupatikani kwa muda.",
   "profile-stale": "Huenda wasifu huu haujasasishwa. Data ya mwisho iliyohifadhiwa inaonyeshwa.",
+  "profile-steam-unverified": "Umiliki wa akaunti ya Steam haujathibitishwa",
+  "profile-steam-verified": "Imethibitishwa kupitia Steam",
   "profile-tab-about": "Kunihusu",
   "profile-tab-matches": "Mechi zote",
   "profile-tab-stats": "Takwimu",

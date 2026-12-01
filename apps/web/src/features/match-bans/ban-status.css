@@ -1,0 +1,39 @@
+.pill.ban-status-tag {
+  min-width: 0;
+  padding: .14rem .45rem;
+  font-size: .73rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ban-details {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-block: 1rem;
+}
+
+.ban-details h2, .ban-provider h3 { margin: 0; }
+.ban-details p { margin-block: .45rem 0; overflow-wrap: anywhere; }
+.ban-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: .75rem 1.5rem;
+  margin-block-start: .5rem;
+}
+.ban-provider { min-width: 0; border-block-start: 1px solid var(--line); padding-block-start: .65rem; }
+.ban-checked { font-size: .82rem; }
+.ban-fields { margin: .4rem 0 0; }
+.ban-fields > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .45rem;
+  padding-block: .22rem;
+  overflow-wrap: anywhere;
+}
+.ban-fields dt { color: var(--muted); }
+.ban-fields dd { margin: 0; }
+.ban-faceit-list { list-style: none; padding: 0; margin: .45rem 0 0; }
+.ban-faceit-item + .ban-faceit-item { border-block-start: 1px solid var(--line); margin-block-start: .55rem; padding-block-start: .55rem; }
+.ban-faceit-heading, .ban-status-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; overflow-wrap: anywhere; }
+.ban-status-feedback { margin-block: .55rem; }

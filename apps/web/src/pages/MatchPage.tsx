@@ -1,6 +1,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnalyticsNotice, MatchReport, useAnalytics, useMatch } from '../features/match-report/index.js';
+import { BanStatusFeedback, useMatchBanStatus } from '../features/match-bans/index.js';
 import { ErrorState, RefreshStatus, ReportSkeleton } from '../shared/ui/index.js';
 import { errorMessage } from '../shared/messages.js';
 import { EvpAwards, ScoringNotice, presentParticipationRating, useEvpReport, useParticipationRating } from '../features/participation-rating/index.js';
@@ -19,6 +20,8 @@ export function MatchPage() {
   const explanation = useParticipationExplanation(query.data);
   const rating = useParticipationRating(query.data);
   const evp = useEvpReport(query.data);
+  const banMatchId = !demoBuild && query.data?.players.some(player => player.steamId) ? query.data.matchId : undefined;
+  const bans = useMatchBanStatus(banMatchId);
   if (!query.data) return <><ReuseNotice status="RESULT_READY"/>{query.isError ? <ErrorState message={errorMessage(query.error, t)} busy={query.isFetching} retry={() => void query.refetch()}/> : <ReportSkeleton/>}</>;
   const presentation = rating.data ? presentParticipationRating(query.data, analytics.data, rating.data) : analytics.data;
   const mvpPlayerId = rating.data?.awards.mvp.playerId ?? null;
@@ -40,6 +43,7 @@ export function MatchPage() {
   return <><ReuseNotice status="RESULT_READY"/><RefreshStatus fetching={query.isFetching} error={query.error} retry={() => void query.refetch()}/>{!rating.data && <AnalyticsNotice loading={analytics.isFetching} error={analytics.error} data={analytics.data} retry={() => void analytics.refetch()}/>}<ScoringNotice loading={rating.isFetching} error={rating.error} {...(rating.data ? { report: rating.data } : {})} retry={() => void rating.refetch()}/>
     <MatchReport awardsPanel={<EvpAwards match={match} query={evp}/>} scoreboardAwards={{ mvpPlayerId, evpPlayerIds }}
       key={match.matchId} match={match} base={`/matches/${encodeURIComponent(match.matchId)}`}
+      banStatus={bans.data} scoreboardNotice={banMatchId && <BanStatusFeedback query={bans} labelled/>}
       comparison={comparison} openStatistics={search.has('compareA') && search.has('compareB')}
       analyticsLoading={analytics.isPending || rating.isPending} momentsLoading={explanation.isPending || explanation.isFetching}
       momentsError={explanation.error} momentsRetry={() => void explanation.refetch()}

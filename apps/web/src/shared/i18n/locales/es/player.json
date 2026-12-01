@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}} de {{expected}} rondas",
   "profile-service-unavailable": "Los perfiles de jugadores no están disponibles temporalmente.",
   "profile-stale": "Este perfil puede estar desactualizado. Se muestran los últimos datos guardados.",
+  "profile-steam-unverified": "No se ha verificado la titularidad de la cuenta de Steam",
+  "profile-steam-verified": "Verificado mediante Steam",
   "profile-tab-about": "Sobre mí",
   "profile-tab-matches": "Todas las partidas",
   "profile-tab-stats": "Estadísticas",

@@ -129,6 +129,16 @@ test('Nginx Gateway preserves public HTTP and isolates independent upstreams', a
     for (const method of ['POST', 'PATCH', 'OPTIONS']) {
       assertError(await send('/api/v1/auth/player-link', { method }), 404, 'NOT_FOUND');
     }
+    for (const [method, suffix] of [
+      ['POST', 'start'], ['POST', 'finish'], ['GET', 'callback?state=synthetic&openid.mode=cancel'],
+    ]) {
+      const path = '/api/v1/auth/steam/' + suffix;
+      const result = await send(path, { method, headers });
+      assert.equal(result.status, 200);
+      assert.equal(result.json().target, path);
+    }
+    assertError(await send('/api/v1/auth/steam/callback', { method: 'POST' }), 404, 'NOT_FOUND');
+    assertError(await send('/api/v1/auth/steam/start'), 404, 'NOT_FOUND');
   });
 
   await t.test('allowed routes preserve method, query, encoded IDs, typed errors and bytes', async () => {

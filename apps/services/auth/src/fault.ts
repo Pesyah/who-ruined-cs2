@@ -9,6 +9,9 @@ const faults = {
   USERNAME_TAKEN: [409, 'This username is already taken.'],
   INVALID_REQUEST: [400, 'Invalid request.'],
   AUTH_UNAVAILABLE: [503, 'Authentication is temporarily unavailable.'],
+  STEAM_LINK_REQUIRED: [409, 'Sign in to your existing account to confirm its Steam link.'],
+  STEAM_LINK_CONFLICT: [409, 'This Steam identity cannot be linked to this account.'],
+  STEAM_FLOW_INVALID: [400, 'The Steam sign-in request is invalid or expired.'],
 } as const satisfies Partial<Record<AuthErrorCode, readonly [number, string]>>;
 
 export class AuthFault extends Error {

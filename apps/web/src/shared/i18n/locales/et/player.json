@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}} vooru {{expected}}-st",
   "profile-service-unavailable": "Mängijaprofiilid pole ajutiselt saadaval.",
   "profile-stale": "Profiil võib olla aegunud. Kuvatakse viimati salvestatud andmed.",
+  "profile-steam-unverified": "Steami konto omanikku pole kinnitatud",
+  "profile-steam-verified": "Steami kaudu kinnitatud",
   "profile-tab-about": "Minust",
   "profile-tab-matches": "Kõik mängud",
   "profile-tab-stats": "Statistika",

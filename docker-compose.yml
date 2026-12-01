@@ -240,7 +240,7 @@ services:
         read_only: true
         bind:
           create_host_path: false
-    networks: [auth-edge, auth-db]
+    networks: [auth-edge, auth-db, auth-egress]
     depends_on:
       auth-db-init:
         condition: service_completed_successfully
@@ -264,3 +264,5 @@ networks:
     internal: true
   auth-db:
     internal: true
+  # Steam OpenID verification requires outbound HTTPS. Auth exposes no host port.
+  auth-egress:

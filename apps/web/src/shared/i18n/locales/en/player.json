@@ -94,6 +94,8 @@
   "profile-round-coverage": "{{observed}}/{{expected}} rounds",
   "profile-service-unavailable": "Player profiles are temporarily unavailable.",
   "profile-stale": "This profile may be out of date. Showing the last saved data.",
+  "profile-steam-unverified": "Steam ownership has not been verified",
+  "profile-steam-verified": "Verified through Steam",
   "profile-tab-about": "About me",
   "profile-tab-matches": "All matches",
   "profile-tab-stats": "Statistics",

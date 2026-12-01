@@ -27,7 +27,11 @@ export class AuthSession {
   private timer: ReturnType<typeof setTimeout> | undefined;
   private retryAt = 0;
 
-  constructor(private readonly enabled: boolean, private readonly api = authApi, private readonly coordination = browserCoordination) {
+  constructor(
+    private readonly enabled: boolean,
+    private readonly api: Omit<typeof authApi, 'steamStart'> = authApi,
+    private readonly coordination = browserCoordination,
+  ) {
     this.snapshot = { state: enabled ? 'CHECKING' : 'GUEST', user: null, error: null, busy: false, logoutUnconfirmed: false };
   }
 
@@ -148,11 +152,16 @@ export class AuthSession {
     return this.start(() => this.api.register(input));
   }
 
-  private async start(issue: () => Promise<AuthTokensDto>): Promise<boolean> {
+  finishSteam(state: string, claim: boolean): Promise<boolean> {
+    return this.start(() => this.api.steamFinish(state, claim), true);
+  }
+
+  private async start(issue: () => Promise<AuthTokensDto>, preserveOnRejection = false): Promise<boolean> {
     if (!this.enabled || this.snapshot.busy || Date.now() < this.retryAt) return false;
-    this.generation++;
-    this.clear();
-    this.update({ state: 'GUEST', user: null, error: null, busy: true, logoutUnconfirmed: false });
+    const generation = ++this.generation;
+    const currentUser = preserveOnRejection ? this.snapshot.user : null;
+    if (!currentUser) this.clear();
+    this.update({ state: currentUser ? 'AUTHENTICATED' : 'GUEST', user: currentUser, error: null, busy: true, logoutUnconfirmed: false });
     try {
       return await this.coordination.exclusive(async () => {
         const guard = this.coordination.guard();
@@ -182,6 +191,12 @@ export class AuthSession {
       });
     } catch (error) {
       this.retryAt = waitUntil(error, Date.now());
+      if (currentUser && generation === this.generation && this.access && Date.now() < this.access.expiresAt
+        && rejectedBeforeRotation(error)) {
+        this.update({ error });
+        return false;
+      }
+      this.clear();
       this.update({ state: rejectedBeforeRotation(error) ? 'GUEST' : 'UNAVAILABLE', user: null, error });
       return false;
     } finally {

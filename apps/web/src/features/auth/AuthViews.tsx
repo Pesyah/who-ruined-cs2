@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { authLoginSchema, authRegistrationSchema } from '@who-ruined/contracts';
+import { authLoginSchema, authRegistrationSchema, authSteamStateSchema } from '@who-ruined/contracts';
 import { ApiClientError } from '../../shared/api/transport.js';
 import { demoBuild } from '../../shared/env.js';
 import { useAuth } from './AuthProvider.js';
 import { waitUntil } from './session.js';
+import { SteamStartButton, steamErrorMessage } from './SteamSignIn.js';
 
 function authMessage(error: unknown, t: TFunction): string {
   switch (error instanceof ApiClientError ? error.code : '') {
@@ -16,6 +17,7 @@ function authMessage(error: unknown, t: TFunction): string {
     case 'UNAUTHENTICATED': return t('auth-expired', 'Your session has ended. Sign in again.');
     case 'RATE_LIMITED': return t('auth-rate-limited', 'Too many attempts. Try again shortly.');
     case 'USERNAME_TAKEN': return t('auth-username-taken', 'This username is already taken.');
+    case 'STEAM_LINK_CONFLICT': return steamErrorMessage(error, t);
     case 'AUTH_ORIGIN_NOT_ALLOWED': return t('auth-origin', 'Sign-in is unavailable at this site address.');
     case 'AUTH_SESSION_UNCERTAIN': return t('auth-restore-uncertain', 'The session could not be restored safely. Sign in again.');
     default: return t('auth-unavailable', 'Sign-in is temporarily unavailable.');
@@ -61,6 +63,10 @@ function AuthForm({ registering }: { registering: boolean }) {
   const [validation, setValidation] = useState<'credentials' | 'steamId' | null>(null);
   const [retryUntil, setRetryUntil] = useState(0);
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const steam = authSteamStateSchema.safeParse(params.get('steam'));
+  const claim = !registering && steam.success;
+  const destination = claim ? '/auth/steam?steam=claim&state=' + steam.data : '/profile';
   useEffect(() => {
     if (!retryUntil) return;
     const timer = window.setTimeout(() => setRetryUntil(0), Math.min(Math.max(0, retryUntil - Date.now()), 2_147_483_647));
@@ -90,10 +96,10 @@ function AuthForm({ registering }: { registering: boolean }) {
       setValidation(null);
       authenticated = await session.login(input.data.username, input.data.password);
     }
-    if (authenticated) void navigate('/profile', { replace: true });
+    if (authenticated) void navigate(destination, { replace: true });
     else setRetryUntil(waitUntil(session.getSnapshot().error, Date.now()));
   }
-  if (snapshot.state === 'AUTHENTICATED' && !busy) return <Navigate to="/profile" replace/>;
+  if (snapshot.state === 'AUTHENTICATED' && !busy) return <Navigate to={destination} replace/>;
   const title = registering ? t('auth-register', 'Create account') : t('auth-login', 'Sign in');
   const error = validation === 'steamId' ? t('auth-register-invalid-steam-id', 'Enter a valid SteamID64 or leave the field blank.')
     : validation === 'credentials' ? registering
@@ -122,9 +128,10 @@ function AuthForm({ registering }: { registering: boolean }) {
       <button className="button primary" type="submit" disabled={busy || retryUntil > 0 || snapshot.state === 'CHECKING'}>
         {busy ? registering ? t('auth-registering', 'Creating account…') : t('auth-signing-in', 'Signing in…') : title}
       </button>
-      {registering
+      {!claim && <SteamStartButton mode="LOGIN" disabled={busy || snapshot.state === 'CHECKING'}/>}
+      {!claim && (registering
         ? <Link to="/login">{t('auth-register-to-login', 'Already have an account? Sign in')}</Link>
-        : <Link to="/register">{t('auth-login-to-register', 'No account? Create one')}</Link>}
+        : <Link to="/register">{t('auth-login-to-register', 'No account? Create one')}</Link>)}
     </form>
   </section>;
 }

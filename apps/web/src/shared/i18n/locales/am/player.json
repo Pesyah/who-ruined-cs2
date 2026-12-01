@@ -94,6 +94,8 @@
   "profile-round-coverage": "ከ{{expected}} ዙሮች {{observed}}",
   "profile-service-unavailable": "የተጫዋቾች መገለጫዎች ለጊዜው አይገኙም።",
   "profile-stale": "መገለጫው አልዘመነ ሊሆን ይችላል። በመጨረሻ የተቀመጠው መረጃ ይታያል።",
+  "profile-steam-unverified": "የSteam መለያ ባለቤትነት አልተረጋገጠም",
+  "profile-steam-verified": "በSteam ተረጋግጧል",
   "profile-tab-about": "ስለ እኔ",
   "profile-tab-matches": "ሁሉም ጨዋታዎች",
   "profile-tab-stats": "ስታቲስቲክስ",
