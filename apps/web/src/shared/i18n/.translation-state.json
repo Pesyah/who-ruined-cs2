@@ -362,6 +362,86 @@
         "targetHash": "f451c8687ed3d62d8a600023f9c5ed8286fb118a17bae9eec6c9b924ad1761f2",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "527028c7a1b1e64a9fafa381291e16a0709e5c1270f68b665da70be317aa9f4d",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "831af88d21236a07f30b3e23ab7553eb4303dc190a6abd197c7a8d8a47e26ca6",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "5d92460cb2d7132802a29ef44514e5b9de27c67621b4597b73b02889ab7a9d39",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "38604f2b61a86b29a2fbad6693897eada6d32fd2c365fffd6700b9e01615e767",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "a5787a1e6871fa90f722a102ae727c639b21ae019870c67419935f4f90aad2d5",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "a38bd4fc98785da39499d3ad701fc1cf8ab1c62ed7c923606e9b8d70d4a1ac98",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "7a96404ec87348f5aa0359353850e8938bee850dbf99e1a54c6efe6162947b0b",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "d031d18a8d6de9997b2f7017d0dc4c6495df5324b8c5a36154ca547b969c8581",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "3ea861a02b35e3fade7b6aad0bc25f8e422c7ca5a7b0ee6f1d02cceb6522f736",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "1875ed1bb979ac66c36a74308081618652bb54e80d15b38b6bc5e6a03021300f",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "2f9aa110c9844c65fce9739751043789d0b1e4395748b18d6091b9127fb53992",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "746b3b014a80aa9587a727e9b68e91fef27457d513fffe33302dde6348a21bb6",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "442e7ad5479655fc39ab9c10415f245c854cf5d1a8539a6d753e529014ee4ea7",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "4af5d2efadd768d1ee927a2d28f645c15c19729615daffb0d354853fb3d8f966",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "d4a6795c199fb46123cc92a68b73a4e2b04e7b0f289e7135c4ad71eeac853e43",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "cf407505026fc41e24c0b9a4f6060c3bdd4180da31989aff6d856dac19794af8",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "1319e64edf493afbd79dab9706251bbe4935855fc028eff070a810f065d8801a",
@@ -2908,6 +2988,86 @@
         "targetHash": "695c0e18e7dc584019966a711145381c32b31cd62f227d6dbfcfd105e1cd2699",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "c39cc217a0c26d93afae5263491012ce8cc9745ca81f6b748725f5d0560e1d5d",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "24cb6554b68828d03a18c8d0c2e624e57d946ead78debcc719081b2811612c47",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "fad904d91896a1c287251829a53f6dd4ccd8f62e2fae83fa2d7c6faba1077fa5",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "909c7ee9b7c0773516344fff3d360bcfe441ac35640b551bbdb9377aafdeff32",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "c2204f80f84683e748939e0296f734f3f2f1b4207661d8b203c5e2e6296e8166",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "8413ae09c022a12010ed75490b0c288d96d092ccaf64fc763b4a67fbe4f41dcb",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "33bced5c41d68d6aa8465c47cd515c951b66fa919b0080324489d3e6e6cee136",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "2e689e979d1d8240135a49409f5077ea95f68d22c86ba790e2a701ea055c407b",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "0bbceffd4746dd09c2b4eb0b831585927996036dcec0bda144add654fbc0826f",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "e4f2011d9986ed81b8770585c8873b3901a7242cda28400873c157bed47aa6dd",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "fe930923ce8530840c060c3c8fb2c9854e76a0b7a0dfb7a1c23261635741fd40",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "f07ece64de47d97f54bf500c0ff6d9ba8c2b3d43c3636f52ad4fbe14faf1c2c3",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "442e7ad5479655fc39ab9c10415f245c854cf5d1a8539a6d753e529014ee4ea7",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "c10c968c89b61080b5e9a9a864254801c9ce094d1aaa2398fbcc825d93b369b1",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "d4a6795c199fb46123cc92a68b73a4e2b04e7b0f289e7135c4ad71eeac853e43",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "a76916df256434602b88debd70171e715e57bc70c4aa8021a307a08b2e3f2a5a",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "95462582f051da8a56628a9639547d6ed6bc9267d068f36b3afe0417aa1c2e34",
@@ -5449,6 +5609,86 @@
         "targetHash": "0a045ebe1f011e6888d811260388d20838ebb614537ea6d56d8dfdcfe61cfe12",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "f0c1c83c8b74b565e051d5fc9087ac99078e75d7e0ebed26e8e413136266c6e4",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "9e915a219d4bbeb2daf840ba3f46b81beb16309fa81d1c6264a08b0e6b7c9c23",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "4d0eef910ed2f37952ab1575a05d2a6a833e8d25b63ab9a283de7f13563f09e1",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "d89c5518d94f3a0ec90b280a206292eaba4d6a30969116fb57d5bf13f40c31e8",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "5a2af601e7a29281ca731ce1a9647cc70f51b0902dc18ca62f3d99c46840a6ed",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "fe660310f55966bb8f6b8348071d418ad6ecde1385deb30cdaefb2690c4ed5be",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "0ff7b8c96c9fafe095defd6b5fd192b992e33f089f49aae6bb603d7aab6d91ba",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "c75daadf3042fef51823012284fe150f29932df5b9dea46e631bedce2025b870",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "5106f278f043ea294b632ef6577ba61a53400d2cbadb232f65f605c3b7904192",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "455ed437f7a7a0b63243f3a7b3c7b1654d1d5dc76dbfdcb20eb3b636f298ca70",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "3bc1f13d678eabfe4864593584cedfbeda07daa258faa9b01a7e6bda1baf0c6c",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "c89ac8f0d41a87f2ca0750e12397709f05e9ff9cb46b3297efb46fda66b44e52",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "3c48aa2bdf769fd342f85fb0367fc3d6a3c403b5e590c5893aa39ac93290e8bb",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "4110c81ca7f55dca5dd4dfc36052cab1210ca5ec7ed6b6eb301f9a564ddaa6ab",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "711f5d160406c1f81d191d5394dea31642b22f6e1990c411c7cbef53feb6d4e9",
@@ -7975,6 +8215,86 @@
         "targetHash": "d6bd80342ce11aba68209bdaf87cf3423a90c044e8516caa6181b6c1d28bff1c",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "8163454f378f0814a0911afc75bb63814643a45803a0460003800e1c6b9be636",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "a3e15e4e3098ac4fd23284f25afb84973df82e4733f4eaaea7e073a844f907dd",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "38f4fbae79c66ae9e9aa4ab7180b75f27a5a360a2a704b57e4a1e16e84f0b52c",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "4309683889b66d909f6b2cc66dd68ce4970b0acedd35d930636326c7796e79fd",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "2ddcd606c872894d9578c8d4d331956020f5008f2aa62262b072d641d39eb8a0",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "e5634dbb95c1b65c0bf4071b3330db9e3420c7ed4c6f3754c530e259fa5fa856",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "43acc6f668cd12634c3241f4062ef77c48f461e166c9293e7d50f0f1fe9f5369",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "56f96583cd2c9df212c0e42761ddacb400a78fd0f74f0597c54b2edf7af3aa7c",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "bf7c9171cb4911c763abd6e6d52bf72fd829d7357b0e801071d3971490981951",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "a2f1f6e158f0bb796bfa2e255e3a99c6c7313e3d7dedd66be7d6ec9583441893",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "ab9582cd5feeaf39f629ecb3e666d3348f5b18f0503f85b13d709337c2ae69bd",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "173007b1cd3898de0b273afb5351928959fc23898577bb19cab8648d7d94d8f7",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "b45f40c737c3b279bddda74831ad9f370673711a5e225c1e7fc64bb6aded8238",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "0d95fd6a769f3f6800c778a6577f21cec5b1b9d5025daf0096ee3dc30f3a7f14",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "75df3579c73089e317e5bf917f6b6cf1cb8d19f21ad70c15e70e431c3aa2a62a",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "2460111fa43bd14bea551bb914a2daa72f155e6a8d1c88bb5fd1a7be3a290290",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "5b69232c850933f6dc9b8a64a2dd7efdabc87afd4fdf8be463e1c2a5c75dd015",
@@ -10494,6 +10814,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "13d687c5582a8488eeb8c0713068924a1beeb543ee6300705921f8aec51a4ff0",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "e7d107cc7464926d79feaf4a214c1441772c96d8e1a83f9ac813fe96eb61c017",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "67754a51124d70cbf201fb344bc830f363160bc0dee62e8a99bf9caf7dbcad54",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "100251f2717487301cad7aca585b1d2821f13ede40b054b8391d00bf4090714e",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "be71be821c28e4670569a927bc342c7fdb371d42dc322c4de1dcf5232e667a97",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "5a2af601e7a29281ca731ce1a9647cc70f51b0902dc18ca62f3d99c46840a6ed",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "11262388697dfa5e1efbd14567bfdc314a4af2df34f654e4656613c9d7ee4617",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "86b0746386d21dd54df9c9caaad92343acd50e79bf03916d4dbe7aa33d0d57b4",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "6fa67be997a7598cf238276d18c00b66592169e73529b88e3741bc4106a5152d",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "a79ee1e7289bbe86d271bad4a367d9226f85702faf3a392cc3fe48e69e264d5e",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "5d93a9e97a4c86495be0f1d28c88853eeabab926e09280911da02bb95b5ab8f0",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "1b7aec54932a841fc9d8ac19d08ed43f7422d51b127142263adca3aa3985b809",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "fa97653ac73e20716280022facb19ff043e900f1caf8e3430d3d2996adcef7b0",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "c7b288b1c0bb6542407820d29715758c868b4840a0dc07133709e170ab43c13b",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "58fcc9468fe1f60716a71caef50fce70a6d2d46f7a2c0d0f45f1f76dc7779625",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "3868d2843d5924c192e2f8e32700b6df9b50769ab3dcf5839607c4657a1c4162",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "3cde702100155c7835af56379bdd6b2b8e46dac27eac65e37c9e535ba0d84377",
         "stale": false
       },
       "clear-focus": {
@@ -13027,6 +13427,86 @@
         "targetHash": "8b12964a1e7b803113b2f95bddc798dc433b0ef84d161c7ca0f5b8a5eca924b5",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "476c858cfc560b7dee10d1ce8c511bb9714e316635979388b953e7c8371e9c30",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "d258b69ee921d0edb3b7ab12522cc7f823c856f39278bdff2ca4340996930aa8",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "c9e85332085ba9494ceda19355a92c2737e926d19267827e4ec3aaa348ee1454",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "e20ce515aaddf3834e2053c5817a0b2217aafd1c902a626da37bd5ccb2934e8b",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "672ff2e837d34fd7f63a0c9e877c3cc7ce6d6c1ff0ec7a206563dea1ab584f09",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "0a9d808ad4752b636174c37f683364f7662f5977ae3c8ff281b144f0a2357312",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "07e4a760d986930645dab57e46ac4c5ddcd602219ec166ddb8fdca727e23c281",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "db031d1cce2a45a1c454c4e5218af1492fd3334e2bea398b85fe5ad227b31fb5",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "a571ce75d24fb6d3d9d1f514127ccc47f46546d80607fd393f8676c4ea1628fd",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "43d4874435fe0cc7c8c96bf8b6d7a994d76cab1fa8ff5cc694c50717b8273253",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "0f7b0d32845fa9bc7c27d6983b33566302888f1a20bfe5dd9524cf79eaa3a24e",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "e0368951ec7cbee4f82f87b2cc30e84d40441705aab3838d5aba12ef4ee353cf",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "c7b288b1c0bb6542407820d29715758c868b4840a0dc07133709e170ab43c13b",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "325dfc37c9ba0aaa454e4142b4bfe68797cb61d2a8e0debe5def2bf33f0ed8ef",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "3868d2843d5924c192e2f8e32700b6df9b50769ab3dcf5839607c4657a1c4162",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "1ee6fcebac5cd08d2ab19e02d9a47878dbbbef213ab27f9289183472845e4fec",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "13d58085db24a6afdec2ab4bdba1033572768532a41029b5681c8d0b5b9b75b0",
@@ -15553,6 +16033,86 @@
         "targetHash": "8b4eac96dec5dc3b4b2bb320ca6b7a26bd898e1e1f1b7aeb048ce46dce685222",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "38953ea95dacc546e7e20f35b742c7dc31b82dd60ca89b31e999b15862cffda7",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "b24bc8e3a90ac37e45e688f35b31bf22bae29b427b809b83a3024acbe17e14f8",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "e51b4db1d12ebf692f9c599219722fb0b33ad402bd408d6dfe439eba0bb100c9",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "072cb8ca927410009a8fa12fdd456162bf9b16e74f8099d375ff7566ccb68c2a",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "b649bea15b42d3159a5d2cf58d27b69066ea3f18ac5b4e869fb9e28bb59d339d",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "db98058bb348591b1658be74c249b6c4a98982bf4ca88aca4911d79e0b7c28bf",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "9092f54ea48559e67fe5baba8693ca2d179938957cc55ef6109a5c59353ea6ab",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "911db02ed8f5090f8e966257d33021a7dcb15e95c8a85ad4853d3eae19828af6",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "4fab5ec3dbb812bd78abba7da91e10140d2c3708f9227acb3b15c9398c700c17",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "43e6d345d5015ac6d43d15f113c724d13f1673d103dcdc516953db7567d856c1",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "4bcc86744b0b2713c390d1cea895a15d0baa602e75c7e0f05a96ae182841abf9",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "70b33611a67ed2e040fb35aca3e51da0911fddf71e864e9bb472acbc37271b25",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "f5c4d46aac63e8885e5bb9808441b07ba771f4843ef0a42432206316c32464ca",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "296ccc7ac21e386cfed3729566b939f850b3496f5dcbeaf4941e7c6e1eb98d46",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "1cff8a95c840c89adb7b2cdbfc63d228355d76ec79cab441a86568ae4a0ef76d",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "ed5282d6945fc8533b9c42f1a866ad0127793aa2b82c27bbe9d8a3df29589e11",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "0d62a3419b78133a89c9803b688069f93049d18d9ec418c420df458f7b5b9983",
@@ -18067,6 +18627,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "b745955dd4935d6d32e888b30a1b5f3633db03ff11d4da18b65e7b82f5e730d0",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "98580613fdb3cecbd00d251270200064ae1f0690e9e8f37c2de64a50cb3533a4",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "9a9fe2adc670449192ac1118ae99c0ab138844ac546bb683ad847d10982b7b18",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "975fdebf53c9642b14d07e973083361f3d39b09801450c86a976f2f70bb383e1",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "e0eb9f273873e3d93661bc2dd68eede835cff0adac1ed2ec2cd6f0f9e1a57011",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "018ac80a16aa80c2600335b4bbd2e3469aae8bc33f98b8a41a5c0800cff11015",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "054929bf8e6b0fceae8a18104a85395db24a32bde0f7bfcfff9bd5c823acb737",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "2dcb92fe1164f74d48bc05daa91116cb79e7f8432af18cab2b87921e80264709",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "19c9ceb76f22dc0e8ad11aa7a44ef8b99602208aeaa797910ff86fb3986cc2cd",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "5567dd1c813ecb31b131d5d870182ee255960e7eaeb8c566263e539409b53da2",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "1c0cff3ebeeec3ef311aad16d6bea128faa8349a29508aa54dd9f3f09f80ce09",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "55672a61b30521af1abb43622060dee791a91f8ade501be04b52b6690c7ab5d7",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "328d5a677aafb24f7f224b6b163d7d5f1fd1e47554423ac0d0be5085f9d1ecc2",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "33efd09406726dee136efe2a8670b46cc5f8c580a8e6d3bd11cff6f8a343cd3b",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "cf0f0804fc7ee346fbe262dc32b0e81ea8286a2a6d60e91c4e294ab6e3cc4fce",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "58b1319953df4bb942f4dfac0d444d7a801870678188d700b68d081a55b64253",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "02829a5e84403e617ab485323cd35dde62f8122cefb8868673d44c39a76e272a",
         "stale": false
       },
       "clear-focus": {
@@ -20585,6 +21225,86 @@
         "targetHash": "b4b00dcbbffab499b0299dbfbdfa75eed1da74c2f8bea100de6b6cd71760e414",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "c985d66014a04c87f789766d6aa2ccad7335f6bcbcd0af92e6f55d13b4222ea7",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "722c1e5c3f9c646c3246ddfaf41fa6df97563dc617ec964d799492365cc9fd12",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "29c215bc0ba596e56d1e683f47b61c5350b7a4a0cc294fcabd43711984e266cb",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "a51706477a7faba3cb29c3df6963674ec8832b97d453d032fe77fe6865d61f35",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "a2a103fd54f33306fa8b9f0a6454c5f9c7585dec5a277a6a4270247d69e3459a",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "1ba34502e32c96c05b49b4b0ad0edff0aeb62dc2e43a69167a53eebe025be1e2",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "7c97257b7b8fc581b98afdde6e997e68820d3c9d7e5717cac15fcd4602622727",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "8c2aa2eda69bdd7a3eb3be9c9edd594dd2628e1146a4d05bb572794e7a92cebb",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "a762999fdce467b32989e7a008e22e3e0d55019d1d125561d9f08336d1c88f39",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "2b696a2e3512540b4586a88e078ca3bffcac2bb7c568fbbdad16cb75439c4436",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "95f6f273a85e4d7b06d28fca2622e0c4a4830afc6394cd04748912ccc582563c",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "ffbef66126d7069847bd0633dd4700c13c2d74e76b8db53d7e0e223e5768e1e1",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "ff63c3d7a01665543218b93c0dde85c6c1b9dff9ffbd1a2de6ff1da73709cb0e",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "13fdc133355ee850b52baf9acf4fc277e86a6f4f998158767ba0cdf177a27414",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "63e950382a5a00c660204e42572efd89d602d919ef69da370727ef4af7afa491",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "18dda310b935a1f80804ca34a5fd5ce8018fb315cea097aceed6a36f51cb4a29",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "40916e60378946cc373be1342e76ec1216ce8b184feffd2e1dc7d937a50c17af",
@@ -23101,6 +23821,86 @@
         "targetHash": "5960c34cd5e9f40a6274afee814e05ba0e6480cbe0d74743242711c7667cae8d",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "bd84f0804df86335c551e5cddd60f2ef9106f78d9fe5940fce8e66b2e0083ad9",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "2400e48e237e661908f3837dd17fc94bef636eb832bfc1fa4122232aba516ed9",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "ed0bfbd8a5102873d5f7924ba4e96359c76c0c1e22bdea9d4f8f80423012b3bf",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "f06d2a1a8a7f9ea915e2d29eff7c856fbc93e1479565a3cd170a1ead21913558",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "3238b5c5e2b1d00d73b42ecaea96be554cfaf6a932f3e825ae10d1adf5861f70",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "565e81aa1b51722e117c072877e3ee40c99bddaea0729bc347a425d1da4224c5",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "26bc7049214123545e5f83a7d6f15506f1c3c366edc14b19507a166e92c0526c",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "0ac15166ceb87a5490984ec4ccf9806f30d92fb470952dcbe411c66d4bc3de2b",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "9c8c22dea2d5a2c45e9dd2f19608fa41cb08f8447bb38c128f81f5ba23353131",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f3e113146541e0d8b81ff006262c1f541f10805326c7e8fe91ef840b078de551",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "c27511f29a7687d64cd6c630df4332149b9a4370e33fd0d7c10a68087ca85324",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "a01b6033f773f26f22b9f9cde52b55ece885f360a15189fa01ea77edc7a923c8",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "36505f6b416505efe8436fccdb2d70ad08f3f79c2a37195970b131af765b2893",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "1074f2533c0da0c847092c9b74b7a6221897797d9601e0d4d594a1a602d1e0a1",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "4cb388200e903672c03d8f839b682c3a58759e8f7cf9d978188bf1728394b1c4",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "f5da07ca4dd87ab62c8ac0fada446f091e5e120da3f05363b42bf0d83735623c",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "54978c74a0f2ee4ad29917155667908d512f17c6c58e250a30e74178957d76e3",
@@ -25612,6 +26412,86 @@
         "targetHash": "442c7f618f9a5b1aa49a5fdd96579233184ab9f5e517455371f61f4ec3ab56dc",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "317c984c99efcf9c97c2f018ac5e72853ac171bb1651fbb37a72ccd8ead3ba33",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "ecae5ecad11ca5caaafa6c2aaef7b05a56390eb44b72e865576bc12df998a3a0",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "cd18357cb4fb6761dfd270326297071d32f53df1c55c2782e98e083554a44b54",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "8c37588302081a5f4a004332675c7cd26888a75d27e4e5fab50b63385522a0fb",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "f50276449943286cc3ba780badf14f87bfdadd1e0919e6fd4aec4e740c00881e",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "90ae37a83adf0c26054c35611fcd08d218a733b2a0abaa0f731d0c6a1901394f",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "37a357362b8dce5446cf344cafd1bc59289843ab41f912c95502345403e64daf",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "0247beae998e119d5c9550ab5b260f27f9bad5d418be9248e4560d5ef3d08509",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "bb68468fb7d37475c9ac1a6f2a11cc3253078fb1230bca453001b155ab7cff37",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "eb7d02d38aae2325585cc0a03dec4f3182223285fdcba28a13bea1f89a261511",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "e531100092805d80e47c4da0353a47f76ad9084194c41ee4a0c7e802fce81b3b",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "dd99612625b4036620432448d2c2e8f39ae921a99bdfb6eb9692a6bbdf5b41e5",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "f029d9cb4a7614ef86725b1fafa5e78adb6eaff8efc5967ee952ac73cb39bd62",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "6a9906c79f26c0ba00e6e0b5b5192dd699c6cc909e2721ad9396f3091dbf7bef",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "ba40014ff496f64e755492a5c6243cc0222a5d3e4b795ecfea7c9bed809adaab",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "8a17e921153a6b7d0099708e124e5c55d7f01d15d1a5c7272b7cd9cbf4e82da1",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "702fe9a259f13fa2c0db5c585cb0aa38a28f6c2c5520df897b0b5d83f0e25ec2",
@@ -28111,6 +28991,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "e279fee9dc3c391204d5a0953555ed2ba303e300ef0449192739bc34031fff28",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "b5d7f9ccaab9301fde1b08ddd145c119c7e913c2cd0606ba94a97346204f0688",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "e20136bfe3db6d8bd116192b26036178ecd4b037f5fcd5d200993b504c0cd14a",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "f6ad123480322b2f7c856efb0e1417ff7dbc0d493d67278e3383aab84f42357e",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "1d4797c45d2d5e6219ceaef4dce5c0df10403cb5eb195c24d672d53b4568793c",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "839cf9915a4a8bee609d4f8ddba3c98ff339caeb6ef3bb9d9c3061d24c0e00a0",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "103354618e66cec5002530482938ea68935355fd67594987472a4ace0cce962e",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "5ef26d776733a4ab2311697bedaed52c395de2b40ed57daac22876bb9fad274e",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "06f0395d28dd0c97cdbaafebd51d5f078ceca94e25b9ce8d89a71f5ea1b58532",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "e0b98556a2d5061e9770af607dba4fe64a8bc215662964ae581c87a61475e75d",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "366770d4d0a13579141431f4c6db79953d7b1bff50a14badb5a0f58e41ed859c",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "519b11d49f221ceeb97e1cf61fb5591ec992e757af01749133ad0b6592bfc3ac",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "de8a142c07d462030bd8d667efc5d43319728ce161eea7ed3bafdf228d6305c9",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "146ba9e19078fb0ddecfb23d971ea52c361a40350b4afb948a7975ff691d6b36",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "bc692f0398d9e6ef43af084a1dd92680e88106bd686bfde60b78d0d9b774b3b6",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "7efc537a4765fed71b02893192c63f5828b12cee9e70913a63223a9c856b7674",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "058cde6f3d30c23e1ed8621aed876bb1eb50bb88a5b51b2f1ef7e03a5afda49d",
         "stale": false
       },
       "clear-focus": {
@@ -30617,6 +31577,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "2f588edc8648023128d4391ed442aee299fcda0314a697cd0abba310ed4a1ba9",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "9401ac3c547f982ec1f1b1a1827ca7025b41f4e399168d15535164ae0bab7ff5",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "10698dd1a6d4ada523f1a5d3a5dff183e360dd46053ee1ee0071ca7fb28cc66b",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "1f46c24a60de89bbcbd947081a50255efe906233a3be4b685d0dd20fb467b8cd",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "f00df1612fc98dac2a28eb646b472a5e6267cde5d6ed2575a40438cbcc230c63",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "c3357b13956879166bd12e54757145ce19fe1f98cc0ce512c073c339accfdbe0",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "1fe98f1cb77eb6fd458974c2240098ddc6345bc329f51e86a14576bbec2417c0",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "759e8de075d62db0c2e18db275821f7e21523571bd14f8437d773a840b254ce2",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "ad8acaeb713d6e91b68f6fe640f0a78caaa8b0cb091dba45300c5fa35652ead1",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "2252f8da30f553bf82e5589a87490f33689c56ef6902b820cb61c39ba2e15c39",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f96fb302899e7b11ca326808d9065788fafb668faf31c76cf8fa9917d87883b9",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "b0e85d54c5e51c86856507b9d9c2f6ba126f04b5118349117665dcfc131d9f4e",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "457fef859fc156c262d9637c9707ad2415a82e34ef442aa58f7d920f26c64575",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "5125133557f9dba0e22ee4ced9bf543e02a86b2fb73f4a8c499d768310bf5877",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "32ba639ea7b49e95277eea8e21778314265eac7859a59b8a39892501002ece1a",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "ba158e1cce098d1f95cc335ce6c38c9b346efdfa3889981929c7d083c9717f9c",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "59a3ab5d85fb16c4429b4d8e749f48ece9d5ea929b1f3428ce2aec620f53313a",
         "stale": false
       },
       "clear-focus": {
@@ -33133,6 +34173,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "3314d8826924c71abc82adcfccb837f50d7d01d66ed38d7c9b1e48038659b76b",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "794a67662f855bb3514bb3ab3b311f8ddfbcafddd8377ddc87318b75a6255456",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "b629e655f88bcd055b910a05b29e17245f40adb260e81fdad3818652cdccadd1",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "4e9bbb61783e2c661564f5cd41a8142aae27e488ca5eb26af963656b45a737fd",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "861c3fce2a08de9865b496085e07123b42ceb7a43d6d873ba79325b35cc8ec71",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "058f18f448bec97bdb2ea4035bbb2979ef0d8f085dfb9658d2d83bbba9c36c58",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "93a7cb8f891fd63461d5a42e41b0c19eb14bd3c20124ece316b66e0d3f69a2de",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "f5652a0ce0e88acdcb014f2412dec79102c464dd79d6e3a678fa15a7f151aa73",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "915185e074fc0c2a4a6619680e02d22eef2aef2b79698b6683e45618d5617b99",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "518f8dfec87090b9e335f4e0609611988bcc56b21617f4fde360139fb531b3cf",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "37f478331ed4b3f3b276cd676e106c6113306c72df280d1ae686c6c02a023fc7",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "24bd24af956d389a78128f101fca5ffe77d715574423060180118cb06ecfb516",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "0d6527256f7a27d9c29212ff3907145e6e6b941174b9522df6d812679a87a154",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "f29e7add5c5e3ca25be7e5bb997e48ae6eebcec6078956b854ed1f63c7914c9e",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "158628d3ae0c324e367775dcd04715ba2218becb141afb3f107c979703935730",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "bc71012cfee4e2bfa45eaf08bcb0bbc6a7afe984068ed6f54c333625c69dabba",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "cf3612bb365c5517f5fa0a8e919f97fb252cb13204354d638658496e37b4b9aa",
         "stale": false
       },
       "clear-focus": {
@@ -35654,6 +36774,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "93e4c9ea4b7a1f23b213bdda5ff0b231f19a130c1d0c51bbba6379177278ce57",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "4677b4b690deb669bb2d7e48267727c03aa6fed358bb385042aa2b075f58f20c",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "79078c7c773f73c1465202b7fb93d1473845e6ddcf9ed11032b6d15fddabbd32",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "a23bf1532998feebee2fd7d5103e1593a543d52361fdaa418b420ca832f9fd95",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "60423f66885aafd99c06313aa5f299fd3f38cc631326cfdd97c826330a65b180",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "f7eda52b5910b421d61cd7ab4a754447a10ceb02c2c85e1c947bdb32bef505e9",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "3a7f460092886adb2fe4b4f7e71bf52aa347e5cd56256def5845c5d015b9f8f0",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "7a76185510810fd39cd520e421f48572be46f8a08ec86958d331314a98c90721",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "80bf3a58a2cc0dc0da6ca847720ed7e22f4d4f550c215fec944b7a4f2fd47add",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "2359b5363aa7fc57b838f30a9150728053648b251f9e1373c298537e5d6b1333",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "986db558cc4eb6da073d80a370ef5e21caf05af4eef4a5edbc0ad68ef8b0ab66",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "bf663aa7bfffc455cb5aa0f585b99ba73df16f7212cf7e6f50403d9aaeceaac8",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "63bd30a0e1ff710cf3565f2814f09e21685e401be621140c7e49cc7462877cc9",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "3653ba4464d117f7679ef31a55f8b047f5dd1f90f0c8ed93612104d69dd77158",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "a75e55c50db61d710fcc86bfb1f0a95115d94a41505d8d6442a6be38fcf55f66",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "a4245a3c4f566caba3bf1b1000529d433917a1596d86d88bc7d496d414d0d5b3",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "dc3ffea291be9df9d2ab5a3ce9848d99a7eaf90928f2332414d44df5d2e8f473",
         "stale": false
       },
       "clear-focus": {
@@ -38182,6 +39382,86 @@
         "targetHash": "9a01e07ae3238f5a574aa15f0c6824a9b18c24d8865dc082e030e0ee6f7bab23",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "68667e3aca97278f8d023d80bc5609cd6ee9e0fe2a55d5abcd99cb5ec82ff944",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "9eb833f8443c433bd7d96147e951ecdad39f4f2d3ce7b75003a9a5d875467edc",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "1b4f0dc8c390fca7874c8f782a3bd72c6233f0dc5107ec169fa3a1f4b698ba46",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "4424b863687cc28bbf468c8626b5550fcdbd0e87d5b2f2b4010c483c5bea833d",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "913e1cfd8720c056d6d664b839291b90f78435012579769249c85f0037c663c5",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "7d275f03430868ef496e56df8d073a20761a9a1f0431d86048229fe0e97f2394",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "b2f2328a929248d6b6ae6f236391a38e12e62eca1c2f482d7cb2c74144033e89",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "2cc38a61d97ba9a9c98548b8f56bcb7ba70960d220cf7d4c3cf943f5131380d1",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "114bb78cbceb6673329b24f590b8b94e7de45e48820a945192af976483414824",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "0d663ba89f429b1189b4527b7f422b19d6f2b7c3e2af049158ef38a87b4ddd6b",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "156f632bc7c064ec891a5ea1816fc06cd410aa2d70f9e72db8aafc7bd2f66132",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "3b7226a8098af94dec6953373088c9401acfebb3bbb019a9a5832ec3de96c791",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "843ac01149cced785dfebd0028d3b03ba78e286e1c6f9517ebfcdb609d97af4c",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "f35ef9f138edd494943c7ca30926d027ee0c6d0cd0d4efca7c6f199ec0930078",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "9c1018ae6119fd716fb74e4f2d12185dbb0528f182dfcd7eb5cb8dfd8a16d1c6",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "b3e9ba289e8c02943646780c0e69797420cdc6c3750d32e5118a6552f8351b27",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "2fca789ec8ac3b72698daada1dafbfcf6044f0c35464a11060c790d581f88028",
@@ -40706,6 +41986,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "87331160f293bebef6976f08de81ba272c3c6193a6253e3b57e38a26a7d15c6b",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "e92c3e66d8b59dc60e12ba071c5266fbe83dc9db11bae06189608ee308f62ee7",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "635485f587cc2406deb2042d5c702ee382e1b4783bd314a44606a65ec3b437cb",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "dee0cc84f16ef29dc5212ef280ddcd3b56c3ee35a65d667d4d288460735b8aaa",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "2bef09399291c38c0fde88ba243009d11a1e64296729347a3075442264d9be16",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "65384996ee35081916ac75460ecffda6d00e74f74bd2138ba5cbfbf351bbca68",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "ee3ba9b5305b84a68971382f45144e03452d2db764f66350579d44afb7fb327b",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "d50dff17985bef0d646c711b3be8a0821499072fc4d868d5bfaa0e732803b0c5",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "fb0b70be45ab0182afd69b37758d214a5910e477be13edca8ee7e9d2f209ec1c",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "0aa883563879beda457714b77a25dec19872bdae693b607186fffd69d64e5f3b",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "e96f6e486b623bd35660b1129be31eb0047b59c44a978e9f7c77005b6ae08574",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "a4e87d99a360addd5cb17a66bbe945daedc417b4a7c249dcf3cff3a40e2dead4",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "96ca2f11407857f10da1b8acb3bcf63f0baa4f70630eec106efcbe105d6b2ed6",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "3a1aea517e29133d0032b82221b03ae39537ec745bb438f403a58aeaa5b9ad52",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "a960befc32976411bc23674ea36edb7833f5c9df7f7d4fac077c1bcd2e65d5ef",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "1b024183cb3368f42f0112936f75e46d8c6bf46382e0e1d1628cba727fde9dd1",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "c0c7e0ae0a6550d4d65da9005ea32ed2e76839058d4d8b44a400cb858e1dddd7",
         "stale": false
       },
       "clear-focus": {
@@ -43254,6 +44614,86 @@
         "targetHash": "549e8137c5b8fd1a43062ba2f142bb3a3cfa9ac906982284cd9f145df8651222",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "c337a3023707c80a85eb454b4a602a6926e82c03ca126db93d98aace1ad8e672",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "6c51a176698df30792c12cce4abdb4bf29543fce81a4dc4cb9acaa41a53e91c4",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "292e3ae0954a14a6bb205bbcc8be62a9c0806240baa890881150c7111e4d543d",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "761c7606fbd897e1e092a1ee9ae125fac0ff69a06d6e8b6c5bd6f994b1012f9c",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "e9097040bbe3e49bac23a28096122d8a6bceaefbb6b6985eed54e7df4afe6a12",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "91e2585928a88f5cd7c94a5e7d2be8c05e1477c62cc635b5b1be5998192aeddc",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "5b067d822ba5728f6458949cbd68b8bb54c5b2239aa2fc4e6aa25e78d4775ceb",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "54d93bc49579da9e8c5d75eec2cccbd16d7946a0047b782da85d3ddfd019e24c",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "e985e6d13e3cfb98c04f37bd736aaccc857c6fc9e83c418d11f14c40635c9791",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f3d899a459afab3eb2fd81f99db139a54c8105e67538f616c91bff2c5863bc33",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "730bf03e363a8205da01256fc4d091242f6787941852637c14bfe55b6538d7bd",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "23d5daf6e5df8eaad195aa8c0b6f3ae1ffaabf9c8a3837728f3a9418dc55f67a",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "a02aed5206b49d89755c8447d1530e5ed5caa45e31d93b902203b25140db0755",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "a928fb6c9db0fdf00e3db32aec8a305d5933a7d675a58b99e668b39ba157720a",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "1b024183cb3368f42f0112936f75e46d8c6bf46382e0e1d1628cba727fde9dd1",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "382283909853e01bf3306b5a78d32c759834d8f76b2417a01ae73c1dde1e0c2d",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "e03c38938ed9d86c4160191dd6402bd46ee1613b809ad162006f8c4e0aaa40f9",
@@ -45800,6 +47240,86 @@
         "targetHash": "4a485c3379be9ebd879c9aac355ce11ebdb4a5fed7a9672d887448be42333cb1",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "4f601929bba728494177593a1ed779219227af0955ea6b439fd501f5157969a1",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "ec42d43024264c717a3f46122db4732b663087135bc21513178c66a585c3ea9f",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "5fd515abf0b3cfc8ebb76599950e14d31a9e5aadcc72fb4c14062039710703ae",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "85c69f241b0a2f552048b74f61e628d12bad2e2207eba73a7ef8fdd91301fd84",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "e9097040bbe3e49bac23a28096122d8a6bceaefbb6b6985eed54e7df4afe6a12",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "7e2f47df0445d4c476df47d90fd73d935f9d5f0a15338841b715d1539912d6e2",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "24eaf54240ec03c3cd1085d0995f7715d26fe05ce42f8f6e7566ea55e101c689",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "cfe028fbd30137e33f7117be23eced4d9eef58036f0445507dabf4af9c815a38",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "0d31e0ff77ee56f590c7e69a764f924093a9f9872b05b767247b84e457179668",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f9be9f871913c4ffa60db897a115ffa371c7a78c7314ad621c07e5df528e59ac",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "10bbbd6a5b59e6d07ddaa657095102ad405c216dab4af9e3d5ef4467b3dac878",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "a4377325619c08cabf8de2ac4dcd6d3b8a92d32bf8c2c87944fac9f56fb53e4b",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "bb49c7d09917065df9a31529b79e3cd60046ea1d780040055a8fd265bb5ea95a",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "e4e32e7d8ae393467f2027640d1d98a839c26839f0b1f69d91491b8185cd1a3b",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "d770b6e671795c10c0e74926607b51c40d897229835a49076bb7ba0f703fac33",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "b04840286ed64015f113a62feaf7dc03c6c2114abf39b6d99307a96ffcd5ed59",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "726cbb951e09358a946112be910dd2424ef0074ab70cb9997ad551b9de6dfab7",
@@ -48336,6 +49856,86 @@
         "targetHash": "e859fb76b0ba87d1ead436f2ad54508f9e1588c6c40bb08618268d07739bb817",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "3cf5eb053a655d7a6006d40432c9ad04d84318407109ac91939b99ef7af30c23",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "8c0a19ea814ff6905cfb378fab73d30b51e9a83c92777be72703754d6b2d6b7a",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "48c5810cf052ae55ea7df98d00c9793d69633332f4ec7093104058c436e03b3d",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "e6bd943a5624f18f27ddc48005160687d2c6fa7e78e1a23db8c77b9ec946a5f7",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "9779a6f4bb987179c703c665deaced958a973c9f4e867cef14ca584d4dc18042",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "faeaaf7fdd506f74e283abdffffda8298fa61fb0fa8324569691b7192bcda6da",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "41724f5c0ada74b0d576c8eb5260896cbe322bb2c015c9397552f43ae4882960",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "fb2958fd54e3e43f74e7f730ae50ca240a3cfa3fc9d2a1b70b5c3552b6e6612b",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "82c26d386b79be7c2a349fb45f7a4e93a5494e435d6bf7ea80f223cf56dca268",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "08974d52c2f40e27349274d098bc922620ee5a7155d2c83373068f2e425a91f7",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "6e4085f301948a31450901130c8a8fb97c8a7545b72d2cff848d442caeb7fa7f",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "7592c95e0db5b1ef6edb86f64b1ceee3a1364484d20b63a13d9a9828d41ff404",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "37a6970c093a2e1ac1bd244801360e4aa7f470f5b2f0521a1079abf1473eff7d",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "733b41421b549bf79375e46ace50d0c1d7a68329ce03d488fda8d4f73f7370d5",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "a9cff8f5800fa87e62775205d27c6deb01b67e87364aff2c400cbfbce47a990f",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "17774c188568bacc20ebe8cf827c8a96112013c68c0ed59b1b313aef9808c424",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "bab603821efa79fbd5855cf9fb62c166bdbe478a770b488df514978cd4d15536",
@@ -50850,6 +52450,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "ea31e778fcf92a82b37cc36e1ae1aed9749d65de4762f5cccb1f87eb7649bab3",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "8163454f378f0814a0911afc75bb63814643a45803a0460003800e1c6b9be636",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "9cd4606f9c77b81bfecae13e29702198ce226d0dd86a5dfce2f0d69b6225b913",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "a54811535f70c068bfdc33281cb0d74b73909a8102dc8ea4823e64e64ba9b086",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "9713e603ef5ede266a6bd90c6312263b8c9ca14874dbe1dcefafe66feaf7c167",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "80da6d6d0fa0295ddfe6e67dcc64653d035c41688d508d9765d12b9f75533bb9",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "f31854e7bbd276c39800c964a4aaa3de438a124a8bed762a3b39596c7070a1af",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "7ce3cc3ea19ddfdbabc86e0a9df93d8f0d709b70179fe7f1720981c75e48378e",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "8356e2b8173d25ea29adca17d986cbb10413e813625b0e194b3d130560a11118",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "bf7c9171cb4911c763abd6e6d52bf72fd829d7357b0e801071d3971490981951",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "9c4b6ddadf12514bcf106d1edb85eeb4a756544a387f36712b17d3f06d67453b",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "60acfe3661515e8bdf0460f8c26bcd6382362dcba0fd64894a1faf9254ea1823",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "82a33ed307fd440ba6f4a232f786a841c493470b71c53bfb36f1f407f34ac077",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "070e1c7a3266cf9dc64d0513e57bec9331d7fdce393ba04ed1f59332af77f15f",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "1b024183cb3368f42f0112936f75e46d8c6bf46382e0e1d1628cba727fde9dd1",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "658925bb23bebcf352e4fee2fd30ae23536919e876e9e7843f10ec95fc518d81",
         "stale": false
       },
       "clear-focus": {
@@ -53376,6 +55056,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "a0df881d176f56bb925ef64cab67131517677ec3e78f91f2c629ef783c6de99c",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "c337a3023707c80a85eb454b4a602a6926e82c03ca126db93d98aace1ad8e672",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "ebfda9af841538f9973a98cf48131f8cb0aad57b1d184ca9d17a87d9f16f2ce1",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "a3f9d298734e2a147c465328fb687d7c86e522410341eb4009297c51d2222bcc",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "db1211d721b634ad44f8d9150e9be89dffb55561e20d936111bc7d5610eb25c3",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "65384996ee35081916ac75460ecffda6d00e74f74bd2138ba5cbfbf351bbca68",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "a47a921b5089f0f35dcca78a3ae12b07ddfe74c75973425c0497853937d840ca",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "3255650ac9867581025001b24fd4ea353bf12c26ceed47627ee59efc02ad453e",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "dd15505a73d592f9e839238a114cf70b29688d1c74b68e887e8a020e4fa249d3",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "e985e6d13e3cfb98c04f37bd736aaccc857c6fc9e83c418d11f14c40635c9791",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f3d899a459afab3eb2fd81f99db139a54c8105e67538f616c91bff2c5863bc33",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "2ad2e9f2ec31504b0b45acf7c54eb67efa20bd46371f78e15f5ec2b422910022",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "aab4521b5928fc69a03132c339edd2e4972f5c6a351dd636327c934f24774d82",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "5b260c6a973e5b8749b0930a2bb88bba8a26a46aff67c8179483ce49166dd50c",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "e9ef23cd0e4f291daa595f4084ccf36f35a884caf1ea7dcb7630baf19e601da7",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "1b024183cb3368f42f0112936f75e46d8c6bf46382e0e1d1628cba727fde9dd1",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "d81fa4db8df4a0d9e968347586cabda3c80ae60cc22d2a44cae10959119717c5",
         "stale": false
       },
       "clear-focus": {
@@ -55934,6 +57694,86 @@
         "targetHash": "2d0cba6b4eacbb5796c365418aadca953f61c7d8c636d3368c047d61bfa3a333",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "6687bf64039287d8089e65d19f6bf57467a9f3a3a7caa88ae7a649c84877f1ab",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "ebb69dfebae0e50f8c166b4a0f8ac840abad201d3bc9cc7d5b42a6aaaf2b33ae",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "84f7d95972a3adb21b85e05bf5a9edfc45ae778942b8b63042ee5650cdbedd93",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "6909892b2986873b77899bc4084c16686bf28a39c61d273d41ca512d2443a824",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "43a6b0417696880e0702b56918bd2c3794d0a042ea6b8184a773940c45035d7c",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "66fa12808c5fe288a2154ae1e3b76c65cdbf570b4dbda7092ce141f6b7bde449",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "d19557f263c48657e5e680e0a952315925ce8ad7f13140b7c22afc7b6a3f7d3d",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "b4b57c1c2ea5b7dbe6f88545b520e79623da1b328925e4bee74ee096d9992058",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "6bec588f6a567d6056fac2a3469133cb9c27f6698c6583bb2774ee312173cafc",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "955a6ef4142319f62856d8314922d528695164f1c6b2e5df6d3d723956a5b636",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "73c3a9cfa07538cdd639daa6c7e3fb4fbbb9750be5bcbea943b81542885e4d51",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "7e4c7a0c3bd0a17bb465a0324d7306a2df31debe32b41602b36b678070dafcb5",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "c3b023d782388387100ed35f7050b625ba78dc92dcfb647aee0b1992a8ab083d",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "c9364e4fe2812ac19361a84eae8acc54ae9d07c6750a956b4acdb9689c02ff3c",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "caa3f2bb4a36fda87b43750cdf669661e53353b7a1bbaefc39f0412d2ef1443b",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "2773a9e0a5d564b2b54e736c94ff895908d627a2da59ee0354eaa09864acb690",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "285fe3b5b9509fe216b721775cf324669fdc86f0baa1371101c28a2cc76067fb",
@@ -58490,6 +60330,86 @@
         "targetHash": "78b6d7e8a2c8298fc03c55e241349dcafa808e1e303db3e91ab23918a234c0f1",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "8163454f378f0814a0911afc75bb63814643a45803a0460003800e1c6b9be636",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "de72fb78adf657c493b1fd799297505ef5b7adb040cc2456ee8b70657923dc9c",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "907145da7beb6d62be8380f52cbd2a9f8b52a500a8e19043b8f378b585696146",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "f0198dfd6b6519df7d409bc4008176a9369ac19b5bd573c64e5be08453db50b7",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "73e11076387d45e3d9e6bd79b3bc7b7a1ad08f21e9d4b102ba41c64cc66a9f78",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "6fc03a95680b3e21d33cc11060810c6bd43ab0c3c7fb7dd51e491bb3dfff9a9f",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "af64607f4a0418810b62f0cd8522b3d053292f67d7f95d79659261a46ec46b08",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "27fbd0776b70e202f4b48d9d1e176a35986ce69b034065f0953debae9f871509",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "bf7c9171cb4911c763abd6e6d52bf72fd829d7357b0e801071d3971490981951",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "0a6ca0e163cc6af41cb3b14a1324011aea9e612cc8c19c354ebe4e80566d17b9",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "ee2989c3bbbf38c33b6e029e7d84cdd624a4f821de561e3a437d48ac050733e1",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "21b0cf8888e4a5d2c16afdc789e6258b594b97941636f42dfb9a99a91e08cbe8",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "81392f9c8befc53ae7b55a122f2ed933d3c29d5a84b28d09de018f679d5ce8e1",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "475b1e50d0930b00fc36085fa072cba52b00cee419b638b6102d93eaa87ab141",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "40e81499ae2378131d655f8ce03f52ef21fc74e13eaa150d4148b49e382f723d",
@@ -61009,6 +62929,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "1cf27a457245e07b780b7e3f3db67a927c418e28a1fcbf575923acc85aade280",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "a1f74fc7266527a045a6606288aaf938ef8c68f6b2d1cf9b5dcee30f23fc6869",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "fa0acb8f3cf5f680d9555c09529151fc3f8dadf5b575b0c59895d447f8d559da",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "2fb1c36b95c6a91bc24130874cd11879d77eb48197dc272c8309351632436a0d",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "1e08b57f2f32e8c8d6d6b885844cccc6e37d528b765e5484f0ea6436852e5d07",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "fa67303aecdafbdddabe4fb62751c7cc1c45876b485191d65aa893c7f1eba737",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "45edf83ad53a2d945052c3565d8a121ec2b1d9b21c76214cca7ec8bda699f4ab",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "3dfc2e3ae140493bca417de6ffedf71ef8c01691a9d8263fb5af9a00f4cc8ea3",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "b0e8bdac9623ae9223b513cf679463dfd17147246c72a456141caed61416b5ba",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "f84c6da95067a355ac97b41eab6ed0ae76fadea95b170e87399a39e4ded8f144",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "95ff5139eaf42a2fd9e1c4d45388eba4fd8a55b3e3b2374305199f3f35f4b883",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "afc058070b65c2a8e0e30a041db8337005fa1bde95b8a728cb1c7758da378da5",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "8f4be4322fff78579e2bab00f4328c92971ba97eeef23a1bd64397ad778c2565",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "c7b288b1c0bb6542407820d29715758c868b4840a0dc07133709e170ab43c13b",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "b86b1e4d16c35cf7125d016ff55e2b4a18335c629125bfce20f518c6c8136696",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "3868d2843d5924c192e2f8e32700b6df9b50769ab3dcf5839607c4657a1c4162",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "4bf7ea4e7c22617e9cd2968d85f78c9c2905a1bee50bdc9118ee3716556f7c06",
         "stale": false
       },
       "clear-focus": {
@@ -63540,6 +65540,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "5393f06b54dbdfd33c2fe9cdcfeab2a324dafd980ac9ca6717c5881289497c10",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "3432563d9e9d078a157199f231c591d12eaef5bcad3e2aa1af89c479c2d7543e",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "af6caa1e8126bd44348cb5e9223f4a86a2d5306f0166caf313ac9d75943155d5",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "933f67188bf2277949a20e8f68f66f52bdde0cc07ec028968fe5665cad2357ae",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "487e41e4bfd206f2311f22e8fdbffde7722c5a4745295a178f292ea090a40aca",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "dbf599a11dc2471adf4a2f8a47edcc63c4a569b8fb4af7bac1ff3d272ffcf89c",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "ef8252395ff256f5cf7c9a9a608b7f3f3c5a56684f1afa4ac7fca0d14e47e7e0",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "36dbf1a769025cfcf8eeed263a0ceec6d76765b5b643e2879f3c7ef8706b6a4d",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "1adeff3fecc71e252fab55cfd73c45dd7518e8418bb7a1f937c3515c79a2b082",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "37ca06ed3bb8311a02acd05fc23a25c741e737a1055e774c4634180dc7071f2e",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "9fc28f9d35de62338220c0ed9842d2c6d97c0e3e47af0ddfa3dc6eb107b31842",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "fb7352038b7dee6d2dc203cc55ccac3952fb9a771769dbe4e71b1024dde89202",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "175feb927a7f0f5933382a851a7118da13e9668ff2edba70cebfcd116448c581",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "db87cd4b81147ac24bb55f23da4ddf677dce5d6e7bb5de980c328cf3e7133909",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "6e4c6f2eabd939567285b8195b046ac32735432b00cff5b5b1c0373c68216ef6",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "adca272d2693d11414501156b6ecfc7a3b5b7f82b5a5944a2dfd2a3179bacecd",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "29a3f72515ba85c48e5e866030ead590e85722d6966d899bf5106362023114df",
         "stale": false
       },
       "clear-focus": {
@@ -66078,6 +68158,86 @@
         "targetHash": "eb906457a67fef09a8b5f635bec5b2aeb15383d676c91957aa0eef1dcb22a825",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "30cd074f055b24f11b641bcdbb30724060e76c35b235bc6cb7b942325d2ff380",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "24a33074d035c146f337b86c7baae8a669c896ec20eae866e62c351a0db0f198",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "2bce5302257ae6bccb8560878dd23d76b1f4fb6eb6dc18ed3cfe940a8e2340f9",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "c368bdbb809517982aeaa94ba5ff2bf08c85284a06b285a291c7b1951c6ede0c",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "27ba99c5b0e37e416a6dd7f2c8f29e02db2f4b3ae9dfc86a3af3c0b514d66d20",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "dab25a9691e037db5318adaacdcf76d946b912f5338085c2f698da498b6ed9ef",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "032e1e4162fc1f3c9ea6a59c357096f19cae083f0d7422f612ecfe8819a2bf8c",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "67613c68003e6fc3a03b357606296d2fc938e1e114f33019841d0e6c82831fef",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "301875cddbba27e3ba1374c8917116ceea535282643dc066eeddf3be3a109b3f",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "8c17fb6a0d6959d3daac27b68e64a289871cb84978482dcc325cf97cfd723cb1",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "4b61a252f29dc59169f297dc7504273c6b558b928b4ae88379a6a0824ab16222",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "327de31722051be6f02abd5369cffe6c23da5b817f7049eb662dca379ff5fb34",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "5c84d3c9c44aaaf765eddcd3af009f687dc2268ec2252a35521183c824045950",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "719328db9e74695316ff503dc46edac19611b002aa9ee7fa2bef72668143a86e",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "7069684cf6bb7e1d3bb2c4751c1961492b599598cf484973167da418a73fad75",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "b817a4a69df178ab4c52b6bd0fc40513af46051aa63eb0cfe2df1bb9d524f64c",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "6540d3ab7e90f371e702fa73557d0b5d815dbe4bc9bd4370772ba4c304121cff",
@@ -68614,6 +70774,86 @@
         "targetHash": "b6703be866827c1a0f65343d5f5afb92d8d2f14bf1dd5628d2a4dd14f6847856",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "9fb63252e8b6db8841c743453ab52a40aa205a5a5152399f619f6793580554a7",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "542c393cdaf05560076273b7779d503aef320bf08a317c2caecf5cc549306111",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "c44bb7da38f125fe44f47ea8e1eac479c01f78179c072ca869f0661ce4077dd2",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "133f8f61000765d82786a50d105018c611c58219eeacb05dc8c02fe1953c5f14",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "c1b4942e3616c17c1e809f0fff73d7248ba982fc3d0e2ac3028618d2f9fbda3f",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "02bc17f1bfcc39700cd6fc4d525226e05e811d878dc8cea2edbe9b0316e715af",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "f95cbde1fb7c1be21da7325bbd2ea985a058e825b96b95daa33563ffd762a2b3",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "17937b401e1386849b02c2565de497bc54aab01a882be567d6ae4967402f090d",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "92a8b20bf96eff33cc9d443d876a0cf809f850f1be0a6ebed9b0b3dbbcd02895",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "6a999f576d18ff760f0ba883205b045bb526ef214004963c372f271f9d81c979",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "00c1dcc6fa2a4f385e98ff31c0843f89a6637726f299c67e6dab5b126ea3d8ca",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "d89b8ef1650b09f3839f64e65c115633ba8b75178ac691b53dd2992a73426d26",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "e1d7b272bf6f99bc370d40a35a02fb81e8b0ee6acc3ac8bb17d44d1087e3c3a7",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "2814219870c5225bbe8e6dcbde0ff97f82a0fd0e2fb05d46e7dfc320ec33a4a5",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "6eb5021b296175e0f942143b585cc85ef1b85c38f0c7dcded1eda0845204455e",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "71d91c62bd5b69e6d341573a4773609e2ebd7d0b6f1ec9a3d739bb71b42db08e",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "bf7b7bf101624133c99bd9f2f86c3e1445daa3bd418bb344da233c43051b5d1b",
@@ -71128,6 +73368,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "c01349591812fe83dfa4b908c7e7477972d660ee14204ed38f2bbeb7abcdcb3f",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "865de82a9effef6199d39c785ab71b915d73971cb2809e1ed90b1f14a26b3ff3",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "96988d2bf452a7a38ab3b8468a614d233ebe7a9811b6568cf2aa548e6a2312ac",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "015e39be7a6c8edc8fa21283921e2a54ce5a757edc956e52baa9b66542c794ab",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "e1e6769bb72eef8a2ca650286e759ecf9636d85af022de8dc20dfd07643a445a",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "a17dae2d8788c7c8f974567544a936fccfeab193faa310671f38b46826463d5a",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "8d948bc0abc9e538df82a468e210df79a8b69331189e1a1fb1c74621b304d466",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "1d13fb37546ad74f9d3ccd83d61c17c214268f39aca0b7d52e581fe5d2827841",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "bd04ffda9f60d252c755aa7c3d083a8d19c000577cd91a992fb8429fab9c9a67",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "50c0e471f2dd866131e5647864934358ea60278eb344fee2c4f40eb01dcc1e4d",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "49a8dbebbbe58894f560f96051b0fd926d58d51993540e49105359c996f7ee7e",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "b8e14016a73e2e0850e204e2352722dcc15516f85288f0f29015f5032f46f309",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "4c3f094c7061c3122a258f5c4a32f099fc6e12e5f9564504a41ff7838ab044ba",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "eaebbeabebc497c8461a9a71fb827f50e5a1ba4bedc944a66fe0a3a77ae33874",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "0df27a98b41d4762b42a6c883dd8b59fa7596b36a52f969d42cc7d6f34a57980",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "39187e3fb8df3c76b9bad98b283c04b7160c6bec0e15a26bbbfc2bdf7e42b399",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "c60f1e0777560e86b61d37d2d568f3ce1aa0ae1cafe55ecbc7cca9c9febfc3b6",
         "stale": false
       },
       "clear-focus": {
@@ -73646,6 +75966,86 @@
         "targetHash": "9d3070e46fa5ffcd318c286dfb112b439c606b03a92f8c2cd772cc2cfaf3bd93",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "8163454f378f0814a0911afc75bb63814643a45803a0460003800e1c6b9be636",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "4b58e9ae194f08c484b60db7ceb002be7d8bcba85cd663c5bd5c1ee2c41f8bd7",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "04cadfe74a372dd0fccea46cccf3942fdee5a4e98c3407a06516f68c74cbc5c3",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "d5d717050b2cf5f1a42a95ccb29250295e9a80a13183c79f124aa3c4063f197c",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "80da6d6d0fa0295ddfe6e67dcc64653d035c41688d508d9765d12b9f75533bb9",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "a7bc8058d82dafbd715b67d9322bbd6dec4f45d149324ae843a1b5dabfccdfa6",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "241138b6bddb0813b3a092e8840947b155817b6256f36198f2aea177cbd35dd6",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "3e0e8cbd04c2af7e2dc47ffca33db302a6bd4c5c0b184a3457ff442adc8cc774",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "bf7c9171cb4911c763abd6e6d52bf72fd829d7357b0e801071d3971490981951",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "9c4b6ddadf12514bcf106d1edb85eeb4a756544a387f36712b17d3f06d67453b",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "abf272c9ec487ba414d1b20fcb546d189dfd2b0bbcef586a90ebd9840bd3c0d3",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "679a2d3b626ff7f71db87d744315da83fd28a57dd81d52e5402c2a3ee7731ede",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "cc16a9cab2f1aab36407d81fe150c0b74b8c17004ad4f05fcc48821c58b8ca08",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "f0382b110d7bef27ed1b6e3acc536fa7e2fc8b101637f82c67af492fce0549fe",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "912f6662af8a91f2ce9545b28208b6b78d1e6ee753755f1424c1c63d04ad12d3",
@@ -76160,6 +78560,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "8b7794db52e41686ee15013e29b8d36b01ecfae4edc5cb90cade2933aadbb2d3",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "3154a7623b35d43513a668d36e89e49382b907478933460b25e81c177622185a",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "854ca812179c42c9cdc3d0dc92071ce174fce6c491d63d13fe6a93ba00eda8c8",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "25a9ee82cf319523c2846f7e4b5b7edf1a2faf36f5d9ab02b8504c32f39e1200",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "42d78bda1528b852ef7ddfb4d1331896d4f5c43c53fb1e6180904eac03cc6caf",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "1a435c7faba0c26c62afd802f6c460e915e71e52e9a68d3ac8a79c48f7193dd5",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "3f167444cb4c95086e290a3b300cb0a5df6698466524d2146b80ce751dee9fa8",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "e5270e6ca1d28e1ac753f0f4f877996494e17fbb05666d595d98e4177bad6b28",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "b5ba779a1319165ae8f475eb5d7b026d8d741e4085d56635fad856d6e403d393",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "2e0a055814b41c593c680641391fafd1327f1adf6f3d8c8c53868886d2eaf377",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "1875ed1bb979ac66c36a74308081618652bb54e80d15b38b6bc5e6a03021300f",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "8baa7eb651c9f9bc71c86e5114c7bb821ef4931f824d7a25e18deb2f832b2621",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "5c3bba756beb24e0b829f91c222192d5f13ebd6c6270eed6f6121bd2130d175c",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "442e7ad5479655fc39ab9c10415f245c854cf5d1a8539a6d753e529014ee4ea7",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "4af5d2efadd768d1ee927a2d28f645c15c19729615daffb0d354853fb3d8f966",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "9022ba3739723a99b8a86b37f492f7fad278187934a97735dd3b3450beab8102",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "680f4d894c21d4894d87b7a126f98bff1bbe9d63a7aa3db26397f9ce8349941a",
         "stale": false
       },
       "clear-focus": {
@@ -78681,6 +81161,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "6b59321cc32244dcb774eb6381f19db245456bc653f29dcdb9a2effead6fa282",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "2de7a727d3648e762184c11e576def26838ca821d933599b3e4e03efb2974397",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "c949e8cc1953e41df634ec71c32aa90314d722db9d05844e871c60259ed1bf7e",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "2dd1a4ff77db87d05ab6e8a717e3aad009fa431b2093ad76111c6f0ca3250f4e",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "32d18b265ff34e82bbfb8db976843f09842fe156537b115833e29fe4e34c21ad",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "d8155d8321a51fcb7038d2e2b77b80905f7e653ac050f89a2f9831cc50a38f51",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "30e42732fa5f5fe27a2906cb96599968fbb1b38fb78e79c0e9bfbfd83798b1f9",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "67b4393f1d7851f45748b4159f7e637f3be0ada1221ff9723e967a3f5c5cf8a7",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "2a8ba46acc387880bfa77570ab65a711e44b9df95af36670741063d459c916f6",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "1f2c2de07dc5e667e7b6aa2bbe287e17f82fd483027a1318bc0a9fc433320b59",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "f9be9f871913c4ffa60db897a115ffa371c7a78c7314ad621c07e5df528e59ac",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "ed22e65abde9642fd30772c3d2a1891a07634a28cfbd5cc76ceab14151630642",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "a8016088886112b5ce6ed081de9c9dc65e2e891aadee402514aa6cecf98652a6",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "bb49c7d09917065df9a31529b79e3cd60046ea1d780040055a8fd265bb5ea95a",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "ed91ddafceb50ddd79ac49065a88114cd7e3bd070064b4ca5eaa567ba8fe8612",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "d770b6e671795c10c0e74926607b51c40d897229835a49076bb7ba0f703fac33",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "6c04733e53b6f814be162a9f1dc993e4e25661f3e6e251e0895eedf5158aeec8",
         "stale": false
       },
       "clear-focus": {
@@ -81209,6 +83769,86 @@
         "targetHash": "90a5aac806d3ff915e27c44b895d9b89cde874dfb2400d9490c2333eac83ad43",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "de9f5d2dd16fa56bc228c7c994b1f3fec75c74d49f83e7927f72ca99866a8ced",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "418858f82e262e096262ca433cd4f9d1c2dcc399e65461418c13fb12c21735f7",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "9d5a483322d3b62aa43157678234521a1a692acf1255f00f68c9a1e5bee1f586",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "cfdb00254f66a83918d07007d1b4ee919fb89991bd4733bacbac46e33b46a986",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "bdbcbbc61fc0bec296a93bd0c5612b3aac320660cea8861cc3208e5f2f39af84",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "950e1081410bfa7d885f3054156e88d919dfbad768c285e14121ab1c1e5a19a2",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "2fe7f817833b8f2d5d5ab1317eb4ed4b0347f2054273b5608a6c84745fcc9fbb",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "4d358db0167384b3c646078d2ff6dc3d7e3b612d1de4549c3f4f6b08a50de133",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "4a36690353147158de2ac74202ee2654fc57f9b8f5c5b2c786b3010de309e62c",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "dab9721a1b013571418272c97ded5aba9313bd75936e049bd605cbeb25f09a66",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "87dfb5d7fd9cf243fad15c8be8ed8d2d6a1ea466fab0362a0ca567eff904e103",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "f105fadda615d9000c41f5df459aadf4d76e437a324ec527ab9c988cc15de3d3",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "e50c891c73c86d6b1dd333b906baf5f289b7e29fdc15cf0b546ab07d707a6dff",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "6dd0f6eed0d27ceac1b4a59c2e91158e8687c3b67ca57bbf5791f71a20c149b2",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "3eae969384dff6a1d6b8e7cb9df954fddf0b2b563f5c97b8d02455001711ea83",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "b52a46b86094491bb4f2d3cce265d57134b4d4162852d56dac7dbd5c9d8b39e1",
@@ -83723,6 +86363,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "a3540119619d4a205c301aa0d280f3c5941a0b3aeccc93207926631572b731d9",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "374053de50f82e2a22caa3650e3699e5962024c1b4010ed5e09412ef2781afcb",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "058ee1f72649d68d130f4887076ab8c2a7210161ce644961bbadc1954259252b",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "1c2661891f453e34b2f091ce75840f4dd781e6cce6ca0db508836d1ea09456c6",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "60347283305eeede0557acba398afcbfc0d6e97a909d9abe0f13519577fa24da",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "405f9b3d03697337ddcd057c9bff4db2331aa975d951ea5fde6b8f93815a8585",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "309314113dd69f3418229777e6c5b38e1f301f3b83f6ac6ef5226f80721625d4",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "a552cb38eee5da4c948bf77120469a9576e23b371ad79b804688f46f8c7fb8d4",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "db6da9bc66ae1383f68ba1bc4fbb0d781318d544a70cbf50fecfa6fdc0607231",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "e85dad00ba045a794a59d5d14d640cf8810ecbdbbeca5ae61fe7d0bf133a3de2",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "262fc8ef20a799f2216a4bf5dc886def1e24c58cf090a413a14e7aabad6cb8d9",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "16d13ee362f23aefdcb5d7e99be83662bbe4e42de573ab3082ee4600dacf7ca7",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "83f119b9681bb27d137ca8baddaccedf3a5cfb3c85ea03bc74de99c4836eee62",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "d1ce6628b374fe2a13f854f49b312fa03269b10c64c301e35d72093cca6f6cd1",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "411a559abdf124dd044325073859fd4d2ca065de660c751eb308951da769e4e4",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "98c7ae4f0995e0d5f1ca348c95431c6ec13fa079f84a8106b9f6da92d970bd7e",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "0708bfb922b255fd3fee6adee7111e0d18f49997b690c712e42458382cee47c4",
         "stale": false
       },
       "clear-focus": {
@@ -86241,6 +88961,86 @@
         "targetHash": "1d86dd22669bfe180d52ce41aef79aa8805766b714862314fe1219dc771c48c0",
         "stale": false
       },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "c81380c5d1e85e350ac3e0d5dc5cd5ced532d1481eca97225bac0768aa0bf73d",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "2b0884b8b27adab07e0859e92f4b46988869e071e1bd6de6825826d05b0d3ad3",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "775edd5799749dd543b70c8f00f3f91b062ee2f2961074833cae5176906b364c",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "9ff7c344921e706cb69cd2acb163e31220e3827bfea63e3fe9e4f7eeec27c323",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "bbe179e6c2b463e305aeef0cdc61e95fb97fc3b4b901caa503604bc45d9c0473",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "970c2420f0e4070301a65c25ac3990e136cf996f71fd25ef0b275b210a6bbbb3",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "aab9862206f3e98841c2c04e15a5204b742ebac93ab1fd1ae46ef5a2a9e8a622",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "483982d6517042f83f66cb686a0d96fc1587ed2067c65fa36dfdec2c530b9586",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "90be05f23da458bafe2bffd92d2ed00abd854ba0cce1e5063ae8d8101bdacba3",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "eaa462240fde0b099f9c4d77b1bd3f423a71c94d4716ffb89e8f13059e7a781a",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "1a662147673c9f43a3ad2aed4293712d871cb4c75eda7baa0897739c1ce10ded",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "9fec21f0c42af713d26eea0d0a2de693fe839bc32ce7d5628c99081544a9ab12",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "cdc63141f868529e436b5429b403c993038d186bc92c79d34ee4ceca00dd214f",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "5611f00c5ca4bc73ae8513493fd805de5d962cd65f9c4d3fd1353c864607e081",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "c3bd18f4876ad47f3f77115138ed0bc47cdcaa7cabf5837ae93841958abf684c",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "580a355e10850790745fcffeeb32972270aa30d3fbdb70ac1eb04d99fd816950",
+        "stale": false
+      },
       "clear-focus": {
         "sourceHash": "fb507098acaa105e47c7674175d2473dbd14294d38b7811b1572de32e165dfd9",
         "targetHash": "20740120fecdab4599488870674fccdbee7b4b8678c0863f5653adc951187095",
@@ -88755,6 +91555,86 @@
       "awards-title": {
         "sourceHash": "5aa096a644ced864195b0c3638e7b5992d634e602820846abac9c6e443ff2d06",
         "targetHash": "8b82af4d8ca25181af685a8070ec62873ef347df7a3290d370de18bfd2d3af6f",
+        "stale": false
+      },
+      "ban-active": {
+        "sourceHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+        "targetHash": "5b4879823fb2273c4c412eebce6db999f1cab8fce7e61304ff01fd3b514f25dd",
+        "stale": false
+      },
+      "ban-check": {
+        "sourceHash": "c7761b68b536c4851a573f14584ddd5e2d4d7c249b5a8ce1afc148d6ecd415cb",
+        "targetHash": "29b423122700526d614d3c2d1e5c7d5a2c9b47e306ac4263ab5eb9a0b523091f",
+        "stale": false
+      },
+      "ban-checked": {
+        "sourceHash": "0efd92a335901ac94506bfeaba5a3fbf993dcb9335dd4526ca22389fa8604803",
+        "targetHash": "09b342c5ea7107491d262d98f993e39cbdf3a340dbde0ece3217f282d0727592",
+        "stale": false
+      },
+      "ban-days": {
+        "sourceHash": "84e43dc36e77d4927a2cca3a79ab1e5e57810c1c8b9837946488c61fde382ed8",
+        "targetHash": "f5eb7de9371d1be09bb40c08936d24c38a5b844b2346a9aa21e0b1c79d0416c9",
+        "stale": false
+      },
+      "ban-end": {
+        "sourceHash": "e98982c9f2ba33327b96c1016a93926533a029aedc82afd029bcb956f3f9b21a",
+        "targetHash": "05f1cdf9fadfa34f5859b6c2c999214e470e5396355f0b3efa6ef3f35be7b144",
+        "stale": false
+      },
+      "ban-error": {
+        "sourceHash": "264c46f0a517dba5a6c25623af2bd28b8f95d13c363abeb4438e973dfe5f4cf0",
+        "targetHash": "33d3dd194282499c62a1d8c26bc43eff756228d16513f24b2851720fdce58677",
+        "stale": false
+      },
+      "ban-game-count": {
+        "sourceHash": "bb9cd3669c6faa2800b20ca5b62bd8955adf5f170c540b9d269124929b17b754",
+        "targetHash": "62d0d15684ff63569970b16337e8ddc2a8a6eb5bc73e3b668ec3b3d930c4ddc5",
+        "stale": false
+      },
+      "ban-game-unknown": {
+        "sourceHash": "0be0492c29a8f933de85b563eece2f97a876b85e6b095085403d82f03acfb349",
+        "targetHash": "71814855783774a444285cce527129c93ae3009823d9856469c849fbdd8b73eb",
+        "stale": false
+      },
+      "ban-inactive": {
+        "sourceHash": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
+        "targetHash": "4339e9ad8ee6f247a4a36f7ed42d0a972373fefbecad993ef9edd9a49b0a9a3a",
+        "stale": false
+      },
+      "ban-marker": {
+        "sourceHash": "a26661faa8b381603a534be38d17347e2d68a58b0508cf95bb101f9afc0808bf",
+        "targetHash": "d50129b47a885905a84cfa31a0a71fef694584129beb7ff762d24d8f5041601d",
+        "stale": false
+      },
+      "ban-no-account": {
+        "sourceHash": "56b53ed31e9c4c04378a200023abe059252bfcfdc3728c104d8d91a35dfb6d75",
+        "targetHash": "b0593e0550a6e9d50301a3f54dbc37c0fe44840a61ee42e588c0aea3f098bf53",
+        "stale": false
+      },
+      "ban-none": {
+        "sourceHash": "a0e938814a6ae30ce0fbe9bf5ad01500bfc42c01dca7666d285bec623276b6f1",
+        "targetHash": "9b4c00945989f02dead5cc31c168ed6df325e6978a900b09c08ecc9b25e8a3db",
+        "stale": false
+      },
+      "ban-reason": {
+        "sourceHash": "f81ab834de5f84918dc040b884267c2b61cb1a52d46442de10e97f35a94d0500",
+        "targetHash": "3bbdffd55bc7833d85555b8977f7b71ff6fe679768d578c75d6f4cabcd0c268b",
+        "stale": false
+      },
+      "ban-start": {
+        "sourceHash": "96dbedeca7dfb7fa61e7ab52091a397e48cb56c9259f068c834a666de1088b2f",
+        "targetHash": "d532341198dace4b97da7d3559b091b1e25b3b23cb910985101ef703b902ba78",
+        "stale": false
+      },
+      "ban-type": {
+        "sourceHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+        "targetHash": "64f3545f5570249f43a87ce963ed201364ba8dc46beb65e592191eb8f7088098",
+        "stale": false
+      },
+      "ban-unverified": {
+        "sourceHash": "c767f88d93c5337d836a8df16520fab63fa5e903073f94d8e85b1abb86cbbb5b",
+        "targetHash": "672379e226828568cc1d2a69a78a07e94d4f5baef0e71f3729a3524067428d66",
         "stale": false
       },
       "clear-focus": {

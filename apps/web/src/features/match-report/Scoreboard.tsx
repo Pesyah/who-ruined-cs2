@@ -2,17 +2,22 @@ import { Disclosure } from '../../shared/ui/Disclosure.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { MatchData } from '@who-ruined/contracts';
+import type { ReactNode } from 'react';
+import type { MatchBanStatus, MatchData } from '@who-ruined/contracts';
 import type { MatchAnalytics, PlayerMetrics } from '../../entities/match/types.js';
 import { finalScore, playerPath } from '../../entities/match/presentation.js';
 import { playerProfilePath, steamProfileUrl } from '../../entities/match/player.js';
 import { demoBuild } from '../../shared/env.js';
 import { Skeleton } from '../../shared/ui/Skeleton.js';
 import { metricGroups, compareMetricValues, type MetricColumn } from '../../entities/match/metric-groups.js';
+import { bansForPlayer, hasSanctions, SanctionsBadge } from '../match-bans/index.js';
 
 export type ScoreboardAwards = { mvpPlayerId: string | null; evpPlayerIds: readonly string[] };
 
-export function Scoreboard({ match, analytics, base, awards, loading = false }: { match: MatchData; analytics?: MatchAnalytics; base: string; awards?: ScoreboardAwards; loading?: boolean }) {
+export function Scoreboard({ match, analytics, base, awards, banStatus, notice, loading = false }: {
+  match: MatchData; analytics?: MatchAnalytics; base: string; awards?: ScoreboardAwards;
+  banStatus?: MatchBanStatus | undefined; notice?: ReactNode; loading?: boolean;
+}) {
   const { t, i18n } = useTranslation('match');
   const [groupId, setGroupId] = useState('combat');
   const [sort, setSort] = useState({ id: 'rating', direction: 'desc' as 'asc' | 'desc' });
@@ -57,6 +62,7 @@ export function Scoreboard({ match, analytics, base, awards, loading = false }: 
         <span className="player-name-row">
           {player ? <Link to={playerPath(base, id)}><bdi>{player.displayName || t('unnamed-player', 'Unnamed player')}</bdi></Link> : <span>{t('unknown-player', 'Unknown player')}</span>}
           {award && <b className={`report-award ${award.toLowerCase()}`}>{award}</b>}
+          {player && hasSanctions(bansForPlayer(banStatus, player)) && <SanctionsBadge/>}
         </span>
         {steam && <a className="steam-link" href={steam} target="_blank" rel="noreferrer" aria-label={t('steam-profile', 'Steam profile: {{name}}', { name: player?.displayName })}>Steam ↗</a>}
         {profile && <Link className="steam-link scoreboard-profile-link" to={profile}>{t('persistent-profile', { ns: 'player', defaultValue: 'Player profile' })}</Link>}
@@ -70,6 +76,7 @@ export function Scoreboard({ match, analytics, base, awards, loading = false }: 
     return <>{number(valueFor(id, column), column.id === 'rating' ? 3 : 1)}{column.id === 'rating' && metrics?.rating && <small title={t('rating-rank-title', 'Overall rank {{rank}}', { rank: metrics.rating.rank })}>#{number(metrics.rating.rank, 0)}</small>}</>;
   };
   return <section className="scoreboards"><div className="section-heading"><div><p className="eyebrow">{t('rosters', 'The full picture')}</p><h2>{t('scoreboard', 'Player scoreboard')}</h2></div><span className="muted">{t('scoreboard-help', 'Select a player to explore their match')}</span></div>
+    {notice}
     <div className="metric-tabs" role="group" aria-label={t('metrics-group', 'Metric group')}>{groups.map(item => <button className="button secondary" type="button" key={item.id} aria-pressed={groupId === item.id} onClick={() => selectGroup(item.id)}>{item.label}</button>)}</div>
     <label className="scoreboard-group-select">{t('metrics-group', 'Metric group')}<select value={groupId} onChange={event => selectGroup(event.target.value)}>{groups.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
     <div className="scoreboard-sort"><label>{t('metrics-sort', 'Sort by')}<select value={sort.id} onChange={event => setSort({ id: event.target.value, direction: event.target.value === 'name' ? 'asc' : 'desc' })}><option value="name">{t('player', 'Player')}</option>{columns.map(column => <option key={column.id} value={column.id}>{column.label}</option>)}</select></label><button type="button" className="button secondary" onClick={() => setSort(current => ({ ...current, direction: current.direction === 'asc' ? 'desc' : 'asc' }))}>{sort.direction === 'asc' ? t('metrics-ascending', 'Ascending') : t('metrics-descending', 'Descending')} <span aria-hidden="true">{sort.direction === 'asc' ? '↑' : '↓'}</span></button></div>
