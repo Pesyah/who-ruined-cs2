@@ -71,6 +71,25 @@ test('Nginx Gateway preserves public HTTP and isolates independent upstreams', a
   await ready('/api/v1/health');
   await ready('/');
 
+  await t.test('Anti-Cheat stays optional and has a single public GET route', async () => {
+    const path = '/api/v1/matches/demo%3Afixture/ban-status';
+    assertError(await send(path), 503, 'UPSTREAM_UNAVAILABLE');
+    assert.equal((await send('/api/v1/matches/demo')).json().service, 'core');
+    compose('up', '-d', 'anti-cheat');
+    await ready(path);
+    for (const host of ['localhost:5173', '192.0.2.10:5173']) {
+      const result = await send(path, { headers: { Host: host, Origin: 'http://' + host } });
+      assert.equal(result.status, 200);
+      assert.equal(result.json().service, 'anti-cheat');
+      assert.equal(result.json().target, '/api/v1/matches/demo:fixture/ban-status');
+    }
+    assertError(await send(path, { method: 'POST' }), 404, 'NOT_FOUND');
+    assertError(await send('/api/v1/anti-cheat/healthz'), 404, 'NOT_FOUND');
+    compose('stop', 'anti-cheat');
+    assertError(await send(path), 503, 'UPSTREAM_UNAVAILABLE');
+    assert.equal((await send('/api/v1/matches/demo')).json().service, 'core');
+  });
+
   await t.test('Core/Web work without Profiles, with a typed outage and subsequent recovery', async () => {
     assertError(await send(profile), 503, 'UPSTREAM_UNAVAILABLE');
     compose('up', '-d', 'profiles');

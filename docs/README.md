@@ -9,6 +9,7 @@ This index separates the current system contract from milestone evidence. A docu
 | Product and quick start | [root README](../README.md) | Capabilities, limitations, architecture summary and entry points |
 | System boundaries | [backend map](backend-map.md) | Apps, packages, dependency direction and data flow |
 | API Gateway and service layout | [Gateway guide](api-gateway-and-service-layout.md) | Public routes, private feed, runtime commands and failure isolation |
+| Anti-Cheat | [Ban status API](anti-cheat.md) | Steam and FACEIT ban lookups for saved matches |
 | Auth | [Service and operations](auth-service.md), [frontend handoff](auth-frontend-handoff.md) | Password accounts, JWT and refresh lifecycle, private database and UI integration |
 | Profiles aggregation and demo reuse | [Backend design](profiles-aggregation-and-demo-reuse.md), [frontend handoff](profiles-aggregation-frontend-handoff.md) | Durable summaries, recovery, deduplication, and readiness |
 | Development | [development guide](development.md) | Windows setup, isolated native/Docker runs, targeted checks and troubleshooting |

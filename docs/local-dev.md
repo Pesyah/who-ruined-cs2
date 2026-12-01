@@ -22,18 +22,19 @@ The script combines `docker-compose.yml` and `docker-compose.local-dev.yml` unde
 - API and worker mount exactly `<worktree>\_local-dev\data` at `/data`;
 - that path is not the owner `data` directory;
 - Gateway and diagnostic published ports are loopback-only and distinct. The Web container has no published port;
-- a password-redacted effective configuration is saved at `_local-dev\compose.resolved.yml`.
+- the effective configuration is saved at `_local-dev\compose.resolved.json` with local passwords and Anti-Cheat provider keys redacted.
 
 The script creates an ignored random PostgreSQL password, starts PostgreSQL 17 with a named persistent volume, waits for its healthcheck, enables participation rating, runs `prisma migrate deploy` in the API container and gives the worker separate resource limits.
 
-The default starts Web, Gateway, the Core API and worker, Profiles, Auth and their databases. Use `http://127.0.0.1:<WebPort>` for local Auth and see the [operator workflow](auth-service.md#operator-workflow) for account provisioning.
+The default starts Web, Gateway, the Core API and worker, Profiles, Auth and their databases, and [Anti-Cheat](anti-cheat.md). Use `http://127.0.0.1:<WebPort>` for local Auth and see the [operator workflow](auth-service.md#operator-workflow) for account provisioning.
 
 | Launch flags | Services started |
 | --- | --- |
 | None | Full stack |
-| `-WithoutAuth` | Web, Gateway, Core and Profiles |
-| `-WithoutProfiles` | Web, Gateway, Core and Auth |
-| `-WithoutAuth -WithoutProfiles` | Web, Gateway and Core |
+| `-WithoutAuth` | Web, Gateway, Core, Profiles and Anti-Cheat |
+| `-WithoutProfiles` | Web, Gateway, Core, Auth and Anti-Cheat |
+| `-WithoutAntiCheat` | Web, Gateway, Core, Profiles and Auth |
+| `-WithoutAuth -WithoutProfiles -WithoutAntiCheat` | Web, Gateway and Core |
 | `-CoreOnly` | Core API, worker and PostgreSQL |
 
 The existing explicit `-Profiles` and `-Auth` flags still select the named optional services. To change a running stack to a reduced configuration, run [the stop command](#stop) first, then start with the desired flags.
@@ -75,7 +76,7 @@ The normal command binds to loopback. To expose the same stack's Gateway port to
 powershell -ExecutionPolicy Bypass -File .\scripts\dev-up-lan.ps1
 ~~~
 
-The script starts the same full stack as `dev-up.ps1`, including Auth and Profiles. Auth accepts both the exact LAN URL printed by the script and the loopback URL `http://127.0.0.1:<WebPort>`. Accounts are shared and each browser origin maintains its own session. Use `-WithoutAuth` or `-WithoutProfiles` to skip a service. `-SkipStart` reuses the running stack's configuration, so Auth over LAN requires a previous LAN start with the same address and port. Gateway stays bound to `127.0.0.1`. Windows `portproxy` forwards only the Gateway port, with the firewall rule limited to `LocalSubnet`. Direct service diagnostics and PostgreSQL remain on loopback. Use only test credentials on this HTTP stand.
+The script delegates to `dev-up.ps1` and starts the same full stack, including Anti-Cheat. Its ban-status route works through every address serving Gateway. Auth accepts both the exact LAN URL printed by the script and the loopback URL `http://127.0.0.1:<WebPort>`. Accounts are shared and each browser origin maintains its own session. Use `-WithoutAuth` or `-WithoutProfiles` to skip a service. `-SkipStart` reuses the running stack's configuration, so Auth over LAN requires a previous LAN start with the same address and port. Gateway stays bound to `127.0.0.1`. Windows `portproxy` forwards only the Gateway port, with the firewall rule limited to `LocalSubnet`. Direct service diagnostics and PostgreSQL remain on loopback. Use only test credentials on this HTTP stand.
 
 To remove the LAN rule and stop the stack:
 

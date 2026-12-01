@@ -15,6 +15,7 @@ param(
   [string]$ProjectName = 'wrc-local-dev',
   [switch]$WithoutProfiles,
   [switch]$WithoutAuth,
+  [switch]$WithoutAntiCheat,
   [string]$LanAuthOrigin
 )
 
@@ -121,13 +122,7 @@ if ($startAuth) {
   }
   $compose += @('--profile', 'auth')
 }
-$resolvedPath = Join-Path $devRoot 'compose.resolved.yml'
-$resolved = & docker @compose config
-if ($LASTEXITCODE -ne 0) { throw 'docker compose config failed' }
-$redactedResolved = $resolved -join [Environment]::NewLine
-foreach ($secret in $secrets) { $redactedResolved = $redactedResolved.Replace($secret, '<redacted>') }
-$redactedResolved | Set-Content -LiteralPath $resolvedPath -Encoding utf8
-
+$resolvedPath = Join-Path $devRoot 'compose.resolved.json'
 $configJson = (& docker @compose config --format json) | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw 'docker compose config --format json failed' }
 $expectedData = [IO.Path]::GetFullPath($dataRoot)
@@ -147,12 +142,21 @@ foreach ($service in $configJson.services.PSObject.Properties) {
   }
 }
 
+$providerEnv = $configJson.services.'anti-cheat'.environment
+foreach ($keyName in @('STEAM_WEB_API_KEY', 'FACEIT_API_KEY')) {
+  if ($providerEnv.$keyName) { $providerEnv.$keyName = '<redacted>' }
+}
+$redactedResolved = $configJson | ConvertTo-Json -Depth 50
+foreach ($secret in $secrets) { $redactedResolved = $redactedResolved.Replace($secret, '<redacted>') }
+$redactedResolved | Set-Content -LiteralPath $resolvedPath -Encoding utf8
+
 Write-Host "Verified isolated /data mount: $expectedData"
 Write-Host "Resolved Compose config: $resolvedPath"
 $targetServices = @('api', 'worker')
 if (-not $CoreOnly) { $targetServices += @('web', 'gateway') }
 if ($startProfiles) { $targetServices += 'profiles' }
 if ($startAuth) { $targetServices += 'auth' }
+if (-not ($CoreOnly -or $WithoutAntiCheat)) { $targetServices += 'anti-cheat' }
 & docker @compose up --build -d @targetServices
 if ($LASTEXITCODE -ne 0) { throw 'docker compose up failed' }
 & docker @compose ps

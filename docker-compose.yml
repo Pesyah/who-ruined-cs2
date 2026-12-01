@@ -119,6 +119,27 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
 
+  anti-cheat:
+    build:
+      context: .
+      dockerfile: infra/docker/anti-cheat.Dockerfile
+    environment:
+      ANTI_CHEAT_BIND_HOST: 0.0.0.0
+      ANTI_CHEAT_CORE_ORIGIN: http://api:3000
+      STEAM_WEB_API_KEY: ${STEAM_WEB_API_KEY:-}
+      FACEIT_API_KEY: ${FACEIT_API_KEY:-}
+      ANTI_CHEAT_STEAM_TTL_SECONDS: ${ANTI_CHEAT_STEAM_TTL_SECONDS:-3600}
+      ANTI_CHEAT_FACEIT_TTL_SECONDS: ${ANTI_CHEAT_FACEIT_TTL_SECONDS:-1800}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3003/healthz').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 384m
+    pids_limit: 64
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
   profiles-db-init:
     profiles: ["profiles"]
     image: postgres:17-bookworm

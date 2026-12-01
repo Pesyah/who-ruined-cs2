@@ -140,6 +140,15 @@ importers:
         specifier: 4.20.6
         version: 4.20.6
 
+  apps/services/anti-cheat:
+    dependencies:
+      '@who-ruined/contracts':
+        specifier: workspace:*
+        version: link:../../../packages/contracts
+      zod:
+        specifier: 4.1.11
+        version: 4.1.11
+
   apps/services/auth:
     dependencies:
       '@nestjs/common':

@@ -21,6 +21,11 @@ services:
     volumes:
       - ./upstream.mjs:/upstream.mjs:ro
     command: ["node", "/upstream.mjs", "auth", "3002"]
+  anti-cheat:
+    image: node:22.17.0-bookworm-slim
+    volumes:
+      - ./upstream.mjs:/upstream.mjs:ro
+    command: ["node", "/upstream.mjs", "anti-cheat", "3003"]
   web:
     image: node:22.17.0-bookworm-slim
     volumes:

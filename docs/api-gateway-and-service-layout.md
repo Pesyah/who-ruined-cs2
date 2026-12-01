@@ -15,13 +15,14 @@ apps/
   services/
     profiles/          Profiles HTTP, synchronization and owned Prisma schema
     auth/              Authentication HTTP, operator CLI and owned Prisma schema
+    anti-cheat/        Optional Steam and FACEIT ban lookups and in-memory cache
 packages/              Public contracts and domain/infra libraries
 infra/docker/          Application images and database provisioning
 tests/gateway/         Docker HTTP regression suite with synthetic upstreams
 docker-compose.yml     Deployment entry point
 ~~~
 
-Gateway routes browser traffic to Web, Core, Profiles and Auth. Nginx covers the required streaming, HTTP routing, body limits, timeouts and response handling with configuration. The Gateway image requires no Node dependencies and holds no databases, credentials or product calculations. [Nginx proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html).
+Gateway routes browser traffic to Web, Core, Profiles, Auth and Anti-Cheat. Nginx covers the required streaming, HTTP routing, body limits, timeouts and response handling with configuration. The Gateway image requires no Node dependencies and holds no databases, credentials or product calculations. [Nginx proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html).
 
 Core's API and worker share a database and artifact root. Profiles owns its database, login and migrations. It polls `http://api:3000` on the Compose network using Core's versioned, bearer-authenticated publication feed. Core commits publication revisions with match pointers and never waits on a subscriber. Replay, idempotency and failure recovery remain owned by Profiles. [Profiles protocol](player-profiles.md#publication-protocol).
 
@@ -38,6 +39,7 @@ Core's API and worker share a database and artifact root. Profiles owns its data
 | GET | `/api/v1/matches/:id/{experimental-participation-rating,experimental-participation-explanation,evp,radar}` | Core rating and analytics |
 | GET | `/api/v1/matches/:id/players/:playerId/{analytics,report}` | Core player data |
 | GET | `/api/v1/matches/:id/replay`, `/api/v1/matches/:id/replay/rounds/:roundId` | Core replay |
+| GET | `/api/v1/matches/:id/ban-status` | [Anti-Cheat](anti-cheat.md) |
 | POST | `/api/v1/matches/:id/rescore` | Core RESCORE |
 | GET | `/api/v1/players/:steamId/profile`, `/api/v1/players/:steamId/profile/matches` | Profiles read model |
 | POST | `/api/v1/auth/{login,register,refresh,logout}` | Account creation and Auth token lifecycle |
@@ -68,6 +70,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev-down.ps1
 - An unreachable upstream produces JSON `503 UPSTREAM_UNAVAILABLE`. A stalled upstream produces `504 UPSTREAM_TIMEOUT`. Upstream JSON errors, including upstream 503s, retain their own code and request ID. Structured edge logs include the public request ID, edge request ID, method, status and latency. Gateway replaces incoming forwarding and request-ID headers with values generated at the edge.
 - Gateway resolves upstreams at request time through Docker DNS. If Profiles stops, Core requests keep working. If Core stops, Profiles can still serve its last committed projection. Worker processing and Profiles polling have no dependency on Gateway. Restore an individual Compose service to resume routing. The direct diagnostic ports remain bound to loopback.
 - If Auth is unreachable, its routes return `503 AUTH_UNAVAILABLE`. Core and Profiles retain their own routing and data lifecycle. Auth readiness, migrations and operator operations are private. See the [Auth service](auth-service.md).
+- If Anti-Cheat is unreachable, only the ban-status route returns `503 UPSTREAM_UNAVAILABLE`. Anti-Cheat fetches the saved roster from Core over HTTP; Core never calls Anti-Cheat. Anti-Cheat health is internal.
 - API request and response buffering is disabled. The Gateway ceiling is 2049 MiB, with room for multipart framing around Core's 2 GiB maximum configurable demo limit. Core still enforces its lower configured limit. The edge uses 15 seconds for headers, 3 seconds to connect and 60 seconds of idle time for body or upstream I/O. POST and DELETE are never retried by Gateway.
 - Same-origin traffic needs no cross-origin exception. Other browser origins are evaluated by upstream CORS policy. The trusted local and LAN deployment uses HTTP. External deployment needs its own TLS and authentication policy, and correct explicit origins if terminating HTTPS in front of Gateway.
 - Validate the rendering before a local launch. The dev script combines Compose files, checks loopback bindings and verifies the exact `_local-dev/data` mount. Only the separate Windows LAN helper exposes the Gateway origin on a private subnet. See the [local runbook](local-dev.md#optional-home-lan-access).

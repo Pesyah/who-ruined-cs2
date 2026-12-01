@@ -39,6 +39,7 @@ const allowedProductionDependencies = new Map([
   ],
   ['@who-ruined/profiles', new Set(['@who-ruined/contracts'])],
   ['@who-ruined/auth', new Set(['@who-ruined/contracts'])],
+  ['@who-ruined/anti-cheat', new Set(['@who-ruined/contracts'])],
   [
     '@who-ruined/worker',
     new Set([

@@ -103,7 +103,7 @@ Stop the matching Compose project without deleting its PostgreSQL volume or arti
 powershell -ExecutionPolicy Bypass -File .\scripts\dev-down.ps1 -ProjectName wrc-other-worktree
 ~~~
 
-The stop script loads the ignored local password and preserves `_local-dev/data` and the named PostgreSQL volume. A password-redacted resolved configuration is written to `_local-dev/compose.resolved.yml` for inspection. Do not use `docker compose down -v` unless permanent deletion of that isolated database is intended.
+The stop script loads the ignored local password and preserves `_local-dev/data` and the named PostgreSQL volume. The effective configuration is written to `_local-dev/compose.resolved.json` with passwords and Anti-Cheat provider keys redacted. Do not use `docker compose down -v` unless permanent deletion of that isolated database is intended.
 
 ## Native development with an isolated database
 
