@@ -5,7 +5,7 @@ import { authPlayerLinkSchema } from '@who-ruined/contracts';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../auth/index.js';
 import { ApiClientError, request } from '../../../shared/api/transport.js';
-import { ErrorState, Skeleton } from '../../../shared/ui/index.js';
+import { ErrorState, Icon, Skeleton } from '../../../shared/ui/index.js';
 import { usePlayerProfile, useProfileHistory, uniqueProfileMatches } from '../queries.js';
 import { Dashboard } from './Dashboard.js';
 import { AnalyticsSkeleton } from './AnalyticsSkeleton.js';
@@ -22,6 +22,7 @@ export function PlayerAnalyticsPage() {
 function AccountAnalytics() {
   const { snapshot, session } = useAuth();
   const { t } = useTranslation();
+  const { t: player } = useTranslation('player');
   if (snapshot.state === 'CHECKING') return <AnalyticsSkeleton />;
   if (snapshot.state === 'UNAVAILABLE')
     return (
@@ -32,7 +33,12 @@ function AccountAnalytics() {
       />
     );
   if (!snapshot.user) return <Navigate replace to="/login" />;
-  return <LinkedHistory key={snapshot.user.id} account={snapshot.user.id} />;
+  return <>
+    <Link to="/profile" className="text-link back-link">
+      <Icon name="back" size={16}/>{player('profile-personal', 'My profile')}
+    </Link>
+    <LinkedHistory key={snapshot.user.id} account={snapshot.user.id} />
+  </>;
 }
 
 function LinkedHistory({ account }: { account: string }) {

@@ -1,3 +1,4 @@
+import { AnalysisSteps } from '../shared/ui/AnalysisSteps.js';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Disclosure, Icon, SignalIllustration, Story } from '../shared/ui/index.js';
@@ -19,11 +20,7 @@ export function AboutPage() {
       <SignalIllustration/>
     </Story>
     <Story alt band label={home('workflow', 'How analysis works')} title={t('pipeline-title', 'From demo to report')} lead={home('step-understand-text', 'Available facts, with gaps clearly marked.')}>
-      <ol className="workflow-steps">{[
-        { icon: 'upload' as const, title: home('step-upload', 'Bring your match'), description: home('step-upload-text', 'Upload a recorded CS2 demo.') },
-        { icon: 'rounds' as const, title: home('step-reconstruct', 'Reconstruct the rounds'), description: home('step-reconstruct-text', 'Follow teams, scores and parsed events.') },
-        { icon: 'chart' as const, title: home('step-understand', 'Read the evidence'), description: home('step-understand-text', 'Available facts, with gaps clearly marked.') },
-      ].map((step, index) => <li key={step.icon}><span className="step-number">0{index + 1}</span><span className="workflow-icon"><Icon name={step.icon} size={22}/></span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol>
+      <AnalysisSteps/>
     </Story>
     <Story label={t('facts', 'What you can see today')} title={t('uncertainty', 'Gaps stay visible')} lead={t('uncertainty-text', 'A dash means unavailable, not zero. Partial matches show their quality issues. An ordinary death is never presented as a proven mistake.')}>
       <div className="about-grid">{facts.map((fact) => <section key={fact.title}><Icon name={fact.icon}/><h3>{fact.title}</h3><p>{fact.text}</p></section>)}</div>

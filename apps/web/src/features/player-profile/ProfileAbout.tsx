@@ -35,7 +35,7 @@ export function ProfileAbout({ link, busy, error, save }: {
       {message && <p className="inline-alert danger" role="alert" id="profile-link-error">{message}</p>}
       <div className="profile-history-actions">
         <button className="button primary" type="submit" disabled={busy}>{t('profile-link-save', 'Save')}</button>
-        {linked && <button className="button secondary" type="button" disabled={busy} onClick={() => {
+        {linked && <button className="button destructive" type="button" disabled={busy} onClick={() => {
           setInvalid(false); save(null);
         }}>{t('profile-link-remove', 'Unlink SteamID')}</button>}
       </div>
