@@ -169,6 +169,7 @@
   "replay-canvas-label": "Изглед отгоре на позициите на играчите в избрания рунд",
   "replay-eyebrow": "ЗАПИСАНИ КООРДИНАТИ",
   "replay-feed-empty": "Няма скорошни събития",
+  "replay-high-quality": "Високо качество на графиката",
   "replay-kill-feed": "Поток на събитията",
   "replay-loading": "Зареждане на 2D реконструкция…",
   "replay-map-level": "Ниво на картата {{level}}",

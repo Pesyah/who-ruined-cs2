@@ -4,7 +4,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { isAbsolute, join, relative, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { exportedAssetBytes, mapName, maxManifestBytes } from '../src/features/match-replay/scene-3d/asset.js';
-import { localMapPrefix, previewManifestFile } from '../src/features/match-replay/scene-3d/catalog.js';
+import { highManifestFile, localMapPrefix, previewManifestFile } from '../src/features/match-replay/scene-3d/catalog.js';
 
 export function within(root: string, entry: string): boolean {
   const path = relative(root, entry);
@@ -22,13 +22,16 @@ export async function externalDirectory(repo: string, configured: string): Promi
 
 async function serve(root: string, request: IncomingMessage, response: ServerResponse): Promise<void> {
   const [map, file, extra] = request.url!.slice(localMapPrefix.length).split('/');
-  const json = file === previewManifestFile || (!!file && /^demo-[a-f0-9]{64}\.json$/u.test(file));
+  const layer = !!file && /^layer-[a-f0-9]{64}\.png$/u.test(file);
+  const radar = !!file && /^radar-[a-f0-9]{40}\.png$/u.test(file);
+  const sky = !!file && /^sky-[a-f0-9]{64}\.bin$/u.test(file);
+  const json = (!!file && /^(?:layers|sky)-[a-f0-9]{64}\.json$/u.test(file)) || (map === 'actors' && (file === 'catalog.json' || file === 'weapons.json')) || file === previewManifestFile || file === highManifestFile || (!!file && /^demo-[a-f0-9]{64}\.json$/u.test(file));
   const glb = !!file && /^scene-[a-f0-9]{64}\.glb$/u.test(file);
   const fromLocalhost = /^(127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/u.test(request.headers.host ?? '')
     && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(request.socket.remoteAddress ?? '')
     && request.headers['sec-fetch-site'] === 'same-origin';
   if (!fromLocalhost || (request.method !== 'GET' && request.method !== 'HEAD') || extra !== undefined
-    || !mapName.safeParse(map).success || !file || (!json && !glb)) {
+    || !mapName.safeParse(map).success || !file || (!json && !glb && !layer && !radar && !sky)) {
     response.writeHead(404).end();
     return;
   }
@@ -36,7 +39,7 @@ async function serve(root: string, request: IncomingMessage, response: ServerRes
   const path = await realpath(join(root, map!, file));
   if (!within(root, path)) { response.writeHead(422).end(); return; }
   const info = await stat(path);
-  if (!info.isFile() || info.size === 0 || info.size > (json ? maxManifestBytes : exportedAssetBytes)) {
+  if (!info.isFile() || info.size === 0 || info.size > (json ? maxManifestBytes : layer ? 384 * 1024 : radar ? 10 * 1024 ** 2 : sky ? 4 * 1024 ** 2 : exportedAssetBytes)) {
     response.writeHead(422).end();
     return;
   }
@@ -45,12 +48,12 @@ async function serve(root: string, request: IncomingMessage, response: ServerRes
   const etag = glb ? '"' + file.slice(6, -4) + '"' : undefined;
   response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   response.setHeader('X-Content-Type-Options', 'nosniff');
-  response.setHeader('Cache-Control', glb ? 'private, max-age=31536000, immutable, no-transform' : 'no-store');
+  response.setHeader('Cache-Control', glb || layer || radar || sky ? 'private, max-age=31536000, immutable, no-transform' : 'no-store');
   if (etag) {
     response.setHeader('ETag', etag);
     if (request.headers['if-none-match'] === etag) { response.writeHead(304).end(); return; }
   }
-  response.setHeader('Content-Type', json ? 'application/json' : 'model/gltf-binary');
+  response.setHeader('Content-Type', json ? 'application/json' : layer || radar ? 'image/png' : sky ? 'application/octet-stream' : 'model/gltf-binary');
   response.setHeader('Content-Length', info.size);
   if (request.method === 'HEAD') { response.end(); return; }
   await pipeline(createReadStream(path), response);

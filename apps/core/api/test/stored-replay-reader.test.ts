@@ -72,8 +72,9 @@ describe('synthetic replay storage validation', () => {
     const visuals = { loadouts: [[0, 0, 0, null, null] as [number, number, number, null, null]], flights: [], effects: [] };
     const stored = createReplayVisualsArtifact(replayIndex.rounds[0]!.sha256, visuals);
     readBoundedGzipJson.mockReset().mockRejectedValueOnce(new BoundedGzipError('MISSING'))
-      .mockResolvedValueOnce(stored)
-      .mockResolvedValueOnce({ ...stored, visuals: { ...visuals, loadouts: [[0, 0, 100, null, null]] } });
+      .mockRejectedValueOnce(new BoundedGzipError('MISSING'))
+      .mockRejectedValueOnce(new BoundedGzipError('MISSING')).mockResolvedValueOnce(stored)
+      .mockRejectedValueOnce(new BoundedGzipError('MISSING')).mockResolvedValueOnce({ ...stored, visuals: { ...visuals, loadouts: [[0, 0, 100, null, null]] } });
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toEqual(visuals);
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();

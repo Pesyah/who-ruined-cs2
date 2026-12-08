@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '../../shared/ui/Skeleton.js';
-import type { MatchData, ReplayMetadata, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
-import { isOnRadarLayer, replayStatesAtTick, worldToRadar } from './geometry.js';
+import type { MatchRound, ReplayMetadata, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
+import { type PresentedReplayState, isOnRadarLayer, worldToRadar } from './geometry.js';
 import type { TacticalMark } from './tactical-events.js';
-import { projectGrenadeVisuals, replayPlayerEvidence } from './visual-evidence.js';
+import { projectGrenadeVisuals, type projectPlayerEvidence } from './visual-evidence.js';
 import { drawEquipmentChip, drawGrenadeVisuals, drawPlayerDot, type ChipBounds } from './draw-replay-visuals.js';
 
 function pointerOnCanvas(canvas: HTMLCanvasElement, clientX: number, clientY: number) {
@@ -12,7 +12,7 @@ function pointerOnCanvas(canvas: HTMLCanvasElement, clientX: number, clientY: nu
   return { x: (clientX - bounds.left) / bounds.width, y: (clientY - bounds.top) / bounds.height };
 }
 
-export function ReplayCanvas({ metadata, calibration, layer, round, tick, selectedPlayerId, onSelect, interpolate, label, marks, playerEvidence, visuals, showTactical }: {
+export function ReplayCanvas({ metadata, calibration, layer, round, tick, selectedPlayerId, onSelect, states, label, marks, evidence, binding, snapshots, visuals, showTactical }: {
   metadata: ReplayMetadata;
   calibration: ReplayRadarCalibration;
   layer: ReplayRadarLayer;
@@ -20,10 +20,12 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
   tick: number;
   selectedPlayerId: string | null;
   onSelect: (playerId: string) => void;
-  interpolate: boolean;
+  states: PresentedReplayState[];
   label: string;
   marks?: readonly TacticalMark[];
-  playerEvidence?: MatchData | undefined;
+  evidence: ReturnType<typeof projectPlayerEvidence>;
+  snapshots: ReadonlyMap<number, ReturnType<ReturnType<typeof projectPlayerEvidence>['playerAt']>>;
+  binding: MatchRound | undefined;
   visuals?: ReplayRoundVisuals | null;
   showTactical?: boolean;
 }) {
@@ -48,17 +50,15 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [canvasSize, setCanvasSize] = useState(0);
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
-  const evidence = useMemo(() => replayPlayerEvidence(playerEvidence, round, metadata.players, visuals ?? null), [playerEvidence, round, metadata.players, visuals]);
   const projection = useMemo(() => projectGrenadeVisuals(visuals?.flights ?? [], evidence.effects, calibration, layer), [visuals, evidence, calibration, layer]);
-  const teamIndex = useMemo(() => new Map(metadata.teams.map((team, index) => [team.id, index])), [metadata.teams]);
-  const points = useMemo(() => replayStatesAtTick(round, tick, interpolate).flatMap(state => {
+  const points = useMemo(() => states.flatMap(state => {
     if (state.x === null || state.y === null || !isOnRadarLayer(state.z, layer, calibration.layers.length > 1)) return [];
     const player = metadata.players[state.playerIndex];
     if (!player) return [];
     const point = worldToRadar(calibration, state.x, state.y);
     if (point.x < -.05 || point.x > 1.05 || point.y < -.05 || point.y > 1.05) return [];
     return [{ state, player, point }];
-  }), [calibration, interpolate, layer, metadata.players, round, tick]);
+  }), [calibration, layer, metadata.players, states]);
   function nearestPlayer(at: { x: number; y: number }) {
     let nearest: (typeof points)[number] | null = null;
     let radius = 16 / (canvasSize || 280);
@@ -99,15 +99,16 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
       const theme = getComputedStyle(canvas);
       const overlays = showTactical ? drawGrenadeVisuals(context, projection, marks ?? [], tick, round.tickRate, cssSize,
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) : [];
-      const teamColors = [theme.getPropertyValue('--team-a').trim(), theme.getPropertyValue('--team-b').trim()];
+      const sideColors = { CT: theme.getPropertyValue('--team-a').trim(), T: theme.getPropertyValue('--team-b').trim() };
       const displayed = points.map(({ state, player, point }) => ({
-        state, player, center: { x: point.x * cssSize, y: point.y * cssSize }, equipment: evidence.playerAt(state.playerIndex, tick),
+        state, player, center: { x: point.x * cssSize, y: point.y * cssSize }, equipment: snapshots.get(state.playerIndex)!,
       }));
       const boxes: ChipBounds[] = displayed.map(({ center }) => ({ x: center.x - 9, y: center.y - 9, w: 18, h: 18 }));
       for (const { state, player, center, equipment } of displayed) {
         const { x, y } = center;
         const selected = player.id === selectedPlayerId;
-        const color = teamColors[teamIndex.get(player.teamId) ?? -1] ?? theme.getPropertyValue('--text-2').trim();
+        const side = binding?.sideByTeamId[player.teamId];
+        const color = side === 'CT' || side === 'T' ? sideColors[side] : theme.getPropertyValue('--text-2').trim();
         if (state.yaw !== null && state.alive) {
           const angle = -state.yaw * Math.PI / 180;
           context.beginPath(); context.moveTo(x, y); context.lineTo(x + Math.cos(angle) * (selected ? 28 : 21), y + Math.sin(angle) * (selected ? 28 : 21));
@@ -137,7 +138,7 @@ export function ReplayCanvas({ metadata, calibration, layer, round, tick, select
       }
     };
     draw();
-  }, [canvasSize, evidence, image, marks, points, projection, round.tickRate, selectedPlayerId, showTactical, teamIndex, tick]);
+  }, [canvasSize, binding, snapshots, image, marks, points, projection, round.tickRate, selectedPlayerId, showTactical, tick]);
   return <div className="replay-map-surface" aria-busy={!image && !failed}>
     <canvas ref={canvasRef} className={hovered ? 'replay-canvas has-hovered-player' : 'replay-canvas'} role="img" aria-label={label}
       style={{ visibility: image ? 'visible' : 'hidden' }}

@@ -171,6 +171,7 @@
   "replay-canvas-label": "Vue de dessus des positions des joueurs pour la manche choisie",
   "replay-eyebrow": "COORDONNÉES ENREGISTRÉES",
   "replay-feed-empty": "Aucun événement récent",
+  "replay-high-quality": "Qualité graphique élevée",
   "replay-kill-feed": "Fil des éliminations",
   "replay-loading": "Chargement de la reconstruction 2D…",
   "replay-map-level": "Niveau de la carte {{level}}",

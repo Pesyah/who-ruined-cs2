@@ -44,7 +44,7 @@ describe('3D evidence', () => {
   });
 
   it('does not animate a stride across a death or a missing sample', () => {
-    expect(replayMotion(replay, 8).get(0)).toBe(100);
+    expect(replayMotion(replay, 8).get(0)).toEqual({ speed: 100, turn: 0 });
     expect(replayMotion(replay, 20).has(0)).toBe(false);
     const gap = { ...replay, frames: [replay.frames[0]!, { ...replay.frames[1]!, tick: 63 }] };
     expect(replayMotion(gap, 8).has(0)).toBe(false);

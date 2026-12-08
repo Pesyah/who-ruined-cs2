@@ -1,3 +1,5 @@
+import { localSunShadows } from './sun-shadows.js';
+import { originalActorLibrary } from './original-actors.js';
 import {
   ACESFilmicToneMapping, Box3, BufferGeometry, Color, HemisphereLight,
   Light, Line, Mesh, Vector2,
@@ -7,7 +9,7 @@ import type { ReplayMetadata } from '@who-ruined/contracts';
 import type { PresentedReplayState } from '../geometry.js';
 import { exportedSceneBudget, ReplaySceneError, sceneBudget, sourceAim, sourcePosition, type MapCalibration, type ScenePoint } from './asset.js';
 import { createSpectatorCamera, type CameraMode, type CameraTarget } from './spectator-camera.js';
-import { createReplayActors } from './replay-actors.js';
+import { createReplayActors, type ActorMotion } from './replay-actors.js';
 import { createReplayEffects, type SceneEvidence } from './replay-effects.js';
 
 export function disposeSceneAssets(roots: readonly Object3D[]): void {
@@ -63,16 +65,26 @@ export function validateSceneBudget(model: Object3D, imported = false): void {
 }
 
 export function createReplayRenderer(host: HTMLDivElement, model: Object3D, transform: MapCalibration,
-  players: ReplayMetadata['players'], onContextLoss: () => void, onSelect: (id: string) => void, imported = false) {
+  players: ReplayMetadata['players'], onContextLoss: () => void, onSelect: (id: string) => void, imported = false, highQuality = false,
+  sky: Texture | null = null, radar: ReplayMetadata['calibration'] = null) {
   const bounds = new Box3().setFromObject(model);
   const center = bounds.getCenter(new Vector3());
   const extent = bounds.getSize(new Vector3()).length();
   if (bounds.isEmpty() || !Number.isFinite(extent) || extent <= 0 || extent > 10_000) throw new ReplaySceneError('bundle');
 
   let renderer: WebGLRenderer;
-  try { renderer = new WebGLRenderer({ antialias: true, powerPreference: 'low-power' }); }
+  try { renderer = new WebGLRenderer({ antialias: true, powerPreference: highQuality ? 'high-performance' : 'low-power' }); }
   catch { throw new ReplaySceneError('context'); }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, imported ? 1 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, highQuality ? 2 : imported ? 1 : 1.5));
+  if (highQuality) {
+    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    model.traverse(object => {
+      if (!(object instanceof Mesh)) return;
+      for (const material of [object.material].flat()) {
+        for (const value of Object.values(material)) if (value instanceof Texture) value.anisotropy = anisotropy;
+      }
+    });
+  }
   if (imported) {
     renderer.toneMapping = ACESFilmicToneMapping;
     // The exported sun uses Source exposure values. Keep its direction while
@@ -83,21 +95,34 @@ export function createReplayRenderer(host: HTMLDivElement, model: Object3D, tran
   canvas.tabIndex = 0;
   host.append(canvas);
   const scene = new Scene();
-  scene.background = new Color(0x171519);
+  scene.background = sky ?? new Color(0x171519);
   // An imported scene already carries the sun tint. Keep the substitute for
   // missing light probes neutral so it does not tint the exported albedo twice.
   const ambient = imported ? new HemisphereLight(0xffffff, 0x939393, 1.9)
     : new HemisphereLight(0xffefd9, 0x8c8f99, 2.2);
   scene.add(model, ambient);
 
-  const actors = createReplayActors(players, transform);
+  let repaintActors: (() => void) | undefined;
+  const originals = originalActorLibrary(disposeSceneAssets, () => { repaintActors?.(); shadows?.invalidate(); draw(); });
+  const actors = createReplayActors(players, transform, originals);
+  const shadows = highQuality && imported ? localSunShadows(scene, model, actors.height) : undefined;
+  renderer.shadowMap.enabled = Boolean(shadows);
+  shadows?.follow(center);
+  let shadowTick = -Infinity;
+  let shadowPlayer = -1;
+  let shadowMode: CameraMode | undefined;
   const effects = createReplayEffects(actors.height);
   scene.add(actors.root, effects.root);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let animation = 0;
   let lost = false;
   let disposed = false;
-  const camera = createSpectatorCamera(canvas, model, center, extent, actors.height, draw);
+  const overview = radar ? {
+    center: new Vector3(...sourcePosition(radar.posX + radar.imageWidth * radar.scale / 2,
+      radar.posY - radar.imageHeight * radar.scale / 2, 0, transform)),
+    width: Math.max(radar.imageWidth, radar.imageHeight) * radar.scale * transform.scale,
+  } : undefined;
+  const camera = createSpectatorCamera(canvas, model, center, extent, actors.height, draw, overview);
   let pointerStart: { id: number; x: number; y: number } | null = null;
   const pointerDown = (event: PointerEvent) => {
     pointerStart = event.button === 0 ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
@@ -151,9 +176,10 @@ export function createReplayRenderer(host: HTMLDivElement, model: Object3D, tran
       selectedIndex: number;
       sideByTeam: Readonly<Record<string, string | undefined>> | undefined;
       mode: CameraMode;
-      motion: ReadonlyMap<number, number>;
+      motion: ReadonlyMap<number, ActorMotion>;
       loadouts: ReadonlyMap<number, string | null>;
       tick: number;
+      playing: boolean;
       tickRate: number;
       evidence: SceneEvidence;
       showTactical: boolean;
@@ -172,8 +198,19 @@ export function createReplayRenderer(host: HTMLDivElement, model: Object3D, tran
           ? new Vector3(...sourceAim(yaw, pitch, transform.yawDegrees)) : null;
         target = { id: selectedId, alive: selected.alive, aim, position: new Vector3(...sourcePosition(selected.x, selected.y, selected.z, transform)) };
       }
-      actors.update(states, sideByTeam, selectedId, mode === 'pov' && !!target?.alive && !!target.aim, motion, tick / tickRate, reduceMotion.matches, loadouts);
-      effects.update(evidence, tick, tickRate, showTactical);
+      if (target) shadows?.follow(target.position);
+      // Reuse the last shadow pass during camera-only draws. Seeking or pausing
+      // settles on the exact pose; playback samples shadows separately from motion.
+      if (shadows && (cut || selectedIndex !== shadowPlayer || mode !== shadowMode ||
+        (frame.playing ? Math.abs(tick - shadowTick) >= tickRate / 12 : tick !== shadowTick))) {
+        shadows.invalidate();
+        shadowTick = tick;
+        shadowPlayer = selectedIndex;
+        shadowMode = mode;
+      }
+      repaintActors = () => actors.update(states, sideByTeam, selectedId, mode === 'pov' && !!target?.alive && !!target.aim, motion, tick / tickRate, reduceMotion.matches, loadouts);
+      repaintActors();
+      effects.update(evidence, tick, tickRate, showTactical, reduceMotion.matches);
       camera.observe(mode, target, freeSpeed, fov, cut);
     },
     overview: camera.overview,
@@ -187,7 +224,9 @@ export function createReplayRenderer(host: HTMLDivElement, model: Object3D, tran
       canvas.removeEventListener('pointerdown', pointerDown);
       canvas.removeEventListener('pointerup', pointerUp);
       canvas.removeEventListener('pointercancel', pointerCancel);
+      originals.dispose();
       actors.dispose();
+      shadows?.dispose();
       effects.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

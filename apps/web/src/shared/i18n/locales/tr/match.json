@@ -169,6 +169,7 @@
   "replay-canvas-label": "Seçilen raundaki oyuncu konumlarının üstten görünümü",
   "replay-eyebrow": "KAYDEDİLEN KOORDİNATLAR",
   "replay-feed-empty": "Yakın zamanda olay yok",
+  "replay-high-quality": "Yüksek grafik kalitesi",
   "replay-kill-feed": "Olay akışı",
   "replay-loading": "2D rekonstrüksiyon yükleniyor…",
   "replay-map-level": "Harita katı {{level}}",

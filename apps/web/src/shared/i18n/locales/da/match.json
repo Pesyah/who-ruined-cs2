@@ -169,6 +169,7 @@
   "replay-canvas-label": "Visning ovenfra af spillerpositioner i den valgte runde",
   "replay-eyebrow": "REGISTREREDE KOORDINATER",
   "replay-feed-empty": "Ingen nylige hændelser",
+  "replay-high-quality": "Høj grafikkvalitet",
   "replay-kill-feed": "Elimineringsfeed",
   "replay-loading": "Indlæser 2D-rekonstruktion…",
   "replay-map-level": "Kortniveau {{level}}",

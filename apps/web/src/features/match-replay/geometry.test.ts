@@ -57,7 +57,7 @@ describe('synthetic replay presentation math', () => {
     const missing = round([{ tick: 100, states: [[0, null, null, null, null, null, true]] }, { tick: 116, states: [[0, 16, 8, 0, 0, 0, true]] }]);
     expect(replayStatesAtTick(missing, 108, true)[0]?.x).toBeNull();
     const gap = round([{ tick: 100, states: [[0, 0, 0, 0, 0, 0, true]] }, { tick: 200, states: [[0, 100, 100, 0, 0, 0, true]] }]);
-    expect(replayStatesAtTick(gap, 150, true)[0]?.x).toBe(0);
+    expect(replayStatesAtTick(gap, 150, true)).toEqual([]);
   });
 
   it('uses spatial interpolation only when both adjacent samples have recorded height', () => {

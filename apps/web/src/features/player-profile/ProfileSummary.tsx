@@ -22,7 +22,7 @@ export function ProfileSummary({ profile }: { profile: PlayerProfile }) {
   return <>
     <section className="profile-section">
       <h2>{tm('awards-label', 'Match results')}</h2>
-      <dl className="profile-metrics">
+      <dl className="profile-metrics profile-results">
         <Metric label={t('profile-unique-matches', 'Unique matches')} value={profile.matchCount}/>
         <Metric label={t('profile-wins', 'Wins')} value={results.wins}/>
         <Metric label={t('profile-losses', 'Losses')} value={results.losses}/>
@@ -30,6 +30,10 @@ export function ProfileSummary({ profile }: { profile: PlayerProfile }) {
         <Metric label={t('unknown-result', 'Result unconfirmed')} value={results.unknown}/>
         <Metric label={t('profile-win-rate', 'Win rate')} value={results.winRate.value} datum={results.winRate} percent/>
       </dl>
+      {profile.matchCount > 0 && <div className="profile-outcomes" aria-hidden="true">
+        {([['win', results.wins], ['loss', results.losses], ['draw', results.draws], ['unknown', results.unknown]] as const)
+          .map(([kind, count]) => count > 0 && <i key={kind} data-result={kind} style={{ flexGrow: count }}/>)}
+      </div>}
     </section>
     <section className="profile-section">
       <h2>{tm('metrics-combat', 'Combat & survival')}</h2>

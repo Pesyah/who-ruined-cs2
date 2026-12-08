@@ -46,7 +46,7 @@ export const maxManifestBytes = 32 * 1024;
 export const maxAssetBytes = 96 * 1024 * 1024;
 export const sceneBudget = { drawCalls: 2_000, triangles: 1_500_000, texturePixels: 48_000_000, textureSide: 4096 };
 export const exportedAssetBytes = 384 * 1024 * 1024;
-export const exportedSceneBudget = { drawCalls: 16_000, triangles: 12_000_000, texturePixels: 64_000_000, textureSide: 384 };
+export const exportedSceneBudget = { drawCalls: 16_000, triangles: 12_000_000, texturePixels: 64_000_000, textureSide: 2048 };
 export const source2ViewerCalibration: MapCalibration = { scale: .0254, yawDegrees: -90, origin: [0, 0, 0] };
 const maxGlbMetadataBytes = 4 * 1024 * 1024;
 

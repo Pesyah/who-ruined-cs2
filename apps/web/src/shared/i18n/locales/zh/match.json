@@ -167,6 +167,7 @@
   "replay-canvas-label": "所选回合中玩家位置的俯视重建",
   "replay-eyebrow": "已记录坐标",
   "replay-feed-empty": "暂无近期事件",
+  "replay-high-quality": "高画质",
   "replay-kill-feed": "击杀动态",
   "replay-loading": "正在加载 2D 重建…",
   "replay-map-level": "地图第 {{level}} 层",

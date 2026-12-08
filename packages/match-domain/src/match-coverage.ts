@@ -20,25 +20,7 @@ function assess(family: string, gaps: string[], unverified?: string): FamilyCove
   return unverified ? { family, status: 'UNVERIFIED', reasons: [unverified] } : { family, status: 'COVERED', reasons: [] };
 }
 
-/** Reassess saved evidence without inferring good coverage from the absence of an event. */
-export function reviewMatchCoverage(match: MatchData, participation: readonly {
-  roundId: string; boundaryComplete: boolean; players: readonly {
-    playerId: string; classification: string; startObserved?: boolean; startAlive?: boolean | null; leftBeforeDeath?: true | undefined;
-  }[];
-}[] = []) {
-  const grouped = new Map<string, MatchEvent[]>();
-  const unread = new Set(match.provenance.unreadEventNames);
-  const server = new Map(match.serverReconciliation?.rounds.map(row => [row.roundId, row]));
-  const roster = new Set(match.players.map(player => player.id));
-  const teams = new Map(match.players.map(player => [player.id, player.teamId]));
-  const attended = new Map(participation.filter(row => row.boundaryComplete).map(row => [row.roundId, row.players]));
-  const damageFrames = new Map(match.primaryEvidence?.enemyDamageFrames?.map(row =>
-    [enemyDamageFrameKey(row.playerId, row.tick), row]));
-  const { aligned: damageScopes, carries: possibleDamageCarries } = alignDamageScopes(match.rounds,
-    match.serverReconciliation?.rounds ?? [], match.events, damageFrames, match.primaryEvidence?.damageCounterSamples, teams);
-  const checkedDamage = new Map<string, ReturnType<typeof readEnemyDamageScope>>();
-  const checkedChronology = new Map<string, Array<{ playerId: string; side: 2 | 3;
-    residuals: Record<'kills' | 'deaths' | 'assists' | 'headshotKills', number | null> }>>();
+export function classifyGrenadeWindows(match: MatchData) {
   const unpairedGrenades = new Map<string, string[]>();
   const terminalGrenades = new Map<string, string[]>();
   const clippedGrenades = new Set<string>();
@@ -63,6 +45,29 @@ export function reviewMatchCoverage(match: MatchData, participation: readonly {
     ids.push(event.id);
     unpairedGrenades.set(event.roundId, ids);
   }
+  return { unpairedGrenades, terminalGrenades, clippedGrenades };
+}
+
+/** Reassess saved evidence without inferring good coverage from the absence of an event. */
+export function reviewMatchCoverage(match: MatchData, participation: readonly {
+  roundId: string; boundaryComplete: boolean; players: readonly {
+    playerId: string; classification: string; startObserved?: boolean; startAlive?: boolean | null; leftBeforeDeath?: true | undefined;
+  }[];
+}[] = []) {
+  const grouped = new Map<string, MatchEvent[]>();
+  const unread = new Set(match.provenance.unreadEventNames);
+  const server = new Map(match.serverReconciliation?.rounds.map(row => [row.roundId, row]));
+  const roster = new Set(match.players.map(player => player.id));
+  const teams = new Map(match.players.map(player => [player.id, player.teamId]));
+  const attended = new Map(participation.filter(row => row.boundaryComplete).map(row => [row.roundId, row.players]));
+  const damageFrames = new Map(match.primaryEvidence?.enemyDamageFrames?.map(row =>
+    [enemyDamageFrameKey(row.playerId, row.tick), row]));
+  const { aligned: damageScopes, carries: possibleDamageCarries } = alignDamageScopes(match.rounds,
+    match.serverReconciliation?.rounds ?? [], match.events, damageFrames, match.primaryEvidence?.damageCounterSamples, teams);
+  const checkedDamage = new Map<string, ReturnType<typeof readEnemyDamageScope>>();
+  const checkedChronology = new Map<string, Array<{ playerId: string; side: 2 | 3;
+    residuals: Record<'kills' | 'deaths' | 'assists' | 'headshotKills', number | null> }>>();
+  const { unpairedGrenades, terminalGrenades, clippedGrenades } = classifyGrenadeWindows(match);
   const weapon = (event: MatchEvent) => typeof event.attrs.weapon === 'string' || typeof event.attrs.item === 'string'
     || (typeof event.attrs.weaponDefinitionId === 'number' && event.attrs.weaponDefinitionId > 0)
     || (typeof event.attrs.itemDefinitionId === 'number' && event.attrs.itemDefinitionId > 0);

@@ -173,6 +173,7 @@
   "replay-canvas-label": "Pogled od zgoraj na položaje igralcev v izbrani rundi",
   "replay-eyebrow": "ZABELEŽENE KOORDINATE",
   "replay-feed-empty": "Ni nedavnih dogodkov",
+  "replay-high-quality": "Visoka kakovost grafike",
   "replay-kill-feed": "Tok izločitev",
   "replay-loading": "Nalaganje 2D-rekonstrukcije…",
   "replay-map-level": "Nivo zemljevida {{level}}",

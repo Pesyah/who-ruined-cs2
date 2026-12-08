@@ -169,6 +169,7 @@
   "replay-canvas-label": "Ovanifrånvy av spelarnas positioner i vald runda",
   "replay-eyebrow": "REGISTRERADE KOORDINATER",
   "replay-feed-empty": "Inga nya händelser",
+  "replay-high-quality": "Hög grafikkvalitet",
   "replay-kill-feed": "Elimineringsflöde",
   "replay-loading": "Läser in 2D-rekonstruktion…",
   "replay-map-level": "Kartnivå {{level}}",

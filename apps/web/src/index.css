@@ -1236,8 +1236,8 @@ td { color: var(--muted); }
 .replay-feed button svg, .replay-feed button time { flex-shrink: 0; }
 .replay-feed time { font-family: var(--font-num-data); color: var(--text-2); font-size: .73rem; }
 .replay-feed-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.replay-feed-name[data-team="0"] { color: var(--team-a); }
-.replay-feed-name[data-team="1"] { color: var(--team-b); }
+.replay-feed-name[data-side="CT"] { color: var(--team-a); }
+.replay-feed-name[data-side="T"] { color: var(--team-b); }
 .replay-feed-action { min-inline-size: 0; flex: 1 0 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .replay-canvas.has-hovered-player { cursor: pointer; }
 .replay-tactical-notices { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: .15rem 0 .6rem; padding: 0; list-style: none; }

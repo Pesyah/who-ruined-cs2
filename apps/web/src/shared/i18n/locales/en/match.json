@@ -169,6 +169,7 @@
   "replay-canvas-label": "Top-down reconstruction of player positions for the selected round",
   "replay-eyebrow": "Recorded coordinates",
   "replay-feed-empty": "No recent events",
+  "replay-high-quality": "High graphics quality",
   "replay-kill-feed": "Kill feed",
   "replay-loading": "Loading 2D reconstruction…",
   "replay-map-level": "Map level {{level}}",

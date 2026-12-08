@@ -60,12 +60,12 @@ describe('synthetic tactical replay events', () => {
       event('other-round', { roundId: 'other-round' }),
       event('freeze-time', { tick: 150 }),
       event('after-end', { tick: 701 }),
-      event('wrong-phase', { context: { ...event('base').context!, phase: 'POST_ROUND' } }),
+      event('post-round', { context: { ...event('base').context!, phase: 'POST_ROUND' } }),
       event('excluded', { attrs: { excludedFromLiveFeatures: true } }),
       event('kill', { kind: 'PLAYER_DEATH' }),
       event('plant', { kind: 'BOMB_PLANTED' }),
     ]);
-    expect(roundTacticalEvents(source, replay).map(e => e.id)).toEqual(['first', 'late']);
+    expect(roundTacticalEvents(source, replay).map(e => e.id)).toEqual(['first', 'post-round', 'excluded', 'late']);
     expect(roundTacticalEvents(undefined, replay)).toEqual([]);
     expect(roundTacticalEvents({ ...source, matchId: 'other' }, replay)).toEqual([]);
     expect(roundTacticalEvents({ ...source, fileSha256: 'b'.repeat(64) }, replay)).toEqual([]);
@@ -110,11 +110,11 @@ describe('synthetic tactical replay events', () => {
     const evidence = replayPlayerEvidence(match([
       event('state', { tick: 265, actorId: null, targetId: 'p1', kind: 'PLAYER_FLASH_STATE', attrs: { blindDuration: 2 },
         recovery: { version: 'player-state-recovery@1', method: 'ADJACENT_FLASH_TICKS', beforeTick: 264, before: 0, after: 2 } }),
-      event('unbacked', { tick: 400, actorId: null, targetId: 'p1', kind: 'PLAYER_FLASH_STATE', attrs: { blindDuration: 2 } }),
+      event('accepted', { tick: 400, actorId: null, targetId: 'p1', kind: 'PLAYER_FLASH_STATE', attrs: { blindDuration: 2 } }),
     ]), replay, players, null);
     expect(evidence.playerAt(0, 265).blindRatio).toBe(1);
     expect(evidence.playerAt(0, 329).blindRatio).toBe(.5);
-    expect(evidence.playerAt(0, 401).blindRatio).toBe(0);
+    expect(evidence.playerAt(0, 400).blindRatio).toBe(1);
   });
 
   it('keeps each measured trail segment for three replay seconds without bridging floors', () => {

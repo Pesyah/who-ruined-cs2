@@ -169,6 +169,7 @@
   "replay-canvas-label": "A játékospozíciók felülnézeti rekonstrukciója a kiválasztott körben",
   "replay-eyebrow": "RÖGZÍTETT KOORDINÁTÁK",
   "replay-feed-empty": "Nincs friss esemény",
+  "replay-high-quality": "Kiváló grafikai minőség",
   "replay-kill-feed": "Eseménylista",
   "replay-loading": "2D rekonstrukció betöltése…",
   "replay-map-level": "{{level}}. térképszint",

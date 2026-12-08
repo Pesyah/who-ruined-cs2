@@ -16,6 +16,20 @@ describe('radar catalogue and synthetic stored replay compatibility', () => {
     expect(resolveReplayRadar('de_dust2', { ...dust, map: 'de_dust2', scale: dust.scale + 1 })).toBeNull();
   });
 
+  it('projects both teams onto the authored 2048 grid on Debris and Eldorado', () => {
+    for (const [map, x, y, expectedU, expectedV] of [
+      ['de_debris', -321.415, -216.782, .6764, .7875],
+      ['de_debris', -1770.316, 2188.395, .3126, .1835],
+      ['de_eldorado', -2850, 766, .1652, .4267],
+      ['de_eldorado', 196, 166, .8852, .5686],
+    ] as const) {
+      const radar = resolveReplayRadar(map, null)!;
+      expect((x - radar.posX) / radar.scale / radar.imageWidth).toBeCloseTo(expectedU, 3);
+      expect((radar.posY - y) / radar.scale / radar.imageHeight).toBeCloseTo(expectedV, 3);
+    }
+    expect(resolveReplayRadar('de_dust2', null)?.imageWidth).toBe(1024);
+  });
+
   it('serves new radar metadata from an unchanged old index, preserves v1 and keeps unavailable data unavailable', async () => {
     const match: MatchData = { schemaVersion: '1', matchId: 'synthetic', fileSha256: 'a'.repeat(64), map: 'de_inferno', tickRate: 64, players: [], teams: [], rounds: [], events: [], quality: 'VALID', qualityIssues: [], provenance: { parser: 'synthetic', parserVersion: '0', normalizedAt: '2026-11-04T00:00:00.000Z' } };
     const index: ReplayIndexArtifact = { schemaVersion: 'm4.7-replay-index@1', binding: { matchId: match.matchId, fileSha256: match.fileSha256, parserVersion: 'synthetic', normalizerVersion: '0' }, fingerprint: 'b'.repeat(64), map: match.map, tickRate: 64, sampleRateHz: 4, calibration: null, players: [], teams: [], rounds: [], totalFrames: 0, totalCompressedBytes: 0, warnings: [] };

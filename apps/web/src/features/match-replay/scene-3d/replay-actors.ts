@@ -1,3 +1,4 @@
+import type { originalActorLibrary } from './original-actors.js';
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, RingGeometry,
   type Object3D,
@@ -49,7 +50,9 @@ function weaponModel(length: number, profile: 'long' | 'short' | 'scope' | 'pump
   return sculpt(parts);
 }
 
-export function createReplayActors(players: ReplayMetadata['players'], transform: MapCalibration) {
+export type ActorMotion = { speed: number; turn: number };
+
+export function createReplayActors(players: ReplayMetadata['players'], transform: MapCalibration, originals: ReturnType<typeof originalActorLibrary>) {
   const height = transform.scale * 72;
   const root = new Group();
   const torso = sculpt([
@@ -112,16 +115,17 @@ export function createReplayActors(players: ReplayMetadata['players'], transform
     weapon.position.set(.03, -.247, .045);
     weapon.rotation.x = 1.13;
     arms[1]!.add(weapon);
-    body.add(pose, indicator);
+    const originalPose = new Group();
+    body.add(pose, originalPose, indicator);
     root.add(body);
-    return { body, pose, chest, arms, legs, indicator, weapon };
+    return { body, originalPose, pose, chest, arms, legs, indicator, weapon };
   });
 
   return {
     root,
     height,
     update(states: readonly PresentedReplayState[], sideByTeam: Readonly<Record<string, string | undefined>> | undefined,
-      selectedId: string | null, hideSelected: boolean, motion: ReadonlyMap<number, number>, seconds: number, reducedMotion: boolean,
+      selectedId: string | null, hideSelected: boolean, motion: ReadonlyMap<number, ActorMotion>, seconds: number, reducedMotion: boolean,
       loadouts: ReadonlyMap<number, string | null>) {
       for (const actor of actors) actor.body.visible = false;
       for (const { playerIndex, x, y, z, yaw, alive } of states) {
@@ -140,7 +144,13 @@ export function createReplayActors(players: ReplayMetadata['players'], transform
         // A missing angle has no directional indicator. Neutral orientation still shows the body.
         const [dx, , dz] = yaw === null ? [0, 0, 1] : sourceAim(yaw, 0, transform.yawDegrees);
         actor.body.rotation.y = Math.atan2(dx, dz);
-        const pace = alive && !reducedMotion ? Math.min(1, (motion.get(playerIndex) ?? 0) / 170) : 0;
+        actor.originalPose.rotation.copy(actor.pose.rotation);
+        actor.originalPose.position.copy(actor.pose.position);
+        const original = originals.show(actor.originalPose, side, alive ? loadouts.get(playerIndex) ?? null : null, seconds, motion.get(playerIndex)?.speed ?? 0, motion.get(playerIndex)?.turn ?? 0, alive && !reducedMotion);
+        if (!original) originals.hide(actor.originalPose);
+        actor.pose.visible = !original;
+        if (original) continue;
+        const pace = alive && !reducedMotion ? Math.min(1, (motion.get(playerIndex)?.speed ?? 0) / 170) : 0;
         const swing = pace * .57 * Math.sin(seconds * 12);
         actor.chest.material = paint;
         actor.arms.forEach((limb, i) => { limb.material = paint; limb.rotation.x = i === 0 ? swing : -swing; });
@@ -167,11 +177,11 @@ export function createReplayActors(players: ReplayMetadata['players'], transform
   };
 }
 
-export function replayMotion(round: ReplayRoundArtifact, tick: number): ReadonlyMap<number, number> {
+export function replayMotion(round: ReplayRoundArtifact, tick: number): ReadonlyMap<number, ActorMotion> {
   const index = countReplayEventsAtTick(round.frames, tick) - 1;
   const current = round.frames[index];
   const next = round.frames[index + 1];
-  const speeds = new Map<number, number>();
+  const speeds = new Map<number, ActorMotion>();
   if (!current || !next) return speeds;
   const elapsed = (next.tick - current.tick) / round.tickRate;
   if (elapsed <= 0 || elapsed > 2.5 / round.sampleRateHz) return speeds;
@@ -181,7 +191,8 @@ export function replayMotion(round: ReplayRoundArtifact, tick: number): Readonly
     if (!from[6] || !to?.[6] || from[1] === null || from[2] === null || to[1] === null || to[2] === null) continue;
     const speed = Math.hypot(to[1] - from[1], to[2] - from[2]) / elapsed;
     // Do not turn large discontinuities (e.g. teleport or respawn) into a running cycle.
-    if (speed >= 8 && speed <= 450) speeds.set(from[0], speed);
+    const turn = from[4] !== null && to[4] !== null ? ((to[4] - from[4] + 540) % 360 - 180) / elapsed : 0;
+    if (speed <= 450 && (speed >= 8 || Math.abs(turn) >= 60)) speeds.set(from[0], { speed, turn });
   }
   return speeds;
 }

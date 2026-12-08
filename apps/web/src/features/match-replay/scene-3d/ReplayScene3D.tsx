@@ -1,16 +1,17 @@
+import { applyMapLayers } from './map-layers.js';
+import { readMapSky } from './map-sky.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LoadingManager, type Object3D } from 'three';
+import { LoadingManager } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import type { MatchData, ReplayMetadata, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
+import type { MatchEvent, MatchRound, ReplayMetadata, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
 import { replayStatesAtTick } from '../geometry.js';
-import { boundReplayEvents, boundReplayRound } from '../tactical-events.js';
 import { ReplaySceneError, type MapManifest, type SceneFailure } from './asset.js';
 import { readPreparedScene } from './catalog.js';
 import { createReplayRenderer, disposeSceneAssets, validateSceneBudget } from './renderer.js';
-import { replayPlayerEvidence } from '../visual-evidence.js';
-import { replayMotion } from './replay-actors.js';
+import type { projectPlayerEvidence } from '../visual-evidence.js';
+import { replayMotion, type ActorMotion } from './replay-actors.js';
 import { sceneEvidence } from './replay-effects.js';
 import type { CameraMode } from './spectator-camera.js';
 import { ReplaySpectatorHud } from './ReplaySpectatorHud.js';
@@ -20,8 +21,13 @@ type Props = {
   metadata: ReplayMetadata;
   round: ReplayRoundArtifact;
   tick: number;
+  playing: boolean;
   selectedPlayerId: string | null;
-  match: MatchData | undefined;
+  binding: MatchRound | undefined;
+  facts: MatchEvent[];
+  playerEvidence: ReturnType<typeof projectPlayerEvidence>;
+  hudStates: ReturnType<typeof replayStatesAtTick>;
+  snapshots: ReadonlyMap<number, ReturnType<Props['playerEvidence']['playerAt']>>;
   onReady: (ready: boolean) => void;
   onSelect: (id: string) => void;
   visuals: ReplayRoundVisuals | null;
@@ -31,8 +37,8 @@ type Props = {
 };
 
 async function loadAsset(map: string, demoSha: string,
-  signal: AbortSignal): Promise<{ roots: Object3D[]; model: Object3D; manifest: MapManifest }> {
-  const { bytes, manifest } = await readPreparedScene(map, demoSha, signal);
+  signal: AbortSignal, highQuality: boolean) {
+  const { bytes, manifest } = await readPreparedScene(map, demoSha, signal, highQuality);
   signal.throwIfAborted();
   const manager = new LoadingManager().setURLModifier(url => {
     if (!url.startsWith('blob:')) throw new ReplaySceneError('bundle');
@@ -41,20 +47,27 @@ async function loadAsset(map: string, demoSha: string,
   const imported = manifest.schemaVersion === 'wrc-replay-3d-map@2';
   const gltf = await new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes, '');
   const roots = [...new Set([gltf.scene, ...gltf.scenes])];
-  try { validateSceneBudget(gltf.scene, imported); }
+  try {
+    validateSceneBudget(gltf.scene, imported);
+    const releaseLayers = await applyMapLayers(gltf.scene, manifest, signal);
+    try {
+      const sky = await readMapSky(manifest, signal);
+      return { roots, model: gltf.scene, manifest, sky, releaseLayers() { sky?.dispose(); releaseLayers(); } };
+    } catch (error) { releaseLayers(); throw error; }
+  }
   catch (error) {
     disposeSceneAssets(roots);
     throw error;
   }
-  return { roots, model: gltf.scene, manifest };
 }
 
 type LoadState = { attempt: number; map: string | null; demoSha: string } & (
   { status: 'ready'; manifest: MapManifest } | { status: 'error'; reason: SceneFailure }
 );
 
-export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId, match, onReady, onSelect, visuals, showTactical, eventFocus, transport }: Props) {
+export default function ReplayScene3D({ metadata, round, tick, playing, selectedPlayerId, binding, facts: events, playerEvidence, hudStates, snapshots, onReady, onSelect, visuals, showTactical, eventFocus, transport }: Props) {
   const { t } = useTranslation('match');
+  const [highQuality, setHighQuality] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<LoadState | null>(null);
   const [mode, setMode] = useState<CameraMode>('free');
@@ -64,7 +77,6 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
   const renderer = useRef<ReturnType<typeof createReplayRenderer> | null>(null);
   const previous = useRef<{ id: string; tick: number } | null>(null);
   const handledFocus = useRef<Props['eventFocus']>(null);
-  const binding = useMemo(() => boundReplayRound(match, round), [match, round]);
   const demoSha = round.binding.fileSha256;
   const map = metadata.map;
   const current = state?.attempt === attempt && state.map === map && state.demoSha === demoSha ? state : null;
@@ -75,7 +87,7 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
     const release = () => {
       renderer.current?.dispose();
       renderer.current = null;
-      if (assets) { disposeSceneAssets(assets.roots); assets = undefined; }
+      if (assets) { assets.releaseLayers(); disposeSceneAssets(assets.roots); assets = undefined; }
     };
     const fail = (reason: SceneFailure) => {
       if (lifecycle.signal.aborted) return;
@@ -83,14 +95,15 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
       onReady(false);
       setState({ status: 'error', map, demoSha, attempt, reason });
     };
-    void loadAsset(map ?? '', demoSha, lifecycle.signal).then(loaded => {
+    void loadAsset(map ?? '', demoSha, lifecycle.signal, highQuality).then(loaded => {
       if (lifecycle.signal.aborted || !host.current) {
+        loaded.releaseLayers();
         disposeSceneAssets(loaded.roots);
         return;
       }
       assets = loaded;
       renderer.current = createReplayRenderer(host.current, loaded.model, loaded.manifest.calibration, metadata.players,
-        () => fail('context'), onSelect, loaded.manifest.schemaVersion === 'wrc-replay-3d-map@2');
+        () => fail('context'), onSelect, loaded.manifest.schemaVersion === 'wrc-replay-3d-map@2', highQuality, loaded.sky, metadata.calibration);
       setState({ status: 'ready', map, demoSha, attempt, manifest: loaded.manifest });
       onReady(true);
     }).catch((error: unknown) => fail(error instanceof ReplaySceneError ? error.reason : 'bundle'));
@@ -98,17 +111,13 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
       lifecycle.abort();
       release();
     };
-  }, [attempt, demoSha, map, metadata.players, onReady, onSelect]);
+  }, [attempt, highQuality, demoSha, map, metadata.players, metadata.calibration, onReady, onSelect]);
 
-  const playerEvidence = useMemo(() => replayPlayerEvidence(match, round, metadata.players, visuals), [match, round, metadata.players, visuals]);
-  const events = useMemo(() => boundReplayEvents(match, round), [match, round]);
   const manifest = current?.status === 'ready' ? current.manifest : null;
   const evidence = useMemo(() => manifest ? sceneEvidence(round, metadata.players, events, visuals, playerEvidence.effects, manifest.calibration) : null,
     [round, metadata.players, events, visuals, playerEvidence, manifest]);
-  const states = useMemo(() => manifest ? replayStatesAtTick(round, tick, true, true) : [], [manifest, round, tick]);
-  const snapshots = useMemo(() => new Map(states.map(({ playerIndex }) => [playerIndex, playerEvidence.playerAt(playerIndex, tick)])),
-    [playerEvidence, states, tick]);
-  const moving = useMemo(() => manifest ? replayMotion(round, tick) : new Map<number, number>(), [manifest, round, tick]);
+  const states = useMemo(() => manifest ? replayStatesAtTick(round, tick, true, true, playerEvidence.observedLifeAt) : [], [manifest, round, tick, playerEvidence]);
+  const moving = useMemo(() => manifest ? replayMotion(round, tick) : new Map<number, ActorMotion>(), [manifest, round, tick]);
   const playerIndex = metadata.players.findIndex(player => player.id === selectedPlayerId);
   const selected = states.find(player => player.playerIndex === playerIndex);
   const measuredAim = useMemo(() => mode === 'pov' && selected?.alive
@@ -122,9 +131,9 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
     viewer.update({
       states, ...(measuredAim ? { measuredAim } : {}), selectedIndex: playerIndex, sideByTeam: binding?.sideByTeamId,
       mode, motion: moving, loadouts: new Map([...snapshots].map(([index, snapshot]) => [index, snapshot.active])),
-      tick, tickRate: round.tickRate, evidence, showTactical, freeSpeed, fov, cut,
+      tick, playing, tickRate: round.tickRate, evidence, showTactical, freeSpeed, fov, cut,
     });
-  }, [binding, evidence, fov, freeSpeed, measuredAim, mode, moving, playerIndex, round, showTactical, snapshots, states, tick]);
+  }, [binding, evidence, fov, freeSpeed, measuredAim, mode, moving, playerIndex, playing, round, showTactical, snapshots, states, tick]);
 
   useLayoutEffect(() => {
     if (!evidence || !eventFocus || handledFocus.current === eventFocus) return;
@@ -159,6 +168,11 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
   const loading = current === null;
   const ready = current?.status === 'ready';
   return <section className="replay-3d" onKeyDown={onKey}>
+    <label className="replay-event-time"><input type="checkbox" checked={highQuality} onChange={event => {
+      onReady(false);
+      setHighQuality(event.currentTarget.checked);
+      setAttempt(value => value + 1);
+    }}/>{t('replay-high-quality', 'High graphics quality')}</label>
     {loading && <p className="data-note" role="status">{t('replay-3d-loading', 'Loading the 3D scene…')}</p>}
     {current?.status === 'error' && <div className="inline-alert" role="alert">
       <p>{current.reason === 'context'
@@ -199,7 +213,7 @@ export default function ReplayScene3D({ metadata, round, tick, selectedPlayerId,
       {transport}
       {(mode === 'follow' && !selected || mode === 'pov' && (!measuredAim?.alive || measuredAim.yaw === null || measuredAim.pitch === null)) &&
         <p className="data-note" role="status">{t('replay-3d-target-missing', 'Camera held. The selected view has no confirmed snapshot here.')}</p>}
-      <ReplaySpectatorHud metadata={metadata} binding={binding} states={states} selectedIndex={playerIndex}
+      <ReplaySpectatorHud metadata={metadata} binding={binding} states={hudStates} selectedIndex={playerIndex}
         snapshots={snapshots} onSelect={onSelect} onCycle={cycle}/>
       <details className="replay-3d-help">
         <summary>{t('replay-3d-controls', 'Camera controls and accuracy')}</summary>

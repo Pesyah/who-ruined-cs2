@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { RadarChart, specializationAxis, useRadarLabels } from '../../entities/match/radar.js';
 import { EvidenceLinks } from '../../entities/match/EvidenceLinks.js';
 import { useFamilyLabels } from '../../entities/match/family-labels.js';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { MatchData, StoredParticipationRating } from '@who-ruined/contracts';
+import type { MatchData, PlayerRadarAxisId, StoredParticipationRating } from '@who-ruined/contracts';
 import { ApiClientError } from '../../shared/api/transport.js';
 import { useEvpReport, useRadarReport } from './stored-reports.js';
 import { errorMessage } from '../../shared/messages.js';
@@ -33,6 +34,7 @@ export function EvpAwards({ match, query }: { match: MatchData; query: ReturnTyp
 
 export function PlayerRadar({ match, playerId, rating }: { match: MatchData; playerId: string; rating: StoredParticipationRating | undefined }) {
   const query = useRadarReport(match);
+  const [selected, setSelected] = useState<PlayerRadarAxisId | null>(null);
   const evpDigest = query.data?.sourceBinding.evpInputDigest;
   const evp = useEvpReport(match, !!evpDigest);
   const boundEvp = !!evpDigest && evpDigest === evp.data?.binding.inputDigest
@@ -83,9 +85,9 @@ export function PlayerRadar({ match, playerId, rating }: { match: MatchData; pla
         {explanation?.ratingValue != null && <p>{t('active-rating', 'Active participation rating')} · {format.format(explanation.ratingValue)} {player.awardState === 'MVP' && <b>MVP</b>}{player.awardState === 'EVP' && boundEvp && <b>EVP</b>}</p>}
         {evpDigest && evp.error && <ReportStatus error={evp.error} retry={() => void evp.refetch()}/>}
         {evpDigest && evp.data && !boundEvp && <p role="status">{t('error-report-corrupt', { ns: 'translation', defaultValue: 'The stored rating report could not be verified. Operator action is required.' })}</p>}
-        <RadarChart axes={rows.map(({ axis, award, geometry, subset }) => ({ axisId: axis.axisId, caption: captions[axis.axisId], award, geometry, partial: !!subset }))}/>
+        <div className="rating-radar-layout"><RadarChart selected={selected} axes={rows.map(({ axis, award, geometry, subset }) => ({ axisId: axis.axisId, caption: captions[axis.axisId], award, geometry, partial: !!subset }))}/>
         <ul className="radar-axes">{rows.map(({ axis, value, subset, award, evpAttribution }) => <li key={axis.axisId}>
-          <details><summary><strong>{labels[axis.axisId]}</strong>
+          <details onToggle={event => { if (event.currentTarget.open) setSelected(axis.axisId); }}><summary onFocus={() => setSelected(axis.axisId)}><strong>{labels[axis.axisId]}</strong>
             {award && <b className={`report-award ${award.toLowerCase()}`}>{award}</b>}
             {value !== null && <bdi className="radar-value">{format.format(value)}</bdi>}
             {(subset || value === null) && <small className="radar-note">{subset ? partialData : missingData}</small>}
@@ -103,7 +105,7 @@ export function PlayerRadar({ match, playerId, rating }: { match: MatchData; pla
             <EvidenceLinks match={match} base={base} roundIds={evpAttribution.evidenceRoundIds} eventIds={evpAttribution.evidenceEventIds}/>
           </> : <EvidenceLinks match={match} base={base} roundIds={subset?.evidenceRoundIds ?? axis.evidenceRoundIds} eventIds={subset?.evidenceEventIds ?? axis.evidenceEventIds}/>}
           </details>
-        </li>)}</ul>
+        </li>)}</ul></div>
       </>}
     </>}
   </section>;

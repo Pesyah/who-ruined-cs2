@@ -1,4 +1,5 @@
 import {
+  extendedVisualsArtifactSchema, extendedVisualsPayloadSchema,
   replayIndexArtifactSchema,
   replayRoundArtifactSchema,
   replayVisualsArtifactSchema,
@@ -39,21 +40,23 @@ export function replayRoundRelative(matchId: string, fileSha256: string, roundId
   return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.m4.7-replay-round@1.json.gz';
 }
 
-export function replayVisualsRelative(matchId: string, fileSha256: string, roundId: string, revision?: string): string {
-  return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.replay-visuals@1.json.gz';
+export function replayVisualsRelative(matchId: string, fileSha256: string, roundId: string, revision?: string, version: 1 | 2 = 1): string {
+  return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.replay-visuals@' + version + '.json.gz';
 }
 
 export function createReplayVisualsArtifact(baseRoundSha256: string, visuals: ReplayRoundVisuals) {
-  const payload = replayVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@1', baseRoundSha256, visuals });
+  const payload = visuals.continuingEffects?.length
+    ? extendedVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@2', baseRoundSha256, visuals })
+    : replayVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@1', baseRoundSha256, visuals });
   return { ...payload, fingerprint: sha256Bytes(JSON.stringify(payload)) };
 }
 
-export function parseReplayVisualsArtifact(value: unknown, baseRoundSha256: string, round: ReplayRoundArtifact, playerCount: number): ReplayRoundVisuals {
-  const parsed = replayVisualsArtifactSchema.safeParse(value);
+export function parseReplayVisualsArtifact(value: unknown, baseRoundSha256: string, round: ReplayRoundArtifact, playerCount: number, version: 1 | 2 = 1): ReplayRoundVisuals {
+  const parsed = (version === 2 ? extendedVisualsArtifactSchema : replayVisualsArtifactSchema).safeParse(value);
   if (!parsed.success) throw new ArtifactError('SCHEMA_MISMATCH');
   const { fingerprint, ...payload } = parsed.data;
   if (payload.baseRoundSha256 !== baseRoundSha256) throw new ArtifactError('BINDING_MISMATCH');
-  const { visuals } = payload;
+  const visuals: ReplayRoundVisuals = payload.visuals;
   const samples = new Map(round.frames.map(frame => [frame.tick, new Set(frame.states.map(state => state[0]))]));
   const loadouts = new Set<string>();
   const withinRound = (tick: number) => tick >= round.round.startTick && tick <= round.round.endTick;
@@ -65,6 +68,8 @@ export function parseReplayVisualsArtifact(value: unknown, baseRoundSha256: stri
       return false;
     })
     || visuals.flights.some(({ points }) => points.some(([tick], i) => !withinRound(tick) || (i > 0 && tick <= points[i - 1]![0])))
+    || visuals.continuingEffects?.some(({ start, observedEndTick }) =>
+      !withinRound(start[0]) || (observedEndTick !== null && observedEndTick <= round.round.endTick))
     || visuals.effects.some(({ start, endTick }) => !withinRound(start[0]) || !withinRound(endTick) || start[0] >= endTick)) {
     throw new ArtifactError('INTEGRITY_MISMATCH');
   }

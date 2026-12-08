@@ -116,7 +116,7 @@ describe('synthetic replay artifact', () => {
     const { match, snapshot } = fixture();
     const death = match.events[0]!;
     const tick = match.rounds[0]!.endTick - 1;
-    const post = { ...death, id: 'bomb-casualty', kind: 'PLAYER_DEATH_NONLIVE', tick, actorId: null,
+    const post = { ...death, source: { eventName: 'recovered-state', rowIndex: 1 }, id: 'bomb-casualty', kind: 'PLAYER_DEATH_NONLIVE', tick, actorId: null,
       context: { ...death.context!, phase: 'POST_ROUND' as const } };
     match.events.push(post, { ...post, id: 'after-timeline', tick: tick + 2 });
     expect(buildReplayRoundArtifacts(match, snapshot)[0]?.events.map(event => event.id)).toEqual([
@@ -149,6 +149,11 @@ describe('synthetic replay artifact', () => {
       flights: [{ kind: 'SMOKE', points: [[tick, 2, 3, 4], [tick + 4, 3, 4, 5]] }],
       effects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], endTick: fixtureRound.endTick }],
     });
+    const extended = await store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id, undefined, 2));
+    expect(parseReplayVisualsArtifact(extended, sha, replay!, 10, 2)).toMatchObject({
+      effects: [], continuingEffects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], observedEndTick: fixtureRound.endTick + 16 }],
+    });
+    expect(() => parseReplayVisualsArtifact(extended, sha, replay!, 10, 1)).toThrow('SCHEMA_MISMATCH');
     expect(() => parseReplayVisualsArtifact(persisted, 'f'.repeat(64), replay!, 10)).toThrow('BINDING_MISMATCH');
   });
 

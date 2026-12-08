@@ -48,38 +48,38 @@ function point(i: number, length: number, radius: number) {
 }
 
 function StyleChart({ rows, scale }: { rows: AxisRow[]; scale: number }) {
-  const { i18n } = useTranslation('player');
+  const { t, i18n } = useTranslation('player');
+  const [selectedId, select] = useState(rows[0]?.axis.metricId);
+  const selected = rows.find(row => row.axis.metricId === selectedId) ?? rows[0]!;
   const numbering = new Intl.NumberFormat(i18n.resolvedLanguage);
   const max = rows.length;
   const points = rows.map(({ axis }, i) => point(i, max, frame.radius * axis.geometryValue / scale));
   return <figure className="adaptive-radar-chart">
-    <svg viewBox={`0 0 ${frame.width} ${frame.height}`} aria-hidden="true">
+    <svg viewBox="130 40 380 376" aria-hidden="true">
       {Array.from({ length: scale }, (_, i) => <circle key={i} cx={frame.x} cy={frame.y} r={(i + 1) / scale * frame.radius} className="radar-grid"/>)}
       {rows.map(({ axis }, i) => {
         const end = point(i, max, frame.radius);
         return <line key={axis.metricId} x1={frame.x} y1={frame.y} x2={end.x} y2={end.y} className="radar-grid"/>;
       })}
       <polygon className="radar-area radar-edge" points={points.map(p => p.x + ',' + p.y).join(' ')}/>
-      {points.map((p, i) => <circle key={rows[i]!.axis.metricId} cx={p.x} cy={p.y} r="5" className="radar-point"/>)}
+      {points.map((p, i) => <circle key={rows[i]!.axis.metricId} cx={p.x} cy={p.y} r={rows[i] === selected ? 9 : 5} className="radar-point"/>)}
       {rows.map(({ axis }, i) => {
         const label = point(i, max, frame.radius + 22);
         return <text className="adaptive-radar-axis-number" key={axis.metricId} x={label.x} y={label.y}
           textAnchor="middle" dominantBaseline="middle">{numbering.format(i + 1)}</text>;
       })}
     </svg>
-    <ul className="adaptive-radar-caption">
-      {rows.map(({ axis, label, value }, i) => {
-        const position = point(i, max, 192);
-        return <li key={axis.metricId} style={{ left: position.x / frame.width * 100 + '%', top: position.y / frame.height * 100 + '%' }}>
-          <span title={label}>{label}</span><bdi>{value}</bdi>
-        </li>;
-      })}
-    </ul>
-    <dl className="adaptive-radar-mobile-values">
-      {rows.map(({ axis, label, value }, i) => <div key={axis.metricId} className="adaptive-radar-value">
-        <dt><bdi>{numbering.format(i + 1)}</bdi> · {label}</dt><dd><bdi>{value}</bdi></dd>
-      </div>)}
-    </dl>
+    <figcaption className="adaptive-axis-selector">
+      <ol>{rows.map((row, i) => <li key={row.axis.metricId}><button type="button" aria-pressed={row === selected}
+        onClick={() => select(row.axis.metricId)}>
+        <span aria-hidden="true">{numbering.format(i + 1)}</span><strong>{row.label}</strong><bdi>{row.value}</bdi>
+      </button></li>)}</ol>
+      <div className="adaptive-axis-detail" aria-live="polite">
+        <strong>{selected.label}</strong>
+        <p>{explainStyleCalculation(selected.datum, selected.label, t)}</p>
+        <small>{styleReason(selected.axis.reason, t)}</small>
+      </div>
+    </figcaption>
   </figure>;
 }
 
@@ -109,7 +109,7 @@ function StyleReasons({ rows, match, playerId }: MatchPlayer & { rows: AxisRow[]
         {observed !== null && expected !== null && <small>{unit === 'ROUNDS'
           ? t('profile-round-coverage', '{{observed}}/{{expected}} rounds', { observed: numbers.format(observed), expected: numbers.format(expected) })
           : t('adaptive-opportunity-coverage', '{{observed}}/{{expected}} observations', { observed: numbers.format(observed), expected: numbers.format(expected) })}</small>}
-        {measurement.availability === 'PARTIAL' && <p><small>{t('radar-confirmed-data', 'Only data that could be verified from the demo is shown.')}</small></p>}
+        {measurement.availability === 'PARTIAL' && <p><small>{t('partial', { ns: 'match', defaultValue: 'Partial data' })}</small></p>}
         <EvidenceLinks match={match} base={base} eventIds={measurement.evidence.eventIds} roundIds={measurement.evidence.roundIds}/>
         {anchor && <Link className="text-link" to={replayPath(match.matchId, { roundId: anchor.roundId, tick: anchor.tick, playerId })}>
           {t('replay-open-full', { ns: 'match', defaultValue: 'Open in full replay' })}

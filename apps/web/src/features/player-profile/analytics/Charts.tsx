@@ -65,7 +65,7 @@ export function PerformanceTrends({ rows }: { rows: readonly Row[] }) {
       </div>
       {points.some((p) => p.y !== null) ? (
         <>
-          <div className="pa-plot">
+          <div className="pa-trend-layout"><div className="pa-plot">
             <svg key={id + clock} viewBox="0 0 310 123" role="group" aria-label={label(id)} className="pa-trend">
               <path d="M24 14V105H286" className="pa-grid" />
               <text x="1" y="16">
@@ -112,6 +112,10 @@ export function PerformanceTrends({ rows }: { rows: readonly Row[] }) {
               <span>{date(dated.at(-1)!.at)}</span>
             </div>
           </div>
+          {chosen && <output className="pa-trend-selection" aria-live="off"><small>{date(chosen.at)}</small><bdi>{chosen.row.map}</bdi>
+            <strong>{number(chosen.value)}</strong><span>{label(id)} &middot; {label(chosen.row.player.outcome)}</span>
+            {chosen.partial && <small>{label('partial')}{chosen.denominator !== null && <> &middot; {number(chosen.numerator)} / {number(chosen.denominator)}</>}</small>}
+          </output>}</div>
           <small>
             ▲ {label('WIN')} · ■ {label('LOSS')} · ● {label('DRAW')} / {label('UNKNOWN')}
           </small>
@@ -122,7 +126,6 @@ export function PerformanceTrends({ rows }: { rows: readonly Row[] }) {
       <p>
         {label('undated')} · {number(items.length - dated.length)}. {label('dateNote')}
       </p>
-      {chosen && <output aria-live="off">{describe(chosen)}</output>}
       <Disclosure
         title={label('history')}
         summary={number(rows.length)}

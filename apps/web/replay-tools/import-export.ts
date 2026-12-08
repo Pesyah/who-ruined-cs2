@@ -3,23 +3,24 @@ import { createReadStream } from 'node:fs';
 import { mkdir, readFile, realpath, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { NodeIO, PropertyType, type GLTF } from '@gltf-transform/core';
-import { EXTMeshoptCompression, KHRLightsPunctual } from '@gltf-transform/extensions';
+import { EXTMeshoptCompression, KHRLightsPunctual, KHRMaterialsUnlit } from '@gltf-transform/extensions';
 import { dedup } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 import sharp from 'sharp';
 import { z } from 'zod';
 import { exportedAssetBytes, exportedSceneBudget, parseMapManifest, sha256, source2ViewerCalibration, validateGlb } from '../src/features/match-replay/scene-3d/asset.js';
-import { previewManifestFile } from '../src/features/match-replay/scene-3d/catalog.js';
+import { highManifestFile, previewManifestFile } from '../src/features/match-replay/scene-3d/catalog.js';
 import { within } from './local-source.js';
 import { publishFile, sceneStats } from './prepare.js';
 
 const importerVersion = 'local-gltf@1/sharp-0.35.6/meshopt-1.1.1';
+const sourceExtensions = z.array(z.enum(['KHR_lights_punctual', 'KHR_materials_unlit'])).optional();
 const metadataSchema = z.object({
   asset: z.object({ version: z.literal('2.0'), generator: z.string().regex(/^Source 2 Viewer 21\.2\.0\.0\b/u) }),
   buffers: z.array(z.object({ uri: z.string(), byteLength: z.number().int().positive().max(800 * 1024 ** 2) })).length(1),
   images: z.array(z.object({ uri: z.string() })).min(1).max(2_000),
-  extensionsUsed: z.array(z.literal('KHR_lights_punctual')).optional(),
-  extensionsRequired: z.array(z.literal('KHR_lights_punctual')).optional(),
+  extensionsUsed: sourceExtensions,
+  extensionsRequired: sourceExtensions,
   skins: z.array(z.unknown()).max(512).optional(),
   animations: z.array(z.unknown()).max(2_000).optional(),
 });
@@ -28,7 +29,7 @@ const exportInfo = z.object({
   vpkSha256: sha256, cliSha256: sha256, status: z.literal('RAW_EXPORT_UNCALIBRATED'),
 });
 
-async function fileUnder(folder: string, uri: string): Promise<{ path: string; size: number }> {
+export async function fileUnder(folder: string, uri: string): Promise<{ path: string; size: number }> {
   const parts = decodeURIComponent(uri).split('/');
   if (parts.some(part => part === '.' || part === '..' || !/^[a-zA-Z0-9_ .()%-]+$/u.test(part))) {
     throw new Error('Unsupported or unsafe relative resource URI: ' + uri);
@@ -50,13 +51,19 @@ function isMissing(error: unknown): boolean {
   return error instanceof Error && 'code' in error && error.code === 'ENOENT';
 }
 
+export async function optionalFileUnder(directory: string, relative: string) {
+  try { return (await fileUnder(directory, relative)).path; }
+  catch (error) { if (!isMissing(error)) throw error; }
+}
+
 function ordinaryBytes(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
   return bytes.buffer instanceof ArrayBuffer
     ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : Uint8Array.from(bytes);
 }
 
-export async function importExportedMap(root: string, cache: string, map: string, textureSide: 128 | 256) {
+export async function importExportedMap(root: string, cache: string, map: string, textureSide: 128 | 256 | 2048) {
   const start = performance.now();
+  const manifestName = textureSide === 2048 ? highManifestFile : previewManifestFile;
   const input = await realpath(join(root, map));
   if (!within(root, input)) throw new Error('Map directory resolves outside input.');
   const source = await fileUnder(input, map + '.gltf');
@@ -104,7 +111,7 @@ export async function importExportedMap(root: string, cache: string, map: string
       || manifest.map !== map || manifest.revision !== revision) throw new Error('Invalid imported map receipt binding.');
     const glb = await fileUnder(folder, 'scene-' + manifest.glbSha256 + '.glb');
     if (glb.size > exportedAssetBytes || await hashFile(glb.path) !== manifest.glbSha256) throw new Error('Imported GLB is corrupt.');
-    await publishFile(folder, previewManifestFile, JSON.stringify(manifest), true);
+    await publishFile(folder, manifestName, JSON.stringify(manifest), true);
     return { map, revision, sourceBytes, glbBytes: glb.size, cacheHit: true, elapsedMs: performance.now() - start };
   } catch (error) { if (!isMissing(error)) throw error; }
 
@@ -116,6 +123,22 @@ export async function importExportedMap(root: string, cache: string, map: string
     return bytes;
   }
   resources[geometry.uri] = ordinaryBytes(await verifiedBytes(geometry.uri));
+  // Share the existing total pixel budget proportionally across unique source images.
+  // Read only headers for this pass; duplicate images consume the budget once.
+  const sides = new Map<string, number>();
+  if (textureSide === 2048) {
+    let desiredPixels = 0;
+    for (const { uri } of metadata.images) {
+      const file = files.get(uri)!;
+      if (sides.has(file.hash)) continue;
+      const { width, height } = await sharp(file.path, { limitInputPixels: 100_000_000 }).metadata();
+      const side = Math.min(textureSide, Math.max(width, height));
+      sides.set(file.hash, side);
+      desiredPixels += width * height * (side / Math.max(width, height)) ** 2;
+    }
+    const ratio = Math.min(1, Math.sqrt(exportedSceneBudget.texturePixels * .95 / desiredPixels));
+    for (const [hash, side] of sides) sides.set(hash, Math.max(1, Math.floor(side * ratio)));
+  }
   const optimizedTextures = new Map<string, string>();
   for (let index = 0; index < metadata.images.length; index++) {
     const uri = metadata.images[index]!.uri;
@@ -123,20 +146,21 @@ export async function importExportedMap(root: string, cache: string, map: string
     let filename = optimizedTextures.get(hash);
     if (!filename) {
       filename = 'texture-' + index + '.png';
+      const side = sides.get(hash) ?? textureSide;
       resources[filename] = ordinaryBytes(await sharp(await verifiedBytes(uri), { limitInputPixels: 100_000_000 })
-        .resize({ width: textureSide, height: textureSide, fit: 'inside', withoutEnlargement: true })
+        .resize({ width: side, height: side, fit: 'inside', withoutEnlargement: true })
         .png().toBuffer());
       optimizedTextures.set(hash, filename);
     }
     json.images![index]!.uri = filename;
     json.images![index]!.mimeType = 'image/png';
   }
-  const io = new NodeIO().registerExtensions([KHRLightsPunctual, EXTMeshoptCompression])
+  const io = new NodeIO().registerExtensions([KHRLightsPunctual, KHRMaterialsUnlit, EXTMeshoptCompression])
     .registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
   const document = await io.readJSON({ json, resources });
   const before = sceneStats(document);
   await document.transform(dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.TEXTURE, PropertyType.MESH, PropertyType.MATERIAL] }));
-  const after = sceneStats(document);
+  let after = sceneStats(document);
   if (after.triangles !== before.triangles || after.drawCalls !== before.drawCalls) throw new Error('Geometry changed during deduplication.');
   if (after.drawCalls > exportedSceneBudget.drawCalls || after.triangles > exportedSceneBudget.triangles
     || after.texturePixels > exportedSceneBudget.texturePixels || after.maxTextureSide > exportedSceneBudget.textureSide) {
@@ -147,7 +171,20 @@ export async function importExportedMap(root: string, cache: string, map: string
   // The encoder packs existing accessors. No quantization or simplification transform runs.
   document.createExtension(EXTMeshoptCompression).setRequired(true)
     .setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-  const outputBytes = await io.writeBinary(document);
+  let outputBytes = await io.writeBinary(document);
+  // Large scenes may reach the transfer ceiling before the decoded pixel ceiling.
+  // Preserve all geometry and shrink textures only while shrinking can still help.
+  for (let pass = 0; outputBytes.byteLength > exportedAssetBytes && pass < 4; pass++) {
+    for (const texture of document.getRoot().listTextures()) {
+      const size = texture.getSize();
+      const image = texture.getImage();
+      if (!size || !image || Math.max(...size) < 32) continue;
+      texture.setImage(await sharp(image).resize(Math.max(1, Math.floor(size[0] * .75)),
+        Math.max(1, Math.floor(size[1] * .75)), { fit: 'fill' }).png().toBuffer());
+    }
+    outputBytes = await io.writeBinary(document);
+    after = sceneStats(document);
+  }
   validateGlb(outputBytes, exportedAssetBytes, true);
   const manifest = parseMapManifest({
     schemaVersion: 'wrc-replay-3d-map@2', map, revision, sourceSha256,
@@ -156,7 +193,7 @@ export async function importExportedMap(root: string, cache: string, map: string
   });
   await publishFile(folder, 'scene-' + manifest.glbSha256 + '.glb', outputBytes);
   await publishFile(folder, receipt, JSON.stringify(manifest));
-  await publishFile(folder, previewManifestFile, JSON.stringify(manifest), true);
+  await publishFile(folder, manifestName, JSON.stringify(manifest), true);
   return { map, revision, sourceBytes, glbBytes: outputBytes.byteLength, deduplicatedBytes, cacheHit: false,
     elapsedMs: performance.now() - start, textureSide, vpkSha256: upstream?.vpkSha256 ?? null, before, after };
 }
