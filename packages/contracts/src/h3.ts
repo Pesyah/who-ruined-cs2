@@ -32,7 +32,7 @@ export const h3RatingReportSchema = activeParticipationRatingReportSchema.extend
   reportVersion: resultVersion,
   scorerVersion: z.literal(h3PolicyId),
   policy: h3PolicySchema,
-  players: z.array(participationRatingPlayerSchema.extend({ rating: h3RatingValueSchema.nullable() })).length(10),
+  players: z.array(participationRatingPlayerSchema.extend({ rating: h3RatingValueSchema.nullable() })).max(64),
 });
 
 export const h3ExplanationFamilySchema = participationExplanationFamilyRowSchema.extend({
@@ -63,7 +63,7 @@ export const h3ExplanationReportSchema = participationExplanationReportSchema.ex
   schemaVersion: z.literal('m4.6-participation-explanation@2'),
   reportVersion: resultVersion,
   policy: h3PolicySchema,
-  players: z.array(h3ExplanationPlayerSchema).length(10),
+  players: z.array(h3ExplanationPlayerSchema).max(64),
   provenance: participationExplanationReportSchema.shape.provenance.extend({ source: resultVersion }),
 });
 
@@ -87,6 +87,7 @@ export const h3RoundStartEvidenceSchema = z.object({
   boundaryReasons: z.array(z.string()), scenario: experimentalScenarioSchema,
   players: z.array(z.object({
     playerId: id, classification: participationClassSchema, counted: z.boolean(),
+    leftBeforeDeath: z.literal(true).optional(),
     startObserved: z.boolean(), startAlive: z.boolean().nullable(),
   })),
   supplementalEvents: z.array(z.object({

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { MatchData, MatchEvent } from '@who-ruined/contracts';
+import { observedHurtHealthLoss, type MatchData, type MatchEvent } from '@who-ruined/contracts';
 import {
   PARTICIPATION_FAMILY_POLICY,
   projectParticipationRatings,
@@ -175,6 +175,8 @@ function healthDamage(event: MatchEvent, previousHealth: number | null): HealthD
   const raw = nonnegativeNumber(event.attrs.rawHealthDamage);
   const after = nonnegativeNumber(event.attrs.healthAfter);
   const validAfter = after !== null && after <= 100 ? after : null;
+  const observed = observedHurtHealthLoss(event);
+  if (observed !== null) return { actual: observed, nextHealth: validAfter };
   if (previousHealth === null) return { actual: null, nextHealth: validAfter };
   if (raw === null) return { actual: null, nextHealth: validAfter };
   const actual = Math.min(raw, previousHealth);
@@ -217,7 +219,7 @@ function blindAnchor(playerId: string, targetId: string, roundId: string): strin
   return `${roundId}:blind:${createHash('sha256').update(key).digest('hex').slice(0, 12)}`;
 }
 
-function mergedBlindSeconds(
+export function mergedBlindSeconds(
   rows: readonly RoundDraft['blindRows'][number][],
   tickRate: number,
 ): number {

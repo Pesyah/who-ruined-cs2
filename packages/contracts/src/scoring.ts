@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { eventPhaseSchema, qualitySchema, sideSchema } from './common.js';
 import { matchArtifactSchema } from './analytics.js';
+import { matchStatisticsSchema } from './player-style.js';
 import { h3EquipmentObservationSchema, h3ExplanationReportSchema, h3PolicyDigest, h3PolicyId, h3RatingReportSchema, h3RoundStartEvidenceSchema } from './h3.js';
 import { idSchema as id, nullableCountSchema as nullableCount, nullableMetricSchema as nullableMetric } from './internal.js';
 import {
@@ -134,6 +135,7 @@ export const h3MatchResultSchema = historicalMatchResultSchema.extend({
   }),
   activeRating: h3RatingReportSchema,
   explanation: h3ExplanationReportSchema,
+  statistics: matchStatisticsSchema.optional(),
 });
 export const canonicalMatchResultSchema = z.discriminatedUnion('schemaVersion', [historicalMatchResultSchema, h3MatchResultSchema]);
 export type HistoricalMatchResult = z.infer<typeof historicalMatchResultSchema>;

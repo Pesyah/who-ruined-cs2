@@ -94,6 +94,10 @@ export function buildActiveParticipationRating(
   artifact: MatchArtifact,
   sidecar: ParticipationSidecar
 ): ActiveParticipationRatingReport {
+  const { match } = artifact;
+  if (match.players.length !== 10 || match.teams.length !== 2 || match.teams.some(team => team.playerIds.length !== 5)) {
+    throw new Error('UNSUPPORTED_ROSTER_SIZE');
+  }
   sidecar = resolveMapScenario(artifact, sidecar);
   const projected = projectParticipationRatings(toParticipationRatingPreparedProfiles(sidecar.profiles));
   return activeParticipationRatingReportSchema.parse({
@@ -121,9 +125,8 @@ export function buildRatingReportFields(
   projected: readonly RatingRow[],
 ) {
   const { match, analytics } = artifact;
-  if (match.players.length !== 10 || match.teams.length !== 2 || match.teams.some((team) => team.playerIds.length !== 5)) throw new Error('UNSUPPORTED_ROSTER_SIZE');
   const profileByPlayer = new Map(sidecar.profiles.map((profile) => [profile.playerId, profile]));
-  if (profileByPlayer.size !== 10 || match.players.some((player) => !profileByPlayer.has(player.id))) throw new Error('PARTICIPATION_SIDECAR_ROSTER_MISMATCH');
+  if (profileByPlayer.size !== match.players.length || match.players.some((player) => !profileByPlayer.has(player.id))) throw new Error('PARTICIPATION_SIDECAR_ROSTER_MISMATCH');
   const projectionByPlayer = new Map(projected.map((row) => [row.playerId, row]));
   const calculated = projected.filter((row): row is RatingRow & { rating: number } => row.rating !== null);
   const ordering = [...calculated].sort((left, right) => right.rating - left.rating || left.profileKey.localeCompare(right.profileKey)).map((row) => row.playerId);

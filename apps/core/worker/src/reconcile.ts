@@ -13,6 +13,7 @@ import { readCanonicalMatchResult } from './match-result-storage.js';
 
 const SNAPSHOT_SUFFIXES = [
   '.snapshot.json.gz',
+  '.snapshot.json.gz.wire.json',
   '.replay-snapshot.json.gz',
 ] as const;
 

@@ -17,6 +17,7 @@ import {
 } from '@who-ruined/scoring';
 
 import { buildPreparedParticipationInput } from '../src/prepared-participation-input.js';
+import { classifyParticipation } from '../src/participation-evidence.js';
 import { buildParticipationSidecar } from '../src/participation-sidecar.js';
 
 // These synthetic rows and their exact bindings were recorded with parser version 0.42.0.
@@ -353,6 +354,18 @@ function specialValueCounts(value: unknown): Record<string, number> {
 }
 
 describe('synthetic stage 3 participation preparation baseline', () => {
+  it('distinguishes disconnects before and after the player death without a start snapshot', () => {
+    const evidence = {
+      globalComplete: true, liveStart: 100, liveEnd: 200, startObserved: false,
+      startAlive: null, startTeamNum: null, expectedTeamNum: 2, disconnectedBeforeStart: false,
+      reconnectedBeforeStart: false, deathTick: 150, gameplayEventCount: 1,
+    };
+    expect(classifyParticipation({ ...evidence, lifecycle: [{ kind: 'player_disconnect', tick: 140 }] }))
+      .toEqual({ classification: 'INTERRUPTED_PARTIAL_ROUND', reason: 'DISCONNECT_WHILE_STILL_ALIVE' });
+    expect(classifyParticipation({ ...evidence, lifecycle: [{ kind: 'player_disconnect', tick: 170 }] }).classification)
+      .toBe('PRESENT_VERIFIED');
+    expect(classifyParticipation({ ...evidence, lifecycle: [] }).classification).toBe('INTERRUPTED_PARTIAL_ROUND');
+  });
   beforeAll(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(GENERATED_AT));

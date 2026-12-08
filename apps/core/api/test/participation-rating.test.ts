@@ -5,10 +5,10 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NORMALIZER_VERSION } from '@who-ruined/parser-adapter';
-import { historicalMatchResultSchema, h3ExplanationReportSchema, h3RadarReportSchema, h3RatingReportSchema, evpReportSchema, participationExplanationReportSchema, playerRadarAxisIds, playerRadarReportSchema, playerRadarWithConfirmedEvidenceSchema, type MatchAnalytics, type MatchArtifact, type MatchData, type ParticipationSidecar } from '@who-ruined/contracts';
+import { adaptivePlayerStyleSchema, historicalMatchResultSchema, h3ExplanationReportSchema, h3RadarReportSchema, h3RatingReportSchema, evpReportSchema, matchPublicationStateSchema, participationExplanationReportSchema, playerRadarAxisIds, playerRadarReportSchema, playerRadarWithConfirmedEvidenceSchema, type MatchAnalytics, type MatchArtifact, type MatchData, type ParticipationSidecar } from '@who-ruined/contracts';
 import { buildH3MatchResult } from '@who-ruined/scoring/h3';
 import { evpReportBinding } from '@who-ruined/artifacts';
-import { computeMatchAnalytics } from '@who-ruined/features';
+import { computeMatchAnalytics, playerRoundScope } from '@who-ruined/features';
 import {
   buildActiveParticipationRating,
   buildCanonicalMatchResult,
@@ -57,11 +57,11 @@ function canonical(value: unknown): string {
   return JSON.stringify(value);
 }
 
-function fixture(absentPlayerIndex: number | null = null) {
-  const a = Array.from({ length: 5 }, (_, index) => `player-a-${index + 1}`);
-  const b = Array.from({ length: 5 }, (_, index) => `player-b-${index + 1}`);
+function fixture(absentPlayerIndex: number | null = null, useSteamIds = false) {
+  const a = Array.from({ length: 5 }, (_, index) => useSteamIds ? `7656119800000000${index}` : `player-a-${index + 1}`);
+  const b = Array.from({ length: 5 }, (_, index) => useSteamIds ? `7656119800000001${index}` : `player-b-${index + 1}`);
   const teamA = 'team-a'; const teamB = 'team-b';
-  const identities = [...a.map((id, index) => ({ id, steamId: null, displayName: `Synthetic A${index + 1}`, teamId: teamA })), ...b.map((id, index) => ({ id, steamId: null, displayName: `Synthetic B${index + 1}`, teamId: teamB }))];
+  const identities = [...a.map((id, index) => ({ id, steamId: useSteamIds ? id : null, displayName: `Synthetic A${index + 1}`, teamId: teamA })), ...b.map((id, index) => ({ id, steamId: useSteamIds ? id : null, displayName: `Synthetic B${index + 1}`, teamId: teamB }))];
   const match: MatchData = {
     schemaVersion: '1' as const, matchId: 'synthetic-participation-match', fileSha256: 'a'.repeat(64), map: 'de_synthetic', tickRate: 64,
     teams: [{ id: teamA, playerIds: a, label: 'A' }, { id: teamB, playerIds: b, label: 'B' }], players: identities,
@@ -724,6 +724,55 @@ describe('P7.2-F participation rating API', () => {
     } finally { await app.close(); }
   });
 
+  it('serves canonical M2 and profile measurements with observed values in open rounds', async () => {
+    const data = fixture(null, true);
+    const { match, sidecar } = data;
+    const actor = match.players[0]!;
+    const victim = match.players[5]!;
+    const round = match.rounds[0]!;
+    round.unresolvedEventKinds = ['PLAYER_BLIND'];
+    match.provenance.unreadEventNames = ['player_blind'];
+    match.events = [{
+      id: 'flash', kind: 'PLAYER_BLIND', roundId: round.id, tick: 20,
+      actorId: actor.id, targetId: victim.id, assisterId: null, attrs: { blindDuration: 2 },
+      context: { phase: 'LIVE', actorTeamId: actor.teamId, targetTeamId: victim.teamId, actorSide: 'T', targetSide: 'CT',
+        aliveByTeamId: null, secondsFromFreezeEnd: null, bombState: null, actorEquipmentValue: null, actorMoney: null },
+      source: { rowIndex: 0, eventName: 'player_blind' },
+    }];
+    data.artifact.analytics = computeMatchAnalytics(match, data.analytics.generatedAt, playerRoundScope(sidecar.profiles, []));
+    const storedActor = data.artifact.analytics.players.find(row => row.playerId === actor.id)!;
+    expect(storedActor).toMatchObject({ kastRounds: 0, kastPercent: 0, recovery: { unresolvedKastRoundIds: [round.id] } });
+    // Simulate a result already published with the old denominator.
+    storedActor.kastRounds = null;
+    storedActor.kastPercent = null;
+    const { stored } = mockEvp(data, undefined, true);
+    findUnique.mockResolvedValue({ ...stored, fileSha256: match.fileSha256, createdAt: new Date(data.analytics.generatedAt) });
+    const app = await NestFactory.create(AppModule, { logger: false });
+    app.setGlobalPrefix('api/v1'); app.useGlobalFilters(new SafeExceptionFilter()); await app.init();
+    try {
+      const base = `/api/v1/matches/${match.matchId}`;
+      const m2 = await request(app.getHttpServer()).get(base + '/analytics').expect(200);
+      expect(m2.body).toMatchObject({ factBasis: 'CANONICAL_HISTORY', players: expect.arrayContaining([
+        expect.objectContaining({
+          playerId: actor.id, kastRounds: 0, kastPercent: 0,
+          grenades: expect.objectContaining({ enemiesFlashed: 1, enemyBlindSeconds: 2 }),
+        }),
+      ]) });
+      const response = await request(app.getHttpServer()).get(base + '/measured-stats').expect(200);
+      const measured = matchPublicationStateSchema.parse(response.body);
+      expect(measured.state).toBe('PUBLISHED');
+      if (measured.state !== 'PUBLISHED') throw new Error('Expected published measurements');
+      expect(measured.players.find(row => row.playerId === actor.id)?.measurements).toMatchObject({
+        enemiesFlashed: { status: 'PARTIAL', numerator: 1, observedRounds: 0 },
+        enemyBlindSeconds: { status: 'PARTIAL', numerator: 2, observedRounds: 0 },
+        kills: { status: 'AVAILABLE', numerator: 0, observedRounds: 1 },
+        kast: { status: 'PARTIAL', numerator: 0, denominator: 1, observedRounds: 0 },
+      });
+      expect(measured.players.find(row => row.playerId === victim.id)?.measurements.enemiesFlashed)
+        .toMatchObject({ status: 'UNAVAILABLE', numerator: null });
+    } finally { await app.close(); }
+  });
+
   it('projects the stable eight-axis radar with exact M2 values, fixed geometry and partial comparison pools', () => {
     const data = fixture();
     makeRadarRoundScopeConsistent(data);
@@ -1190,6 +1239,31 @@ describe('P7.2-F participation rating API', () => {
       await request(app.getHttpServer()).get(`/api/v1/matches/${data.match.matchId}/radar?policy=H2`).expect(422);
       const document = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('test').setVersion('test').build());
       expect(document.paths['/api/v1/matches/{id}/radar']?.get?.responses?.['200']).toBeDefined();
+    } finally { await app.close(); }
+  });
+
+  it('serves adaptive style by scope and shares a canonical read until the result pointer changes', async () => {
+    const data = fixture();
+    const mocked = mockCanonical(data);
+    const app = await NestFactory.create(AppModule, { logger: false });
+    app.setGlobalPrefix('api/v1'); app.useGlobalFilters(new SafeExceptionFilter()); await app.init();
+    const path = `/api/v1/matches/${data.match.matchId}/players/`;
+    const server = request(app.getHttpServer());
+    try {
+      const report = await server.get(path + data.match.players[0]!.id + '/style').expect(200);
+      const style = adaptivePlayerStyleSchema.parse(report.body);
+      expect(style.scope).toBe('MATCH');
+      expect(style.sourceBinding.canonicalVersion).toBe('match-result@1');
+      expect(style.axes).toEqual([]);
+      expect(style.metrics.length).toBeGreaterThan(0);
+      const changed = await server.get(path + data.match.players[5]!.id + '/style?scope=CT').expect(200);
+      expect(adaptivePlayerStyleSchema.parse(changed.body)).toMatchObject({ scope: 'CT', playerId: data.match.players[5]!.id });
+      expect(readFile).toHaveBeenCalledTimes(1);
+      await server.get(path + data.match.players[0]!.id + '/style?scope=bad').expect(422);
+      await server.get(path + 'missing/style').expect(404);
+      findUnique.mockResolvedValue({ ...mocked.stored, resultSha256: 'f'.repeat(64) });
+      await server.get(path + data.match.players[0]!.id + '/style').expect(409);
+      expect(readFile).toHaveBeenCalledTimes(2);
     } finally { await app.close(); }
   });
 

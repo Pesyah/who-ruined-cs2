@@ -105,6 +105,18 @@ describe('synthetic tactical replay events', () => {
     expect(evidence.playerAt(0, 264).hp).toBeNull();
   });
 
+  it('renders only the evidenced target of a recovered flash state', () => {
+    const players = [{ id: 'p1', displayName: 'Player', teamId: 'roster-one' }];
+    const evidence = replayPlayerEvidence(match([
+      event('state', { tick: 265, actorId: null, targetId: 'p1', kind: 'PLAYER_FLASH_STATE', attrs: { blindDuration: 2 },
+        recovery: { version: 'player-state-recovery@1', method: 'ADJACENT_FLASH_TICKS', beforeTick: 264, before: 0, after: 2 } }),
+      event('unbacked', { tick: 400, actorId: null, targetId: 'p1', kind: 'PLAYER_FLASH_STATE', attrs: { blindDuration: 2 } }),
+    ]), replay, players, null);
+    expect(evidence.playerAt(0, 265).blindRatio).toBe(1);
+    expect(evidence.playerAt(0, 329).blindRatio).toBe(.5);
+    expect(evidence.playerAt(0, 401).blindRatio).toBe(0);
+  });
+
   it('keeps each measured trail segment for three replay seconds without bridging floors', () => {
     const flights: ReplayRoundVisuals['flights'] = [{ kind: 'FLASH', points: [
       [260, 512, 512, 10], [264, 520, 512, 12], [268, 530, 512, -3], [272, 540, 512, 8],

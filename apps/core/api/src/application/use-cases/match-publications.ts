@@ -3,7 +3,7 @@ import { matchPublicationStateSchema, type MatchPublicationState, type MatchPubl
 import { ArtifactReaderPort, MatchPublicationsPort, type StoredMatch } from '../ports.js';
 import { StoredMatchAccess } from '../stored-match-access.js';
 import { ApplicationError } from '../application-error.js';
-import { projectMatchMeasurements } from './match-measurements.js';
+import { projectMatchMeasurements } from '@who-ruined/scoring';
 
 @Injectable()
 export class MatchPublications {
@@ -35,12 +35,19 @@ export class MatchPublications {
       throw new ApplicationError('REPORT_CORRUPT', 'Result does not match the uploaded demo.', 409);
     }
     if (canonical.schemaVersion !== 'match-result@2') return excluded;
-    const evp = await this.artifacts.readEvpReport(stored, canonical).catch((error: unknown) => {
-      // EVP keeps its strict endpoint. Its failure cannot invalidate the separately
-      // bound canonical source or turn a missing award into a confirmed zero.
-      if (error instanceof ApplicationError && ['REPORT_NOT_READY', 'REPORT_CORRUPT', 'REPORT_POLICY_MISMATCH'].includes(error.code)) return null;
-      throw error;
+    let players = canonical.statistics?.profilePlayers;
+    if (!players) {
+      const evp = await this.artifacts.readEvpReport(stored, canonical).catch((error: unknown) => {
+        if (error instanceof ApplicationError && ['REPORT_NOT_READY', 'REPORT_CORRUPT', 'REPORT_POLICY_MISMATCH'].includes(error.code)) return null;
+        throw error;
+      });
+      players = projectMatchMeasurements(canonical, stored.createdAt, revision, evp).players;
+    }
+    const { match } = canonical.artifact;
+    return matchPublicationStateSchema.parse({
+      schemaVersion: 'match-publication-state@1', revision, matchId, state: 'PUBLISHED',
+      fileSha256: match.fileSha256, uploadedAt: stored.createdAt.toISOString(), playedAt: null,
+      map: match.map, quality: match.quality, policy: canonical.activeRating.policy, players,
     });
-    return matchPublicationStateSchema.parse(projectMatchMeasurements(canonical, stored.createdAt, revision, evp));
   }
 }

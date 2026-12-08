@@ -26,9 +26,11 @@ This index separates the current system contract from milestone evidence. A docu
 | H3 frontend handoff | [H3 DTOs and fixtures](h3-frontend-handoff.md) | Rating, explanation, EVP, Radar and historical H2 |
 | Experimental EVP | [EVP report](evp.md) | Immutable report, API, bindings, RESCORE and historical backfill |
 | Player radar | [radar projection](player-radar.md) | Eight-axis registry, fixed normalization, match averages and award attribution |
+| Player Style | [measurement projection](player-style.md) | Metric registry, scope and availability rules, CLI and saved-match verification |
 | Persistent player profiles | [service architecture](player-profiles.md), [frontend handoff](player-profiles-frontend-handoff.md) | Lifecycle, read models, cumulative measurements and API |
 | Constraints | [limitations](limitations.md) | Known data, model, runtime and deployment limits |
 | Parser evidence | [compatibility](compatibility.md) | Verified parser capability mapping and external-demo evidence |
+| Primary demo observations | [primary demo evidence](parser-primary-evidence.md) | Purchase, ballistic, defuse, fire and connection evidence stored by Core |
 | Decisions | [decision log](decisions.md) | Current architectural decisions and superseded context |
 | Compatibility surface | [compatibility adapters](compatibility-adapters.md) | Removed internal adapters and deliberately retained public compatibility |
 | Refactoring status | [roadmap](architecture/refactoring-roadmap.md) | P0-P6 implementation status and gates |

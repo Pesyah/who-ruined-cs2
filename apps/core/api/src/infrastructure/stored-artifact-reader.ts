@@ -17,6 +17,7 @@ import {
   parseCanonicalMatchResult,
 } from '@who-ruined/artifacts';
 import { H2_PARTICIPATION_RATING_POLICY } from '@who-ruined/scoring';
+import { playerRoundScope } from '@who-ruined/features';
 import type { ArtifactReaderPort, StoredMatch } from '../application/ports.js';
 import { BoundedGzipError, readBoundedGzipJson } from '../bounded-gzip.js';
 import { readParticipationSidecarForApi } from '../participation-rating.js';
@@ -27,7 +28,10 @@ export class StoredArtifactReader implements ArtifactReaderPort {
   async readMatchArtifact(stored: StoredMatch) {
     if (stored.resultFilePath) {
       const result = await this.readCanonicalResult(stored);
-      return { match: result.artifact.match, analytics: result.artifact.analytics };
+      return { match: result.artifact.match, analytics: result.artifact.analytics,
+        ...(result.schemaVersion === 'match-result@2' && result.artifact.analytics.roundScope !== 'PARTICIPATION' ? {
+          legacyStatisticsScope: playerRoundScope(result.internal.recomputeSeed.profiles, result.internal.recomputeSeed.roundStarts),
+        } : {}) };
     }
     if (!stored.normalizedFilePath) throw new ApplicationError('INCOMPLETE_MATCH', 'Анализ матча ещё не завершён.', 409);
     let decoded: unknown;

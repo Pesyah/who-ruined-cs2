@@ -22,9 +22,9 @@ export class StoredReplayReader implements ReplayReaderPort {
   async readRoundVisuals(index: ReplayIndexArtifact, round: ReplayRoundArtifact): Promise<ReplayRoundVisuals | null> {
     const summary = index.rounds.find(candidate => candidate.id === round.round.id);
     if (!summary) return null;
-    const { matchId, fileSha256 } = index.binding;
+    const { matchId, fileSha256, revision } = index.binding;
     try {
-      const decoded = await readBoundedGzipJson(replayVisualsRelative(matchId, fileSha256, summary.id));
+      const decoded = await readBoundedGzipJson(replayVisualsRelative(matchId, fileSha256, summary.id, revision));
       return parseReplayVisualsArtifact(decoded, summary.sha256, round, index.players.length);
     } catch (error) {
       // A missing or unsafe supplement cannot change the validated positional replay.
@@ -33,17 +33,17 @@ export class StoredReplayReader implements ReplayReaderPort {
     }
   }
 
-  async readIndex(matchId: string, fileSha256: string): Promise<ReplayIndexArtifact | null> {
+  async readIndex(matchId: string, fileSha256: string, revision?: string): Promise<ReplayIndexArtifact | null> {
     let decoded: unknown;
     try {
-      decoded = await readBoundedGzipJson(replayIndexRelative(matchId, fileSha256));
+      decoded = await readBoundedGzipJson(replayIndexRelative(matchId, fileSha256, revision));
     } catch (error) {
       if (error instanceof BoundedGzipError && error.reason === 'MISSING') return null;
       throw new ApplicationError('REPLAY_CORRUPT', 'Индекс 2D-реконструкции недоступен или повреждён.', 409);
     }
 
     try {
-      return parseReplayIndex(decoded, { matchId, fileSha256 });
+      return parseReplayIndex(decoded, { matchId, fileSha256, revision });
     } catch (error) {
       if (error instanceof ArtifactError && error.reason === 'SCHEMA_MISMATCH') {
         throw new ApplicationError('REPLAY_CORRUPT', 'Индекс 2D-реконструкции не соответствует поддерживаемой схеме.', 409);
@@ -64,7 +64,7 @@ export class StoredReplayReader implements ReplayReaderPort {
     let decoded: unknown;
     try {
       decoded = await readBoundedGzipJson(
-        replayRoundRelative(index.binding.matchId, index.binding.fileSha256, roundId),
+        replayRoundRelative(index.binding.matchId, index.binding.fileSha256, roundId, index.binding.revision),
         summary.sha256,
       );
     } catch {
@@ -75,6 +75,7 @@ export class StoredReplayReader implements ReplayReaderPort {
       return parseReplayRound(decoded, {
         matchId: index.binding.matchId,
         fileSha256: index.binding.fileSha256,
+        revision: index.binding.revision,
         roundId,
         sampleCount: summary.sampleCount,
         eventCount: summary.eventCount,

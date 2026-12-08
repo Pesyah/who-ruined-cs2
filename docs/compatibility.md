@@ -4,6 +4,8 @@
 
 ## Current parser
 
+See [demo parser recovery](parser-recovery.md) for the current GOTV recovery rules, real corpus evidence and the procedure for reprocessing stored demos.
+
 `@laihoe/demoparser2@0.42.3` successfully reads the primary snapshot,
 participation supplement and replay ticks for two `de_vertigo` demos from CS2
 build 14200. The worker's in-memory pipeline validated 16 and 17 rounds and

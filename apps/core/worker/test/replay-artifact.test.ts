@@ -13,6 +13,7 @@ import {
   replayIndexRelative,
   replayRootRelative,
   replayRoundRelative,
+  verifyReplayIndexFingerprint,
 } from '../src/replay-artifact.js';
 import { resolveWorkerRuntimeConfig } from '../src/runtime-config.js';
 
@@ -51,6 +52,24 @@ function fixture(): { match: MatchData; snapshot: ParsedReplaySnapshot } {
 }
 
 describe('synthetic replay artifact', () => {
+  it('keeps the previous immutable replay readable while publishing a distinct revision', async () => {
+    const { match, snapshot } = fixture();
+    const dataRoot = await mkdtemp(path.join(os.tmpdir(), 'wrc-replay-revision-'));
+    roots.push(dataRoot);
+    const config = resolveWorkerRuntimeConfig({});
+    const persist = () => persistReplayArtifacts({ dataRoot, match, snapshot, config, assertOwned: async () => undefined });
+    const legacy = await persist();
+    const revision = 'f'.repeat(64);
+    match.unifiedRecovery = { version: 'unified-recovery@1', replayRevision: revision };
+    const rebuilt = await persist();
+    const store = new FileArtifactStore(dataRoot, {
+      compressedBytes: config.maxResultCompressedBytes, decompressedBytes: config.maxResultJsonBytes, jsonDepth: config.maxResultJsonDepth,
+    });
+    expect(verifyReplayIndexFingerprint(rebuilt)).toBe(true);
+    await expect(store.readGzipJson(replayIndexRelative(match.matchId, match.fileSha256))).resolves.toEqual(legacy);
+    await expect(store.readGzipJson(replayIndexRelative(match.matchId, match.fileSha256, revision))).resolves.toEqual(rebuilt);
+  });
+
   it('publishes replay rounds and the index readable with the same limits', async () => {
     const { match, snapshot } = fixture();
     const dataRoot = await mkdtemp(path.join(os.tmpdir(), 'wrc-replay-readable-'));
@@ -91,6 +110,18 @@ describe('synthetic replay artifact', () => {
     const afterDeath = round?.frames.find((frame) => frame.tick >= match.rounds[0]!.freezeEndTick! + 32);
     expect(afterDeath?.states[5]?.[6]).toBe(false);
     expect(match.players[0]!.teamId).not.toBe(match.players[5]!.teamId);
+  });
+
+  it('keeps a native post-round death visible while the replay timeline is still in that round', () => {
+    const { match, snapshot } = fixture();
+    const death = match.events[0]!;
+    const tick = match.rounds[0]!.endTick - 1;
+    const post = { ...death, id: 'bomb-casualty', kind: 'PLAYER_DEATH_NONLIVE', tick, actorId: null,
+      context: { ...death.context!, phase: 'POST_ROUND' as const } };
+    match.events.push(post, { ...post, id: 'after-timeline', tick: tick + 2 });
+    expect(buildReplayRoundArtifacts(match, snapshot)[0]?.events.map(event => event.id)).toEqual([
+      death.id, post.id,
+    ]);
   });
 
   it('publishes a bounded visual supplement bound to the original round checksum', async () => {

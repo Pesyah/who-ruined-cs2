@@ -69,21 +69,25 @@ export function parseDemoReplaySnapshot(
     ticks.add(round.endTick);
     if (round.freezeEndTick !== null) ticks.add(round.freezeEndTick);
   }
-  if (ticks.size > 20_000) throw new Error('REPLAY_SAMPLE_LIMIT');
-  const wantedTicks = [...ticks].sort((a, b) => a - b);
+  const wantedTicks = ticks.size <= 20_000 ? [...ticks].sort((a, b) => a - b) : [];
   const positionFields = ['X', 'Y', 'Z', 'yaw', 'pitch', 'steamid', 'is_alive'];
-  let rows: UnknownRow[];
-  try {
-    rows = toRows(parser.parseTicks(path, [...positionFields, 'health', 'inventory', 'active_weapon_name'], wantedTicks));
-  } catch {
-    rows = toRows(parser.parseTicks(path, positionFields, wantedTicks));
-  }
+  let rows: UnknownRow[] = [];
+  let positioningError: { cause: unknown } | undefined;
+  if (wantedTicks.length) {
+    try {
+      rows = toRows(parser.parseTicks(path, [...positionFields, 'health', 'inventory', 'active_weapon_name'], wantedTicks));
+    } catch {
+      try { rows = toRows(parser.parseTicks(path, positionFields, wantedTicks)); }
+      catch (error) { positioningError = { cause: error }; }
+    }
+  } else positioningError = { cause: new Error('REPLAY_SAMPLE_LIMIT') };
   let grenades: ParsedReplaySnapshot['grenades'];
   try {
-    grenades = readReplayGrenades(path, parser, request.tickRate);
+    grenades = readReplayGrenades(path, parser, request.tickRate, request.rounds);
   } catch {
     // Optional grenade decoding must not discard the base positional replay.
   }
+  if (positioningError && !grenades?.smokeRoundResets?.length && !grenades?.projectileOwners?.length) throw positioningError.cause;
   return validateParsedReplaySnapshot({
     schemaVersion: 'parser-replay-snapshot@1',
     tickRate: request.tickRate,

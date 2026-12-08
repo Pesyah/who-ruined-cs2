@@ -13,6 +13,7 @@ import { ArtifactError } from './errors.js';
 export interface ReplayBinding {
   matchId: string;
   fileSha256: string;
+  revision?: string | undefined;
 }
 
 export interface ReplayRoundExpectation extends ReplayBinding {
@@ -25,16 +26,21 @@ export function replayRootRelative(matchId: string, fileSha256: string): string 
   return 'replays/' + matchId + '/' + fileSha256;
 }
 
-export function replayIndexRelative(matchId: string, fileSha256: string): string {
-  return replayRootRelative(matchId, fileSha256) + '/index.m4.7-replay@1.json.gz';
+function replayVersionRoot(matchId: string, fileSha256: string, revision?: string): string {
+  if (revision !== undefined && !/^[a-f0-9]{64}$/u.test(revision)) throw new ArtifactError('BINDING_MISMATCH');
+  return replayRootRelative(matchId, fileSha256) + (revision ? '/revisions/' + revision : '');
 }
 
-export function replayRoundRelative(matchId: string, fileSha256: string, roundId: string): string {
-  return replayRootRelative(matchId, fileSha256) + '/rounds/' + roundId + '.m4.7-replay-round@1.json.gz';
+export function replayIndexRelative(matchId: string, fileSha256: string, revision?: string): string {
+  return replayVersionRoot(matchId, fileSha256, revision) + '/index.m4.7-replay@1.json.gz';
 }
 
-export function replayVisualsRelative(matchId: string, fileSha256: string, roundId: string): string {
-  return replayRootRelative(matchId, fileSha256) + '/rounds/' + roundId + '.replay-visuals@1.json.gz';
+export function replayRoundRelative(matchId: string, fileSha256: string, roundId: string, revision?: string): string {
+  return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.m4.7-replay-round@1.json.gz';
+}
+
+export function replayVisualsRelative(matchId: string, fileSha256: string, roundId: string, revision?: string): string {
+  return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.replay-visuals@1.json.gz';
 }
 
 export function createReplayVisualsArtifact(baseRoundSha256: string, visuals: ReplayRoundVisuals) {
@@ -79,6 +85,7 @@ function assertReplayBinding(value: { binding: ReplayBinding }, expected: Replay
   if (
     value.binding.matchId !== expected.matchId
     || value.binding.fileSha256 !== expected.fileSha256
+    || value.binding.revision !== expected.revision
   ) {
     throw new ArtifactError('BINDING_MISMATCH');
   }

@@ -6,3 +6,5 @@ services:
   worker:
     environment:
       ENABLE_EXPERIMENTAL_PARTICIPATION_RATING: "1"
+      RETAIN_SOURCE_DEMO: "true"
+      ENABLE_DEV_REPARSE: "true"

@@ -57,13 +57,16 @@ function sampleTicks(round: ReplayRoundArtifact['round'], tickRate: number, samp
   return [...ticks].sort((a, b) => a - b);
 }
 
-function roundEvents(match: MatchData, roundId: string): ReplayRoundArtifact['events'] {
+function roundEvents(match: MatchData, round: MatchData['rounds'][number]): ReplayRoundArtifact['events'] {
   return match.events.flatMap((event) => {
-    if (event.roundId !== roundId) return [];
-    const kind = event.kind === 'PLAYER_DEATH' ? 'KILL'
+    if (event.roundId !== round.id) return [];
+    const recordedPostRoundDeath = event.kind === 'PLAYER_DEATH_NONLIVE' && event.context?.phase === 'POST_ROUND'
+      && event.source.eventName === 'player_death' && event.tick <= round.endTick;
+    const kind = event.kind === 'PLAYER_DEATH' || recordedPostRoundDeath ? 'KILL'
       : event.kind === 'BOMB_PLANTED' ? 'BOMB_PLANTED'
         : event.kind === 'BOMB_DEFUSED' ? 'BOMB_DEFUSED' : null;
-    return kind ? [{ id: event.id, kind, tick: event.tick, actorId: event.actorId, targetId: event.targetId, assisterId: event.assisterId }] : [];
+    return kind ? [{ id: event.id, kind, tick: event.tick, actorId: event.actorId, targetId: event.targetId,
+      assisterId: event.assisterId, ...(kind === 'KILL' && event.combatContext ? { combatContext: event.combatContext } : {}) }] : [];
   });
 }
 
@@ -114,13 +117,14 @@ function buildReplayRoundArtifact(
   const coverage = frames.every((frame) => frame.states.length === match.players.length && frame.states.every((state) => state[1] !== null && state[2] !== null && state[3] !== null)) ? 'COMPLETE' : 'PARTIAL';
   return replayRoundArtifactSchema.parse({
     schemaVersion: 'm4.7-replay-round@1',
-    binding: { matchId: match.matchId, fileSha256: match.fileSha256, parserVersion: PARSER_LIBRARY_VERSION, normalizerVersion: NORMALIZER_VERSION },
+    binding: { matchId: match.matchId, fileSha256: match.fileSha256, parserVersion: PARSER_LIBRARY_VERSION, normalizerVersion: NORMALIZER_VERSION,
+      ...(match.unifiedRecovery?.replayRevision ? { revision: match.unifiedRecovery.replayRevision } : {}) },
     round: { id: round.id, ordinal: round.ordinal, startTick: round.startTick, freezeEndTick: round.freezeEndTick, endTick: round.endTick },
     tickRate: snapshot.tickRate,
     sampleRateHz: snapshot.sampleRateHz,
     coverage,
     frames,
-    events: roundEvents(match, round.id),
+    events: roundEvents(match, round),
     warnings: [...warnings]
   });
 }
@@ -138,6 +142,7 @@ function buildRoundVisuals(
   base: ReplayRoundArtifact,
   context: ReplayBuildContext,
   snapshot: ParsedReplaySnapshot,
+  estimated: readonly ReplayRoundVisuals['effects'][number][],
 ): ReplayRoundVisuals {
   const loadouts: ReplayRoundVisuals['loadouts'] = [];
   const round = base.round;
@@ -171,6 +176,9 @@ function buildRoundVisuals(
     if (!fits(effect.start[0])) return [];
     return [{ ...effect, endTick: Math.min(effect.endTick, round.endTick) }];
   }).filter(effect => effect.start[0] < effect.endTick);
+  for (const effect of estimated) {
+    if (!effects.some(other => other.kind === effect.kind && other.start.every((value, i) => value === effect.start[i]))) effects.push(effect);
+  }
   return { loadouts, flights, effects };
 }
 
@@ -189,21 +197,45 @@ export async function prepareReplayVisuals(
   readRound: (round: ReplayIndexArtifact['rounds'][number]) => Promise<ReplayRoundArtifact | null>,
   publish: (relativePath: string, bytes: Buffer) => Promise<void>,
   existingBytes = 0,
+  estimations?: MatchData,
+  observe?: (index: ReplayIndexArtifact, round: ReplayRoundArtifact, visuals: ReplayRoundVisuals) => void,
 ): Promise<number> {
   if (index.tickRate !== snapshot.tickRate || index.sampleRateHz !== snapshot.sampleRateHz) throw new Error('REPLAY_SAMPLING_MISMATCH');
   const context = replayBuildContext(index.players, snapshot);
   const roundLimits = replayRoundLimits(config);
   let remainingBytes = Math.max(0, config.maxReplayTotalCompressedBytes - index.totalCompressedBytes - existingBytes);
   let published = 0;
+  const estimatedByRound = new Map<string, ReplayRoundVisuals['effects']>();
+  const byId = new Map(estimations?.events.map(event => [event.id, event]));
+  for (const event of estimations?.events ?? []) {
+    const estimate = event.grenadeLifetimeEstimate;
+    const reset = event.linkedRecovery?.method === 'SMOKE_END_AT_ROUND_RESET'
+      || event.linkedRecovery?.method === 'SMOKE_END_FROM_RESET_PATTERN' ? event.linkedRecovery : undefined;
+    const rules = event.linkedRecovery?.method === 'GRENADE_END_FROM_RULES' ? event.linkedRecovery : undefined;
+    const counterpartId = estimate?.counterpartEventId ?? reset?.detonationEventId ?? rules?.startEventId;
+    if (!counterpartId) continue;
+    const counterpart = byId.get(counterpartId);
+    if (!counterpart) continue;
+    const start = estimate?.boundary === 'START' ? event : counterpart;
+    const end = estimate?.boundary === 'START' ? counterpart : event;
+    const { x, y, z } = start.attrs;
+    if (typeof x !== 'number' || typeof y !== 'number' || typeof z !== 'number') continue;
+    const kind = start.kind === 'SMOKE_DETONATE' ? 'SMOKE' : start.kind === 'INFERNO_START' ? 'FIRE' : 'DECOY';
+    const rows = estimatedByRound.get(event.roundId) ?? [];
+    rows.push({ kind, start: [start.tick, x, y, z], endTick: end.tick });
+    estimatedByRound.set(event.roundId, rows);
+  }
   for (const round of index.rounds) {
-    if (remainingBytes === 0) break;
+    if (remainingBytes === 0 && !observe) break;
     const base = await readRound(round);
     if (!base) continue;
     if (base.tickRate !== index.tickRate || base.sampleRateHz !== index.sampleRateHz
       || base.round.startTick !== round.startTick || base.round.freezeEndTick !== round.freezeEndTick || base.round.endTick !== round.endTick) {
       throw new Error('REPLAY_ROUND_INDEX_MISMATCH');
     }
-    const visuals = buildRoundVisuals(base, context, snapshot);
+    const visuals = buildRoundVisuals(base, context, snapshot, estimatedByRound.get(round.id) ?? []);
+    observe?.(index, base, visuals);
+    if (remainingBytes === 0) continue;
     if (visuals.loadouts.length + visuals.flights.length + visuals.effects.length === 0) continue;
     if (visuals.loadouts.length > 100_000 || visuals.flights.length > 512 || visuals.effects.length > 512) continue;
     const payload = createReplayVisualsArtifact(round.sha256, visuals);
@@ -215,7 +247,7 @@ export async function prepareReplayVisuals(
       if (error instanceof ArtifactError && ['COMPRESSED_LIMIT', 'DECOMPRESSED_LIMIT'].includes(error.reason)) continue;
       throw error;
     }
-    await publish(replayVisualsRelative(index.binding.matchId, index.binding.fileSha256, round.id), bytes);
+    await publish(replayVisualsRelative(index.binding.matchId, index.binding.fileSha256, round.id, index.binding.revision), bytes);
     remainingBytes -= bytes.byteLength;
     published += 1;
   }
@@ -228,10 +260,12 @@ export async function persistReplayArtifacts(options: {
   snapshot: ParsedReplaySnapshot;
   config: WorkerRuntimeConfig;
   assertOwned: () => Promise<void>;
+  observe?: (index: ReplayIndexArtifact, round: ReplayRoundArtifact, visuals: ReplayRoundVisuals) => void;
 }): Promise<ReplayIndexArtifact> {
   const context = replayBuildContext(options.match.players, options.snapshot);
   const summaries: ReplayIndexArtifact['rounds'] = [];
   const roundLimits = replayRoundLimits(options.config);
+  const revision = options.match.unifiedRecovery?.replayRevision;
   const store = new FileArtifactStore(options.dataRoot, roundLimits);
   let totalCompressedBytes = 0;
   for (const round of options.match.rounds) {
@@ -251,7 +285,7 @@ export async function persistReplayArtifacts(options: {
     totalCompressedBytes += bytes.byteLength;
     if (totalCompressedBytes > options.config.maxReplayTotalCompressedBytes) throw new Error('REPLAY_ARTIFACT_TOO_LARGE');
     await options.assertOwned();
-    await publishImmutableBytes(options.dataRoot, resolveDataPath(options.dataRoot, replayRoundRelative(options.match.matchId, options.match.fileSha256, artifact.round.id)), bytes, options.assertOwned);
+    await publishImmutableBytes(options.dataRoot, resolveDataPath(options.dataRoot, replayRoundRelative(options.match.matchId, options.match.fileSha256, artifact.round.id, revision)), bytes, options.assertOwned);
     summaries.push({
       ...artifact.round,
       sampleCount: artifact.frames.length,
@@ -263,7 +297,8 @@ export async function persistReplayArtifacts(options: {
   }
   const withoutFingerprint: Omit<ReplayIndexArtifact, 'fingerprint'> = {
     schemaVersion: 'm4.7-replay-index@1',
-    binding: { matchId: options.match.matchId, fileSha256: options.match.fileSha256, parserVersion: PARSER_LIBRARY_VERSION, normalizerVersion: NORMALIZER_VERSION },
+    binding: { matchId: options.match.matchId, fileSha256: options.match.fileSha256, parserVersion: PARSER_LIBRARY_VERSION, normalizerVersion: NORMALIZER_VERSION,
+      ...(revision ? { revision } : {}) },
     map: options.match.map,
     tickRate: options.snapshot.tickRate,
     sampleRateHz: options.snapshot.sampleRateHz,
@@ -282,14 +317,15 @@ export async function persistReplayArtifacts(options: {
     jsonDepth: options.config.maxResultJsonDepth,
   });
   await options.assertOwned();
-  await publishImmutableBytes(options.dataRoot, resolveDataPath(options.dataRoot, replayIndexRelative(options.match.matchId, options.match.fileSha256)), bytes, options.assertOwned);
+  await publishImmutableBytes(options.dataRoot, resolveDataPath(options.dataRoot, replayIndexRelative(options.match.matchId, options.match.fileSha256, revision)), bytes, options.assertOwned);
   try {
     await prepareReplayVisuals(index, options.snapshot, options.config, round => readIndexedReplayRound(store, index, round),
       async (relative, visualBytes) => {
         await options.assertOwned();
         await store.publishImmutable(relative, visualBytes, options.assertOwned);
-      });
+      }, 0, options.match, options.observe);
   } catch (error) {
+    if (revision) throw error;
     console.warn(JSON.stringify({
       level: 'warn', event: 'replay_visuals_unavailable', matchId: options.match.matchId,
       code: error instanceof ArtifactError ? error.reason : 'REPLAY_VISUALS_UNAVAILABLE',
@@ -301,9 +337,9 @@ export async function persistReplayArtifacts(options: {
 export async function readIndexedReplayRound(
   store: FileArtifactStore, index: ReplayIndexArtifact, round: ReplayIndexArtifact['rounds'][number],
 ): Promise<ReplayRoundArtifact> {
-  const { matchId, fileSha256 } = index.binding;
-  const decoded = await store.readGzipJson(replayRoundRelative(matchId, fileSha256, round.id), round.sha256);
-  return parseReplayRound(decoded, { matchId, fileSha256, roundId: round.id, sampleCount: round.sampleCount, eventCount: round.eventCount });
+  const { matchId, fileSha256, revision } = index.binding;
+  const decoded = await store.readGzipJson(replayRoundRelative(matchId, fileSha256, round.id, revision), round.sha256);
+  return parseReplayRound(decoded, { matchId, fileSha256, revision, roundId: round.id, sampleCount: round.sampleCount, eventCount: round.eventCount });
 }
 
 export { replayIndexRelative, replayRootRelative, replayRoundRelative, verifyReplayIndexFingerprint };

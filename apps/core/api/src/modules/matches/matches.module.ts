@@ -19,6 +19,7 @@ import { MatchQueries } from '../../application/use-cases/match-queries.js';
 import { MatchPublications } from '../../application/use-cases/match-publications.js';
 import { ReplayQueries } from '../../application/use-cases/replay-queries.js';
 import { ReportQueries } from '../../application/use-cases/report-queries.js';
+import { PlayerStyleQueries } from '../../application/use-cases/player-style-queries.js';
 import { RescoreMatch } from '../../application/use-cases/rescore-match.js';
 import { LocalArtifactDeletion } from '../../infrastructure/local-artifact-deletion.js';
 import { LocalDemoFiles } from '../../infrastructure/local-demo-files.js';
@@ -64,6 +65,7 @@ import { MatchPublicationsController } from './match-publications.controller.js'
     MatchQueries,
     MatchPublications,
     ReportQueries,
+    PlayerStyleQueries,
     ReplayQueries,
     RescoreMatch,
     DeleteMatch,

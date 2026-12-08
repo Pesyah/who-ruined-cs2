@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { idSchema as id } from './internal.js';
 import { teamSchema } from './matches.js';
+import { combatContextSchema } from './primary-demo-evidence.js';
 
 export const replayEventKindSchema = z.enum(['KILL', 'BOMB_PLANTED', 'BOMB_DEFUSED']);
 export type ReplayEventKind = z.infer<typeof replayEventKindSchema>;
@@ -21,7 +22,8 @@ export const replayEventSchema = z.object({
   tick: z.number().int().nonnegative(),
   actorId: id.nullable(),
   targetId: id.nullable(),
-  assisterId: id.nullable()
+  assisterId: id.nullable(),
+  combatContext: combatContextSchema.optional(),
 });
 export const replayMapCalibrationSchema = z.object({
   id: z.string().min(1).max(160),
@@ -65,7 +67,8 @@ const replayBindingSchema = z.object({
   matchId: id,
   fileSha256: z.string().regex(/^[a-f0-9]{64}$/),
   parserVersion: z.string().min(1).max(80),
-  normalizerVersion: z.string().min(1).max(80)
+  normalizerVersion: z.string().min(1).max(80),
+  revision: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 export const replayRoundArtifactSchema = z.object({
   schemaVersion: z.literal('m4.7-replay-round@1'),
@@ -106,7 +109,9 @@ export const replayRoundVisualsSchema = z.object({
     kind: z.enum(['SMOKE', 'FIRE', 'DECOY']),
     start: visualPointSchema,
     endTick: visualTickSchema,
-  })).max(512),
+    recovery: z.object({ version: z.literal('grenade-lifetime-recovery@1'), source: z.literal('REUSED_ENTITY_ENDPOINT'),
+      entityId: z.number().int().positive(), observedEndTick: visualTickSchema }).strict().optional(),
+  }).refine(effect => !effect.recovery || effect.recovery.observedEndTick >= effect.endTick)).max(512),
 });
 export type ReplayRoundVisuals = z.infer<typeof replayRoundVisualsSchema>;
 

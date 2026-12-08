@@ -48,3 +48,4 @@ export {
   validateSource2HeaderInChild,
   type Source2HeaderStatus,
 } from './source2-header-boundary.js';
+export { withWireDemoEvidence } from './primary-evidence.js';

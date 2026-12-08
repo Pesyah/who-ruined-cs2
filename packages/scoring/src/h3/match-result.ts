@@ -144,8 +144,11 @@ export function buildH3MatchResult(options: CanonicalBuildOptions & H3Evidence):
 
 export function rebuildH3MatchResult(value: H3MatchResult): H3MatchResult {
   const storedEvidence = value.internal.recomputeSeed;
-  return buildH3MatchResult({
+  const rebuilt = buildH3MatchResult({
     artifact: value.artifact, sidecar: sidecarFromStoredSeed(value), productionReports: value.productionReports,
     sourceDemoRetained: value.storage.sourceDemoRetained, roundStarts: storedEvidence.roundStarts, equipment: storedEvidence.equipment,
   });
+  const statistics = value.statistics && stableSha256(rebuilt.activeRating) === stableSha256(value.activeRating)
+    && stableSha256(rebuilt.explanation) === stableSha256(value.explanation) ? value.statistics : undefined;
+  return statistics ? { ...rebuilt, statistics } : rebuilt;
 }

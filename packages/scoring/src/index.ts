@@ -17,6 +17,12 @@ export * from './evp.js';
 export * from './evp-input.js';
 export * from './evp-report.js';
 export * from './player-radar.js';
+export { playerStyleRegistry } from './player-style/registry.js';
+export { preparePlayerStyleProjection, projectPlayerStyle, type PlayerStyleSources } from './player-style/projection.js';
+export { projectMatchMeasurements } from './player-style/profile-measurements.js';
+export { projectCanonicalStatistics } from './player-style/match-statistics.js';
+export { buildAdaptivePlayerStyles, type PlayerStyleBaseline, type PlayerStyleSelectionHints } from './player-style/adaptive-radar.js';
+export { observeReplayWeapons, type PlayerStyleReplayWeapon } from './player-style/replay-weapon.js';
 export * from './presets.js';
 
 type FindingCode = ScoringFinding['code'];

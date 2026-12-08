@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import {
   assertJobLease,
   completeOwnedJob,
@@ -10,7 +11,7 @@ import {
 } from '@who-ruined/database';
 import { type ScoringConfig, type ScoringReport } from '@who-ruined/contracts';
 import { NORMALIZER_VERSION, PARSER_LIBRARY_VERSION } from '@who-ruined/parser-adapter';
-import { scoreMatch, SUCCESSOR_75_25_CONFIG, V1_CONFIG } from '@who-ruined/scoring';
+import { observeReplayWeapons, projectCanonicalStatistics, scoreMatch, SUCCESSOR_75_25_CONFIG, V1_CONFIG, type PlayerStyleReplayWeapon } from '@who-ruined/scoring';
 import { buildH3MatchResult } from '@who-ruined/scoring/h3';
 import { resolveWorkerRuntimeConfig, type WorkerRuntimeConfig } from './runtime-config.js';
 import { publishCanonicalMatchResult } from './match-result-storage.js';
@@ -86,12 +87,17 @@ export async function processJob(
     }
     const rawFilePath = match.rawFilePath;
     if (!rawFilePath) throw new Error('RAW_DEMO_UNAVAILABLE');
+    const replacing = jobType === 'REPARSE';
+    if (replacing && (process.env.ENABLE_DEV_REPARSE !== 'true' || !config.retainSourceDemo || !match.resultFilePath || !match.resultSha256 || match.deletionState)) {
+      throw new Error('REPARSE_REQUIRES_PUBLISHED_DEV_MATCH');
+    }
     const {
       artifact,
       preparedSidecar,
       roundStarts,
       equipment,
       replaySnapshot,
+      statisticsFacts,
     } = await runParsePipeline({
       dataRoot,
       jobId,
@@ -119,25 +125,41 @@ export async function processJob(
     const defaultReport = reports.find((report) => report.scorerVersion === SUCCESSOR_75_25_CONFIG.version);
     if (!defaultReport) throw new Error('SCORING_REPORT_UNAVAILABLE');
     const validated = artifact.match;
+    if (replacing) {
+      if (!replaySnapshot || !validated.unifiedRecovery) throw new Error('REPARSE_REPLAY_UNAVAILABLE');
+      validated.unifiedRecovery.replayRevision = createHash('sha256').update(leaseToken).digest('hex');
+    }
     const terminal = validated.quality === 'VALID' ? 'COMPLETED' : 'PARTIAL';
     const canonical = buildH3MatchResult({
       artifact, sidecar: preparedSidecar, productionReports: reports,
       sourceDemoRetained: config.retainSourceDemo, roundStarts, equipment,
     });
-    const published = await publishCanonicalMatchResult(dataRoot, canonical, assertOwned);
-    const publishedEvp = await publishEvpReport(dataRoot, canonical, assertOwned);
-    await options.hooks?.afterStage?.('RESULT_PUBLISHED');
+    const weapons = new Map<string, NonNullable<ReturnType<PlayerStyleReplayWeapon['get']>>>();
     if (replaySnapshot) {
       try {
-        const replayIndex = await persistReplayArtifacts({ dataRoot, match: validated, snapshot: replaySnapshot, config, assertOwned });
+        const replayIndex = await persistReplayArtifacts({
+          dataRoot, match: validated, snapshot: replaySnapshot, config, assertOwned,
+          observe(index, replay, visuals) {
+            const metadata = { ...index, matchId: index.binding.matchId };
+            for (const [playerId, rounds] of observeReplayWeapons(validated, metadata, { replay, visuals })) {
+              weapons.set(playerId, [...weapons.get(playerId) ?? [], ...rounds]);
+            }
+          },
+        });
         console.info(JSON.stringify({ level: 'info', event: 'replay_published', matchId, rounds: replayIndex.rounds.length, frames: replayIndex.totalFrames, compressedBytes: replayIndex.totalCompressedBytes }));
       } catch (error) {
+        if (replacing) throw error;
         console.warn(JSON.stringify({ level: 'warn', event: 'replay_publish_unavailable', code: error instanceof Error ? error.message : 'REPLAY_PUBLISH_FAILED' }));
       }
     }
+    const publishedEvp = await publishEvpReport(dataRoot, canonical, assertOwned);
+    const statistics = projectCanonicalStatistics(canonical, publishedEvp.report, statisticsFacts, weapons);
+    const published = await publishCanonicalMatchResult(dataRoot, { ...canonical, statistics }, assertOwned);
+    await options.hooks?.afterStage?.('RESULT_PUBLISHED');
     const selectedPolicy = canonical.internal;
     await completeOwnedJob({
       jobId, matchId, leaseToken, terminal,
+      ...(replacing ? { replaceResult: { path: match.resultFilePath!, sha256: match.resultSha256! } } : {}),
       matchData: {
         status: terminal, quality: validated.quality, map: validated.map, normalizedFilePath: null,
         resultFilePath: published.relativePath, resultSchemaVersion: canonical.schemaVersion,
@@ -166,6 +188,10 @@ export async function processJob(
   } catch (error) {
     const message = error instanceof Error ? error.message : 'UNKNOWN_WORKER_ERROR';
     if (message === 'STALE_JOB_OWNER') return;
+    if (message === 'UNSUPPORTED_WINGMAN') {
+      await failOwnedJob(jobId, leaseToken, 'UNSUPPORTED_WINGMAN', 'Wingman (2×2) пока не поддерживается.');
+      return;
+    }
     const timeout = message === 'PARSE_TIMEOUT';
     const corruptStoredReport = jobType === 'RESCORE'
       && (message === 'REPORT_CORRUPT' || message.startsWith('ARTIFACT_'));
@@ -178,8 +204,10 @@ export async function processJob(
       : scoringFailure ? 'Не удалось детерминированно построить scoring-отчёт.' : 'Парсер не смог безопасно обработать демо.';
     const failed = await failOwnedJob(jobId, leaseToken, errorCode, errorMessage);
     if (failed) {
+      const detail = replacingError(jobType, error);
       console.error(JSON.stringify({
         level: 'error', event: 'job_failed', stage: lifecycleState.currentStage, code: errorCode,
+        ...(detail ? { reason: detail } : {}),
       }));
     } else {
       console.warn(JSON.stringify({
@@ -187,4 +215,9 @@ export async function processJob(
       }));
     }
   }
+}
+
+function replacingError(jobType: string, error: unknown): string | undefined {
+  if (jobType !== 'REPARSE' || !(error instanceof Error) || !/^[A-Z][A-Z_0-9]{2,100}$/u.test(error.message)) return;
+  return error.message;
 }

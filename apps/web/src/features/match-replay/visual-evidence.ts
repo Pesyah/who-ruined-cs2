@@ -41,7 +41,9 @@ export function replayPlayerEvidence(match: MatchData | undefined, round: Replay
       add(changes, player, { tick: event.tick, hp });
     }
     const blind = event.attrs.blindDuration;
-    if (event.kind === 'PLAYER_BLIND' && player !== undefined && typeof blind === 'number' && Number.isFinite(blind) && blind > 0) {
+    const blindObserved = event.kind === 'PLAYER_BLIND' || (event.kind === 'PLAYER_FLASH_STATE' && event.recovery?.method === 'ADJACENT_FLASH_TICKS');
+    if (blindObserved && player !== undefined
+      && typeof blind === 'number' && Number.isFinite(blind) && blind > 0) {
       add(flashes, player, { tick: event.tick, end: event.tick + round.tickRate * blind });
     }
     const { inventory } = event.attrs;

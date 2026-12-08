@@ -7,8 +7,10 @@ import {
   type StoredPlayerRadarReport,
   type PlayerRadarWithConfirmedEvidence,
   type ScoringReport,
+  type StateReconstructionReport,
 } from '@who-ruined/contracts';
 import { buildActiveParticipationRating, buildParticipationExplanation, buildPlayerRadar, scoringConfigHash } from '@who-ruined/scoring';
+import { computeMatchAnalytics, storedKastRoundCount } from '@who-ruined/features';
 import { ApplicationError } from '../application-error.js';
 import { resolveScoringConfig } from '../scoring-config.js';
 import {
@@ -28,9 +30,28 @@ export class ReportQueries {
   ) {}
 
   async analytics(id: string): Promise<MatchAnalytics> {
-    const analytics = (await this.storedMatches.load(id)).analytics;
+    const { match, analytics, legacyStatisticsScope } = await this.storedMatches.load(id);
     if (!analytics) throw new ApplicationError('INCOMPLETE_MATCH', 'M2-аналитика для этого артефакта отсутствует; требуется повторный разбор.', 409);
-    return analytics;
+    if (legacyStatisticsScope) return computeMatchAnalytics(match, analytics.generatedAt, legacyStatisticsScope);
+    if (analytics.factBasis !== 'CANONICAL_HISTORY') return analytics;
+    // Older scoped results may have excluded the unresolved rounds from the rate.
+    const players = analytics.players.map(player => {
+      const unresolved = player.recovery?.unresolvedKastRoundIds.length ?? 0;
+      if (unresolved === 0 || player.roundsPlayed === 0) return player;
+      const kastRounds = storedKastRoundCount(player);
+      const kastPercent = kastRounds === null ? null : 100 * kastRounds / player.roundsPlayed;
+      return { ...player, kastRounds, kastPercent };
+    });
+    return { ...analytics, players };
+  }
+
+  async reconstruction(id: string): Promise<StateReconstructionReport> {
+    const match = await this.storedMatches.match(id);
+    if (match.matchId !== id) throw new ApplicationError('REPORT_CORRUPT', 'Stored reconstruction belongs to another match.', 409);
+    return {
+      schemaVersion: 'state-reconstruction-report@1', matchId: id, stateReconstruction: match.stateReconstruction ?? null,
+      ...(match.serverReconciliation ? { serverReconciliation: match.serverReconciliation } : {}),
+    };
   }
 
   async playerAnalytics(id: string, playerId: string) {
@@ -116,6 +137,11 @@ export class ReportQueries {
       ? null
       : await this.artifacts.readEvpReport(databaseMatch, canonical);
     try {
+      const stored = canonical.schemaVersion === 'match-result@2' ? canonical.statistics?.classicRadar : undefined;
+      if (stored?.schemaVersion === 'player-radar@2' && stored.sourceBinding.evpInputDigest === (evp?.binding.inputDigest ?? null)) {
+        const { confirmedEvidence, ...plain } = stored;
+        return includeConfirmed ? { ...plain, confirmedEvidence } : plain;
+      }
       return includeConfirmed ? buildPlayerRadar(canonical, evp, true) : buildPlayerRadar(canonical, evp);
     } catch {
       throw new ApplicationError('REPORT_CORRUPT', 'Сохранённые данные не позволяют достоверно построить радар игрока.', 409, { resource: 'RADAR', reason: 'PROJECTION_FAILED' });

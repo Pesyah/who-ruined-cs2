@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { c2s2PreparedSidecarSchema, type C2S2PreparedProfileDto, type C2S2PreparedSidecar, type MatchData, type MatchEvent, type MatchRound } from '@who-ruined/contracts';
+import { c2s2PreparedSidecarSchema, eventHistoryComplete, observedHurtHealthLoss, type C2S2PreparedProfileDto, type C2S2PreparedSidecar, type MatchData, type MatchEvent, type MatchRound } from '@who-ruined/contracts';
 import {
   decodeParticipationRow,
   NORMALIZER_VERSION,
@@ -20,6 +20,8 @@ import {
 } from '@who-ruined/scoring';
 
 export const C2S2_SIDECAR_SCHEMA_VERSION = 'm3c8-c2s2-prepared-sidecar-1' as const;
+const combatRatingEvents = ['PLAYER_DEATH', 'PLAYER_HURT', 'PLAYER_BLIND'];
+const bombRatingEvents = ['BOMB_PLANTED', 'BOMB_DEFUSED', 'BOMB_EXPLODED'];
 const CONTEXT_TAGS = ['OPENING','TRADE','FAST_TRADE','MULTI_KILL','DISADVANTAGE','ALIVE_LEAD_TAKEN','POSTPLANT','FLASH_ASSIST','FLASH_TEAM_KILL_WINDOW','FLASH_TEAM_DAMAGE_WINDOW','LOW_EQUIP_COMBAT'] as const;
 type ContextTag = typeof CONTEXT_TAGS[number];
 type Relation = 'ENEMY' | 'ALLY' | 'SELF' | 'UNKNOWN';
@@ -67,12 +69,18 @@ function baseBoundaries(snapshot: ParsedDemoSnapshot, rounds: MatchRound[]): Map
         .map((row) => row.tick),
     )];
     const officialEndTicks = [...new Set(officialEndRows.map((row) => row.tick))];
+    const confirmedFinal = snapshot.serverCounterEvidence?.rounds.some(row => row.matchEnded
+      && row.ordinal === round.ordinal && row.beforeTick + 1 === liveStart && row.endTick === round.endTick);
 
     let liveEnd = round.endTick;
     let endSource = 'NORMALIZED_ROUND_END_FALLBACK';
     let endVerified = false;
     let endReason: string | null = 'NO_UNIQUE_RAW_ROUND_END';
-    if (roundEndTicks.length === 1) {
+    if (round.recovery?.liveEnd) {
+      endSource = round.recovery.liveEnd.source;
+      endVerified = true;
+      endReason = null;
+    } else if (roundEndTicks.length === 1) {
       liveEnd = roundEndTicks[0]!;
       endSource = 'RAW_ROUND_END';
       endVerified = true;
@@ -80,6 +88,10 @@ function baseBoundaries(snapshot: ParsedDemoSnapshot, rounds: MatchRound[]): Map
     } else if (!roundEndTicks.length && officialEndTicks.length === 1) {
       liveEnd = officialEndTicks[0]!;
       endSource = 'RAW_ROUND_OFFICIALLY_ENDED';
+      endVerified = true;
+      endReason = null;
+    } else if (!roundEndTicks.length && !officialEndTicks.length && confirmedFinal && round.isValid) {
+      endSource = 'SERVER_MATCH_COMPLETION';
       endVerified = true;
       endReason = null;
     } else if (roundEndTicks.length > 1) {
@@ -91,12 +103,13 @@ function baseBoundaries(snapshot: ParsedDemoSnapshot, rounds: MatchRound[]): Map
       endReason = 'MULTIPLE_RAW_OFFICIAL_END_CANDIDATES';
     }
 
-    const startVerified = freezeEndTicks.length === 1;
+    const startVerified = freezeEndTicks.length === 1 || round.recovery?.freezeEnd !== undefined;
     return [round.id, {
       liveStart,
       liveEnd,
       baseLiveEnd: liveEnd,
-      startSource: startVerified ? 'RAW_ROUND_FREEZE_END' : 'NORMALIZED_FREEZE_END_FALLBACK',
+      startSource: round.recovery?.freezeEnd?.source
+        ?? (startVerified ? 'RAW_ROUND_FREEZE_END' : 'NORMALIZED_FREEZE_END_FALLBACK'),
       endSource,
       complete: startVerified && endVerified,
       startVerified,
@@ -328,12 +341,15 @@ function trajectories(
   snapshot: ParsedDemoSnapshot,
   match: MatchData,
   lifecycleRows: UnknownRow[],
+  unread: ParsedParticipationSupplement['unread'],
   allowIncompleteRoster = false,
 ): Trajectory[] {
   const rounds = match.rounds.filter((round) => round.isValid);
   const teamIds = match.teams.map((team) => team.id);
   const teamByPlayer = new Map(match.players.map((player) => [player.id, player.teamId]));
   const roster = new Set(match.players.map((player) => player.id));
+  const scenario = scenarioFor(snapshot, match.map);
+  const requiredHistory = combatRatingEvents.concat(scenario === 'BOMB' ? bombRatingEvents : scenario === 'HOSTAGE' ? ['HOSTAGE_RESCUED'] : []);
   const baseBoundaryByRound = baseBoundaries(snapshot, rounds);
   const deaths = unique(match.events.filter((event) => (
     event.kind === 'PLAYER_DEATH' && event.context?.phase === 'LIVE'
@@ -444,6 +460,10 @@ function trajectories(
       ['player_spawn', 'player_team'].includes(event.name) && start.complete
     ));
     const reasons: string[] = [];
+    if (requiredHistory.some(kind => !eventHistoryComplete(round, kind))
+      || (!allowIncompleteRoster && (unread?.preparedLifecycle || unread?.hostage && scenario === 'HOSTAGE'))) {
+      reasons.push('REQUIRED_EVENT_STREAM_UNREAD');
+    }
     if (!boundary.complete) reasons.push(boundary.reason ?? 'BOUNDARY_INCOMPLETE');
     if (!start.complete && start.reason) reasons.push(start.reason);
     if (!state.reliable) reasons.push(...state.errors);
@@ -487,13 +507,14 @@ function hpLedger(hurts: MatchEvent[]) {
     .sort((left, right) => left.tick - right.tick || rowOrder(left) - rowOrder(right));
 
   for (const hurt of orderedHurts) {
-    const rawDamage = hurt.attrs.rawHealthDamage;
     const healthAfter = hurt.attrs.healthAfter;
+    const recovered = observedHurtHealthLoss(hurt);
+    const damage = recovered ?? hurt.attrs.rawHealthDamage;
     if (
       !hurt.targetId
-      || !finite(rawDamage)
+      || !finite(damage)
+      || damage < 0
       || !finite(healthAfter)
-      || rawDamage < 0
       || healthAfter < 0
     ) {
       invalid.push(hurt.id);
@@ -502,7 +523,7 @@ function hpLedger(hurts: MatchEvent[]) {
 
     const healthKey = `${hurt.roundId}|${hurt.targetId}`;
     const healthBefore = remainingHealth.get(healthKey) ?? DEFAULT_PLAYER_HEALTH;
-    values.set(hurt.id, Math.max(0, Math.min(rawDamage, healthBefore)));
+    values.set(hurt.id, recovered ?? Math.max(0, Math.min(damage, healthBefore)));
     remainingHealth.set(healthKey, Math.max(0, healthAfter));
   }
   return { values, invalid };
@@ -836,6 +857,7 @@ export function buildPreparedParticipationInput(snapshot:ParsedDemoSnapshot,matc
     snapshot,
     match,
     [...snapshot.events, ...lifecycleRows],
+    supplement.unread,
     options?.allowIncompleteRoster === true,
   );
   const built = buildProfiles(snapshot, match, paths, hostageRows);

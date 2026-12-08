@@ -150,14 +150,14 @@ describe('H2-E1 synthetic trade characterization', () => {
     expect(observedTrades(late)).toMatchObject({ m2EventIds: [], h2AnchorIds: [] });
   });
 
-  it('documents the same-tick row-order difference between M2 and H2', () => {
+  it('does not interpret same-tick source order as a trade in either model', () => {
     const base = makeTradeFixture([]);
     const fixture = makeTradeFixture([
       { id: 'original', tick: 1_200, actorId: base.players.a1, targetId: base.players.b1, rowIndex: 10 },
       { id: 'revenge', tick: 1_200, actorId: base.players.b2, targetId: base.players.a1, rowIndex: 11 },
     ]);
     expect(observedTrades(fixture)).toMatchObject({
-      m2EventIds: ['revenge'],
+      m2EventIds: [],
       h2AnchorIds: [],
     });
   });
@@ -188,7 +188,7 @@ describe('H2-E1 synthetic trade characterization', () => {
     });
   });
 
-  it('keeps independent reciprocal links and documents different duplicate handling', () => {
+  it('withholds M2 trades when evidence IDs are ambiguous and leaves historical H2 tags unchanged', () => {
     const base = makeTradeFixture([]);
     const fixture = makeTradeFixture([
       { id: 'original-a', tick: 1_200, actorId: base.players.a1, targetId: base.players.b1, rowIndex: 0 },
@@ -197,7 +197,7 @@ describe('H2-E1 synthetic trade characterization', () => {
       { id: 'revenge-a', tick: 1_240, actorId: base.players.a2, targetId: base.players.b2, rowIndex: 2 },
     ]);
     expect(observedTrades(fixture)).toMatchObject({
-      m2EventIds: ['revenge-a', 'revenge-b', 'revenge-b'],
+      m2EventIds: [],
       h2AnchorIds: ['revenge-a', 'revenge-b'],
     });
   });

@@ -60,6 +60,22 @@ function assertH3Integrity(result: H3MatchResult): void {
     || new Set(roundStarts.map((row) => row.roundId)).size !== roundStarts.length
     || roundStarts.some((row) => !rounds.has(row.roundId) || row.players.some((player) => !roster.has(player.playerId)))
     || equipment.some((row) => row.matchId !== match.matchId || roster.get(row.playerId) !== row.teamId || !rounds.has(row.roundId)));
+  if (result.statistics) {
+    const { style, profilePlayers, classicRadar } = result.statistics;
+    for (const report of Object.values(style)) {
+      fails(report.matchId !== match.matchId || report.sourceBinding.fileSha256 !== match.fileSha256
+        || report.sourceBinding.canonicalVersion !== result.schemaVersion || report.sourceBinding.analyticsVersion !== artifact.analytics.schemaVersion
+        || report.players.length !== roster.size || report.players.some(player => roster.get(player.playerId) !== player.teamId
+          || player.measurements.some(row => row.evidence.roundIds.some(id => !rounds.has(id))
+            || row.coverage.roundIds?.some(id => !rounds.has(id)))));
+    }
+    const steamByPlayer = new Map(match.players.map(player => [player.id, player.steamId]));
+    fails(new Set(profilePlayers.map(player => player.playerId)).size !== profilePlayers.length
+      || profilePlayers.some(player => roster.get(player.playerId) !== player.teamId || steamByPlayer.get(player.playerId) !== player.steamId));
+    if (classicRadar) fails(classicRadar.schemaVersion !== 'player-radar@2' || classicRadar.matchId !== match.matchId
+      || classicRadar.sourceBinding.matchFileSha256 !== match.fileSha256 || classicRadar.players.length !== roster.size
+      || classicRadar.players.some(player => roster.get(player.playerId) !== player.teamId));
+  }
   const ranked = new Set(activeRating.players.filter((p) => p.rating !== null).map((p) => p.playerId));
   const { mvp, whoRuined } = activeRating.awards;
   fails([mvp.playerId, whoRuined.playerId].some((id) => id !== null && !ranked.has(id)));

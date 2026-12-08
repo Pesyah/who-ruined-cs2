@@ -8,7 +8,7 @@ export const ACTIVE_JOB_STAGES = [
 
 export type ActiveJobStage = typeof ACTIVE_JOB_STAGES[number];
 
-export const JOB_TYPES = ['PARSE', 'RESCORE'] as const;
+export const JOB_TYPES = ['PARSE', 'RESCORE', 'REPARSE'] as const;
 export type JobType = typeof JOB_TYPES[number];
 
 export function isJobType(value: unknown): value is JobType {
@@ -18,6 +18,7 @@ export function isJobType(value: unknown): value is JobType {
 export function initialJobStageFor(type: JobType): 'PARSING' | 'SCORING' {
   switch (type) {
     case 'PARSE':
+    case 'REPARSE':
       return 'PARSING';
     case 'RESCORE':
       return 'SCORING';

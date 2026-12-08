@@ -123,6 +123,7 @@ export abstract class MatchCommandPort {
 export interface StoredMatchArtifact {
   match: MatchData;
   analytics: MatchAnalytics | null;
+  legacyStatisticsScope?: import('@who-ruined/features').PlayerRoundScope;
 }
 
 export abstract class ArtifactReaderPort {
@@ -134,7 +135,7 @@ export abstract class ArtifactReaderPort {
 }
 
 export abstract class ReplayReaderPort {
-  abstract readIndex(matchId: string, fileSha256: string): Promise<ReplayIndexArtifact | null>;
+  abstract readIndex(matchId: string, fileSha256: string, revision?: string): Promise<ReplayIndexArtifact | null>;
   abstract readRound(index: ReplayIndexArtifact, roundId: string): Promise<ReplayRoundArtifact>;
   abstract readRoundVisuals(index: ReplayIndexArtifact, round: ReplayRoundArtifact): Promise<ReplayRoundVisuals | null>;
 }

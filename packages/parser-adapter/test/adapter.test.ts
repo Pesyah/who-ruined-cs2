@@ -20,6 +20,48 @@ import {
 } from "../src/index.js";
 
 describe("parser boundary", () => {
+  it('rejects Wingman metadata before reading match events, ticks or participation', () => {
+    const calls: string[][] = [];
+    const parser: DemoParserPort = {
+      parseHeader: () => ({ demo_version_name: 'valve_demo_2' }),
+      parsePlayerInfo: () => { throw new Error('MONITORED_PLAYER_INFO_READ'); },
+      listGameEvents: () => ['server_cvar', 'player_death', 'item_equip'],
+      parseEvents: (_path, names) => {
+        calls.push(names);
+        return [
+          { event_name: 'server_cvar', name: 'game_mode', value: '2', tick: -1 },
+          { event_name: 'server_cvar', name: 'mp_maxrounds', value: '16', tick: -1 },
+        ];
+      },
+      parseTicks: () => { throw new Error('MONITORED_TICK_READ'); },
+    };
+    expect(() => parseDemoMatchSnapshot('synthetic.dem', parser)).toThrow('UNSUPPORTED_WINGMAN');
+    expect(calls).toEqual([['server_cvar']]);
+  });
+
+  it('takes reload equipment from the event-associated pawn state and preserves conflicting same-tick reloads', () => {
+    const id = '76561198000000001';
+    const reloads = [30, 31, 31].map(tick => ({ event_name: 'weapon_reload', tick, user_steamid: id }));
+    const parser: DemoParserPort = {
+      parseHeader: () => ({ demo_version_name: 'valve_demo_2' }),
+      parsePlayerInfo: () => [],
+      listGameEvents: () => ['weapon_reload'],
+      parseEvents: (_path, names, properties) => {
+        if (!names.includes('weapon_reload')) return [];
+        return properties?.includes('item_def_idx') ? reloads.map((row, i) => ({
+          ...row, user_is_alive: true, user_active_weapon: 100 + i, user_item_def_idx: 7 + i,
+        })) : reloads;
+      },
+      parseTicks: () => [],
+    };
+    const snapshot = parseDemoSnapshot('synthetic.dem', parser);
+    expect(snapshot.events).toMatchObject([
+      { tick: 30, wrc_event_weapon_handle: 100, wrc_event_weapon_definition: 7 },
+      { tick: 31, user_steamid: id },
+      { tick: 31, user_steamid: id },
+    ]);
+    expect(snapshot.events.slice(1).every(row => row.wrc_event_weapon_definition === undefined)).toBe(true);
+  });
   it('bounds the isolated native header probe', async () => {
     const child = fileURLToPath(new URL(
       './fixtures/header-status-child.mjs',
@@ -106,7 +148,7 @@ describe("parser boundary", () => {
       columns: ["name", "tick"],
     });
   });
-  it("calls the five required APIs once and limits tick reads to selected event ticks", () => {
+  it("keeps the original tick read scoped and requests adjacent ticks for life-state recovery", () => {
     const calls: string[] = [];
     const parser: DemoParserPort = {
       parseHeader: () => {
@@ -119,29 +161,36 @@ describe("parser boundary", () => {
       },
       listGameEvents: () => {
         calls.push("listGameEvents");
-        return ["round_end", "player_death"];
+        return ["round_prestart", "round_freeze_end", "round_end", "player_death"];
       },
       parseEvents: (_path, names) => {
         calls.push(`parseEvents:${names.join(",")}`);
         return [
+          { event_name: "round_prestart", tick: 100 },
+          { event_name: "round_freeze_end", tick: 130 },
           { event_name: "round_end", tick: 200 },
           { event_name: "player_death", tick: 150 },
         ];
       },
       parseTicks: (_path, props, ticks) => {
         calls.push(`parseTicks:${props.join(",")}:${ticks?.join(",")}`);
-        return [];
+        return ticks?.includes(199) && props.includes('damage_total')
+          ? [{ tick: 199, steamid: '76561198000000001', damage_total: 42 }] : [];
       },
     };
     const snapshot = parseDemoSnapshot("synthetic.dem", parser);
-    expect(snapshot.events).toHaveLength(2);
+    expect(snapshot.events).toHaveLength(4);
     expect(snapshot.ticks.every((row) => row.cash === undefined)).toBe(true);
+    expect(snapshot.ticks.some(row => row.tick === 199)).toBe(false);
+    expect(snapshot.primaryEvidence?.damageCounterSamples).toEqual([{ tick: 199, playerId: '76561198000000001', damage: 42 }]);
     expect(calls).toEqual([
       "parseHeader",
-      "parsePlayerInfo",
       "listGameEvents",
-      "parseEvents:round_end,player_death",
-      "parseTicks:team_num,team_name,team_rounds_total,is_alive,game_time,current_equip_value,inventory,armor_value,has_helmet,has_defuser,cash:150,200",
+      "parsePlayerInfo",
+      "parseEvents:round_prestart,round_freeze_end,round_end,player_death",
+      "parseTicks:team_num,team_name,team_rounds_total,is_alive,game_time,current_equip_value,inventory,armor_value,has_helmet,has_defuser,cash,balance,kills_total,deaths_total,assists_total,headshot_kills_total,damage_total,utility_damage_total,enemies_flashed_total,total_rounds_played,is_match_started,is_warmup_period:100,129,130,150,199,200",
+      "parseTicks:is_alive,entity_id,team_num,health,deaths_total,kills_total,CCSPlayerController.m_hPawn:99,100,149,150",
+      "parseEvents:item_purchase",
     ]);
   });
   it('extracts ordered participation rows into the validated parse envelope', () => {
@@ -198,7 +247,8 @@ describe("parser boundary", () => {
         { tick: 100, sourceRowIndex: 1 },
       ]);
     expect(calls).toEqual([
-      'round_end,player_disconnect',
+      'round_end,player_disconnect,hostage_hurt,hostage_rescued,player_spawn,player_team',
+      'item_purchase',
       'player_disconnect,player_spawn,player_team',
       'player_spawn,player_team',
       'hostage_hurt,hostage_rescued',

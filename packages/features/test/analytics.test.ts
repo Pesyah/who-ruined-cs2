@@ -15,6 +15,99 @@ function event(index: number, kind: string, tick: number, actorId: string | null
 }
 
 describe('M2 factual analytics', () => {
+  it('counts a victim-only death without substituting a server kill total for an event', () => {
+    const match = syntheticValidMatch();
+    const [actor] = match.teams[0]!.playerIds;
+    const [victim] = match.teams[1]!.playerIds;
+    const round = match.rounds[0]!;
+    const observed = { kills: 0, deaths: 0, assists: 0, headshotKills: 0 };
+    const counters = { ...observed, damage: null, utilityDamage: null, enemiesFlashed: null };
+    const victimOfficial = { ...counters, deaths: 1 };
+    const actorOfficial = { ...counters, kills: 1 };
+    match.events = [
+      event(0, 'PLAYER_DEATH_CONFIRMED_STATE', 1200, null, victim!),
+      event(1, 'PLAYER_HURT', 1190, actor!, victim!, { rawHealthDamage: 43, healthAfter: 57 }),
+    ];
+    match.serverReconciliation = {
+      version: 'server-reconciliation@1',
+      rounds: [{
+        roundId: round.id, ordinal: round.ordinal, beforeTick: round.freezeEndTick! - 1, throughTick: round.endTick,
+        players: [
+          { playerId: actor!, side: 2, official: actorOfficial, events: observed, afterRecovery: observed },
+          { playerId: victim!, side: 3, official: victimOfficial, events: observed, afterRecovery: { ...observed, deaths: 1 } },
+        ],
+      }],
+      totals: [{ playerId: actor!, displayName: null, official: actorOfficial,
+        consecutiveRoundIds: match.rounds.map(row => row.id), scope: 'COMPLETE_MATCH' }],
+      deaths: [], scenarios: [],
+    };
+    const analytics = computeMatchAnalytics(match);
+    expect(analytics.players.find(player => player.playerId === victim)).toMatchObject({
+      deaths: 1, survivedRounds: match.rounds.length - 1, deathsTraded: 0, untradedDeaths: 1, kastRounds: match.rounds.length - 1,
+    });
+    const attacker = analytics.players.find(player => player.playerId === actor);
+    expect(attacker).toMatchObject({ kills: 0, enemyDamage: 43, adr: 43 / match.rounds.length });
+    expect(attacker?.facts.some(fact => fact.kind === 'KILL')).toBe(false);
+  });
+
+  it('uses the verified HP loss of an existing hit and keeps target-only flash out of attacker metrics', () => {
+    const match = syntheticValidMatch();
+    match.rounds = match.rounds.slice(0, 1);
+    match.unifiedRecovery = { version: 'unified-recovery@1' };
+    const actor = match.teams[0]!.playerIds[0]!;
+    const victim = match.teams[1]!.playerIds[0]!;
+    match.events = [
+      { ...event(0, 'PLAYER_HURT', 1200, actor, victim, { rawHealthDamage: 9, healthAfter: 90, weapon: 'hegrenade' }),
+        recovery: { version: 'player-state-recovery@1', method: 'ADJACENT_HEALTH_TICKS', beforeTick: 1199, before: 100, after: 90 } },
+      { ...event(1, 'PLAYER_FLASH_STATE', 1201, null, victim, { blindDuration: 2 }),
+        recovery: { version: 'player-state-recovery@1', method: 'ADJACENT_FLASH_TICKS', beforeTick: 1200, before: 0, after: 2 } },
+    ];
+    const analytics = computeMatchAnalytics(match);
+    expect(analytics.availability.flashes).toBe('UNAVAILABLE');
+    expect(analytics.players.find(player => player.playerId === actor)).toMatchObject({
+      enemyDamage: 10, grenades: { heEnemyDamage: 10, enemiesFlashed: null },
+    });
+    expect(match.events[0]!.attrs.rawHealthDamage).toBe(9);
+  });
+
+  it('divides independently observed enemy HP by all played rounds and reports the incomplete round separately', () => {
+    const match = syntheticValidMatch();
+    const [actor, victim] = [match.players[0]!, match.players[5]!];
+    const played = match.rounds.slice(0, 2).map(round => round.id);
+    match.capture = { version: 'demo-capture@1', listedEventNames: ['player_hurt'], serverCompletedRounds: null };
+    match.events = [
+      event(0, 'PLAYER_HURT', 1200, actor.id, victim.id, { rawHealthDamage: 37, healthAfter: 63 }),
+      event(1, 'PLAYER_HURT', 1201, null, victim.id, { rawHealthDamage: 10, healthAfter: 53 }),
+    ];
+    const result = computeMatchAnalytics(match, undefined, { played: new Map([[actor.id, new Set(played)]]), startedAlive: new Map() });
+    expect(result.players[0]).toMatchObject({ roundsPlayed: 2, enemyDamage: 37, adr: 18.5,
+      recovery: { unresolvedAdrRoundIds: [played[0]] } });
+  });
+
+  it('uses canonical coverage and counts accepted combat and utility facts even when their source streams failed', () => {
+    const match = syntheticValidMatch();
+    const [actor] = match.teams[0]!.playerIds;
+    const [victim] = match.teams[1]!.playerIds;
+    match.rounds = [{ ...match.rounds[0]!, unresolvedEventKinds: ['PLAYER_DEATH', 'SMOKE_DETONATE', 'BOMB_PLANTED'] }];
+    match.events = [
+      event(0, 'PLAYER_HURT', 1200, actor!, victim!, { rawHealthDamage: 37, healthAfter: 63 }),
+      { ...event(1, 'PLAYER_DEATH', 1300, actor!, victim!), reconstruction: 'SERVER_ESTIMATED_ATTACKER', recoveryAccepted: true },
+      event(2, 'SMOKE_DETONATE', 1400, actor!, null),
+      event(3, 'BOMB_PLANTED', 1500, actor!, null),
+    ];
+    const time = '2026-10-16T00:00:00.0Z';
+    const analytics = computeMatchAnalytics(match, time);
+    match.provenance.unreadEventNames = ['player_death', 'player_hurt', 'smokegrenade_detonate', 'bomb_planted'];
+    expect(computeMatchAnalytics(match, time)).toEqual(analytics);
+    expect(analytics.players.find(player => player.playerId === actor)).toMatchObject({
+      kills: 1, deaths: null, assists: null, survivedRounds: null, kastRounds: 1, kastPercent: 100,
+      enemyDamage: 37, grenades: { smokesThrown: 1, heThrown: 0 }, bomb: { plants: 1 },
+    });
+    expect(analytics.players.find(player => player.playerId === victim)).toMatchObject({
+      deaths: 1, kastRounds: 0, kastPercent: 0, grenades: { smokesThrown: null, heThrown: 0 },
+    });
+  });
+
   it('caps overkill damage and matches one trade death to one later revenge kill', () => {
     const match = syntheticValidMatch();
     const [a1, a2] = match.teams[0]!.playerIds;
@@ -110,6 +203,7 @@ describe('M2 factual analytics', () => {
 
   it('keeps unsupported parser fields unavailable instead of inventing zeroes', () => {
     const match = syntheticValidMatch();
+    match.rounds = match.rounds.map(round => ({ ...round, unresolvedEventKinds: ['PLAYER_HURT', 'PLAYER_BLIND'] }));
     const analytics = computeMatchAnalytics(match, '2026-10-16T00:00:00.000Z');
     expect(analytics.availability).toEqual({ damage: 'UNAVAILABLE', flashes: 'UNAVAILABLE', economy: 'UNAVAILABLE', aliveContext: 'UNAVAILABLE' });
     expect(analytics.players[0]?.adr).toBeNull();

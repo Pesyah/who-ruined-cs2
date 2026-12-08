@@ -1,4 +1,4 @@
-import type { C2S2PreparedProfileDto, MatchData } from '@who-ruined/contracts';
+import { isDeathState, type C2S2PreparedProfileDto, type MatchData } from '@who-ruined/contracts';
 import { sha256Canonical } from '@who-ruined/artifacts';
 import {
   NORMALIZER_VERSION,
@@ -170,7 +170,7 @@ function mapLifecycleEvidence(
 ): LifecycleEvidence[] {
   const playerBySteam = new Map(match.players.map((player) => [player.steamId, player.id]));
   const playerIds = new Set(match.players.map((player) => player.id));
-  return rows.flatMap((row) => {
+  const native = rows.flatMap((row) => {
     const playerId = row.steamId
       ? playerBySteam.get(row.steamId) ?? (playerIds.has(row.steamId) ? row.steamId : null)
       : null;
@@ -181,7 +181,18 @@ function mapLifecycleEvidence(
       kind: row.kind,
       order: row.sourceRowIndex,
     }];
-  }).sort((left, right) => left.tick - right.tick || left.order - right.order);
+  });
+  const known = new Set(native.map(row => `${row.kind}:${row.playerId}:${row.tick}`));
+  for (const event of match.events) {
+    const kind = event.source.eventName;
+    if (!event.actorId || !playerIds.has(event.actorId) || !['player_disconnect', 'player_connect', 'player_connect_full', 'player_spawn', 'player_team', 'bot_takeover'].includes(kind)) continue;
+    const key = `${kind}:${event.actorId}:${event.tick}`;
+    if (!known.has(key)) {
+      native.push({ playerId: event.actorId, tick: event.tick, kind, order: event.source.rowIndex });
+      known.add(key);
+    }
+  }
+  return native.sort((left, right) => left.tick - right.tick || left.order - right.order);
 }
 
 function groupByPlayer<T extends { playerId: string }>(rows: readonly T[]): Map<string, T[]> {
@@ -228,7 +239,7 @@ function buildParticipationRows(
   for (const event of match.events) {
     if (event.context?.phase !== 'LIVE') continue;
 
-    if (event.kind === 'PLAYER_DEATH' && event.targetId) {
+    if (isDeathState(event.kind) && event.targetId) {
       const deathsByTarget = deathByRoundAndTarget.get(event.roundId) ?? new Map();
       if (!deathsByTarget.has(event.targetId)) deathsByTarget.set(event.targetId, event);
       deathByRoundAndTarget.set(event.roundId, deathsByTarget);
@@ -261,8 +272,10 @@ function buildParticipationRows(
         ? []
         : startsByTick.get(liveStart)?.get(player.steamId) ?? [];
       const start = starts.length === 1 ? starts[0] : null;
-      const aliveAtStart = start?.isAlive ?? null;
-      const teamNumberAtStart = start?.sideNumber ?? null;
+      const observedCanonicalStart = starts.length === 0 && round.liveStartPlayerIds?.includes(player.id) === true;
+      const startObserved = Boolean(start) || observedCanonicalStart;
+      const aliveAtStart = start?.isAlive ?? (observedCanonicalStart ? true : null);
+      const teamNumberAtStart = start?.sideNumber ?? (observedCanonicalStart ? expectedTeamNumber : null);
       const lifecycle = playerLifecycle.filter((row) => (
         row.tick >= liveStart && row.tick <= liveEnd
       ));
@@ -271,7 +284,7 @@ function buildParticipationRows(
         .at(-1);
       const lastReconnect = playerLifecycle
         .filter((row) => (
-          ['player_connect', 'player_connect_full'].includes(row.kind)
+          ['player_connect', 'player_connect_full', 'player_spawn'].includes(row.kind)
           && row.tick > (lastDisconnect?.tick ?? -1)
           && row.tick < liveStart
         ))
@@ -284,7 +297,7 @@ function buildParticipationRows(
         globalComplete: complete,
         liveStart,
         liveEnd,
-        startObserved: Boolean(start),
+        startObserved,
         startAlive: aliveAtStart,
         startTeamNum: teamNumberAtStart,
         expectedTeamNum: expectedTeamNumber,
@@ -305,7 +318,7 @@ function buildParticipationRows(
         side: round.sideByTeamId[player.teamId] ?? null,
         boundary: { liveStart, liveEnd, complete },
         evidence: {
-          startObserved: Boolean(start),
+          startObserved,
           startAlive: aliveAtStart,
           startTeamNum: teamNumberAtStart,
           deathTick: death?.tick ?? null,

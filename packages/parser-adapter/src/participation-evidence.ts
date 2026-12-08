@@ -19,7 +19,12 @@ export const parsedParticipationSupplementSchema = z.object({
     lifecycleRows: rowsSchema,
     hostageRows: rowsSchema,
   }).strict(),
-}).strict();
+  unread: z.object({ evidenceLifecycle: z.boolean(), preparedLifecycle: z.boolean(), hostage: z.boolean() }).strict().optional(),
+}).strict().refine(supplement => !supplement.unread || (
+  (!supplement.unread.evidenceLifecycle || supplement.evidence.lifecycleRows.length === 0)
+  && (!supplement.unread.preparedLifecycle || supplement.prepared.lifecycleRows.length === 0)
+  && (!supplement.unread.hostage || supplement.prepared.hostageRows.length === 0)
+), { path: ['unread'], message: 'Unread supplementary streams cannot contain rows' });
 
 export type ParsedParticipationSupplement = z.infer<
   typeof parsedParticipationSupplementSchema
@@ -84,7 +89,7 @@ export function readParticipationEvidenceFacts(
     throw new Error('PARTICIPATION_SUPPLEMENT_EVENT_NAMES_MISMATCH');
   }
   return {
-    lifecycleEventNames: supplement.evidence.lifecycleEventNames,
+    lifecycleEventNames: supplement.unread?.evidenceLifecycle ? [] : supplement.evidence.lifecycleEventNames,
     lifecycle: supplement.evidence.lifecycleRows.map((row, sourceRowIndex) => ({
       steamId: asText(row, [
         'user_steamid',
@@ -163,21 +168,29 @@ export function parseParticipationSupplement(
     .filter((name) => snapshot.eventNames.includes(name));
   const hostageNames = snapshot.eventNames
     .filter((name) => name.startsWith('hostage_'));
+  const read = (names: string[]): { rows: UnknownRow[]; unread: boolean } => {
+    if (!names.length) return { rows: [], unread: false };
+    try {
+      return { rows: toRows(parser.parseEvents(path, names)), unread: false };
+    } catch {
+      return { rows: [], unread: true };
+    }
+  };
+  const evidence = read(evidenceLifecycleNames);
+  const prepared = read(lifecycleNames);
+  const hostage = read(hostageNames);
   return {
     schemaVersion: 'parser-participation-supplement@1',
     evidence: {
       lifecycleEventNames: evidenceLifecycleNames,
-      lifecycleRows: evidenceLifecycleNames.length
-        ? toRows(parser.parseEvents(path, evidenceLifecycleNames))
-        : [],
+      lifecycleRows: evidence.rows,
     },
     prepared: {
-      lifecycleRows: lifecycleNames.length
-        ? toRows(parser.parseEvents(path, lifecycleNames))
-        : [],
-      hostageRows: hostageNames.length
-        ? toRows(parser.parseEvents(path, hostageNames))
-        : [],
+      lifecycleRows: prepared.rows,
+      hostageRows: hostage.rows,
     },
+    ...(evidence.unread || prepared.unread || hostage.unread ? {
+      unread: { evidenceLifecycle: evidence.unread, preparedLifecycle: prepared.unread, hostage: hostage.unread },
+    } : {}),
   };
 }

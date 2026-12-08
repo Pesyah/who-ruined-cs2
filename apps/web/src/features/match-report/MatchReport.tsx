@@ -9,10 +9,10 @@ import { Scoreboard, type ScoreboardAwards } from './Scoreboard.js';
 import { RoundHistory } from './RoundHistory.js';
 import { Charts } from './Charts.js';
 import { ImportantMoments } from '../important-moments/index.js';
-import { Icon } from '../../shared/ui/Icon.js';
 import { ReportNav } from './ReportNav.js';
 import { Story } from '../../shared/ui/Story.js';
 import { MatchCover } from './MatchCover.js';
+import { RecoveryNotice } from './RecoveryNotice.js';
 
 export function MatchReport({ awardsPanel, scoreboardAwards, banStatus, scoreboardNotice, match, analytics, explanation, base, comparison, openStatistics = false, analyticsLoading = false, momentsLoading = false, momentsError, momentsRetry }: {
   awardsPanel?: ReactNode; scoreboardAwards?: ScoreboardAwards; match: MatchData; analytics?: MatchAnalytics;
@@ -24,7 +24,7 @@ export function MatchReport({ awardsPanel, scoreboardAwards, banStatus, scoreboa
   return <>
     <div className="breadcrumb"><Link to="/analyze">{t('home', 'Workspace')}</Link><span>/</span><span>{t('report', 'Match report')}</span></div>
     <MatchCover match={match}/>
-    {match.quality !== 'VALID' && <div className="inline-alert" role="alert"><Icon name="warning"/><p>{t('analytics-partial', 'Some metrics have limited source data')}</p></div>}
+    <RecoveryNotice match={match} analytics={analytics} base={base}/>
     <ReportNav initialSection={openStatistics ? 'statistics' : undefined} score={{ map: match.map ?? t('unknown-map', 'Unknown map'), parts: match.teams.map((team, index) => ({ value: String(finalScore(match, team.id) ?? '—'), team: index })) }}/>
 
     <Story id="awards" alt label={t('awards-label', 'Match results')} title={t('awards-title', 'Who shaped the result')}><Awards match={match} {...(analytics ? { analytics } : {})} base={base}/>{awardsPanel}</Story>
