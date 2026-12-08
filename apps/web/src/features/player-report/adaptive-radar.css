@@ -31,25 +31,25 @@
 .adaptive-radar-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .adaptive-radar-scope { display: flex; margin-block-start: 1rem; }
 .adaptive-radar-loading { block-size: clamp(12rem, 45vw, 23rem); margin-block: 1rem; }
-.adaptive-radar-chart { position: relative; inline-size: min(100%, 40rem); margin: 1rem auto; }
-.adaptive-radar-chart svg { display: block; inline-size: 100%; }
-.adaptive-radar-caption { list-style: none; margin: 0; padding: 0; }
-.adaptive-radar-caption li {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  inline-size: 27%;
-  text-align: center;
-  line-height: 1.15;
-  font-size: clamp(.67rem, 2.45vw, .98rem);
-  overflow-wrap: anywhere;
+.adaptive-radar-chart { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 2rem); margin: 1.3rem 0; }
+.adaptive-radar-chart svg { display: block; inline-size: 100%; max-block-size: 25rem; }
+.adaptive-radar-axis-number { fill: var(--text-2); font: 600 13px var(--font-mono); }
+.adaptive-axis-selector { min-inline-size: 0; }
+.adaptive-axis-selector ol { display: grid; list-style: none; margin: 0; padding: 0; }
+.adaptive-axis-selector button {
+  display: grid; inline-size: 100%; grid-template-columns: 2ch minmax(0,1fr) auto; gap: .7rem;
+  align-items: baseline; padding: .55rem .65rem; color: var(--text); text-align: start;
+  border: 0; border-block-end: 1px solid var(--line); background: transparent; overflow-wrap: anywhere;
 }
-.adaptive-radar-caption li > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.adaptive-radar-caption bdi, .adaptive-radar-value bdi { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-.adaptive-radar-caption bdi { margin-block-start: .2rem; }
-.adaptive-radar-mobile-values { display: none; margin: 0; }
-.adaptive-radar-axis-number { display: none; fill: var(--text); font-size: 24px; }
+.adaptive-axis-selector button span, .adaptive-axis-detail small { color: var(--text-2); }
+.adaptive-axis-selector button[aria-pressed=true] { background: var(--panel-base); box-shadow: inset 0 -2px var(--accent); }
+.adaptive-axis-selector button bdi, .adaptive-radar-value bdi { color: var(--accent); font-variant-numeric: tabular-nums; }
+.adaptive-axis-detail { padding: .9rem .65rem; overflow-wrap: anywhere; }
+.adaptive-axis-detail p { margin: .35rem 0; }
+@media (max-width: 700px) {
+  .adaptive-radar-chart { grid-template-columns: minmax(0,1fr); }
+  .adaptive-radar-chart svg { max-block-size: 16rem; }
+}
 .adaptive-radar-compact { margin: 1rem 0; max-inline-size: 32rem; }
 .adaptive-radar-disclosure { border-block-start: 1px solid var(--line); padding-block: .9rem; }
 .adaptive-radar-disclosure summary { cursor: pointer; font-weight: 700; }
@@ -70,13 +70,7 @@
 .adaptive-radar-value dt { min-inline-size: 0; overflow-wrap: anywhere; }
 .adaptive-radar-value dd { text-align: end; }
 .adaptive-radar-classic > .radar-panel { border: 0; padding: 0; margin: .75rem 0 0; background: none; box-shadow: none; }
-@media (max-width: 600px) {
-  .adaptive-radar-caption li { inline-size: 20.5%; }
-}
 @media (max-width: 430px) {
   .adaptive-radar-toolbar { align-items: start; }
   .adaptive-radar-toolbar h2 { inline-size: 100%; }
-  .adaptive-radar-caption { display: none; }
-  .adaptive-radar-mobile-values { display: block; }
-  .adaptive-radar-axis-number { display: inline; }
 }

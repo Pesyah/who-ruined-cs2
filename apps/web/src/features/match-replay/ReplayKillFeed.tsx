@@ -1,11 +1,12 @@
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ReplayMetadata } from '@who-ruined/contracts';
+import type { MatchRound, ReplayMetadata } from '@who-ruined/contracts';
 import { Icon } from '../../shared/ui/Icon.js';
 import { latestReplayEvents, type ReplayEvent } from './playback.js';
 
-export const ReplayKillFeed = memo(function ReplayKillFeed({ metadata, events, reachedCount, time, showTime, seekEvent }: {
+export const ReplayKillFeed = memo(function ReplayKillFeed({ metadata, binding, events, reachedCount, time, showTime, seekEvent }: {
   metadata: ReplayMetadata;
+  binding: MatchRound | undefined;
   events: readonly ReplayEvent[];
   reachedCount: number;
   time: (tick: number) => string | null;
@@ -14,9 +15,8 @@ export const ReplayKillFeed = memo(function ReplayKillFeed({ metadata, events, r
 }) {
   const { t } = useTranslation('match');
   const players = useMemo(() => {
-    const teams = new Map(metadata.teams.map((team, index) => [team.id, index]));
-    return new Map(metadata.players.map(player => [player.id, { name: player.displayName, team: teams.get(player.teamId) }]));
-  }, [metadata]);
+    return new Map(metadata.players.map(player => [player.id, { name: player.displayName, side: binding?.sideByTeamId[player.teamId] }]));
+  }, [metadata, binding]);
   const listRef = useRef<HTMLOListElement>(null);
   const [capacity, setCapacity] = useState(0);
   useLayoutEffect(() => {
@@ -37,7 +37,7 @@ export const ReplayKillFeed = memo(function ReplayKillFeed({ metadata, events, r
   const visible = latestReplayEvents(events, reachedCount, capacity);
   function participant(id: string | null) {
     const player = id ? players.get(id) : undefined;
-    return <bdi className="replay-feed-name" data-team={player?.team} title={player?.name}>{player?.name || '—'}</bdi>;
+    return <bdi className="replay-feed-name" data-side={player?.side} title={player?.name}>{player?.name || '—'}</bdi>;
   }
 
   return <section className="replay-feed" aria-label={t('replay-kill-feed', 'Kill feed')}>

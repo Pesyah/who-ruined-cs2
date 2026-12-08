@@ -12,6 +12,8 @@ import {
   MatchPublicationsPort,
   ReplayReaderPort,
 } from '../../application/ports.js';
+import { privateRadarCatalog } from '../../application/replay-maps.js';
+import { loadPrivateRadars } from '../../infrastructure/private-replay-radars.js';
 import { StoredMatchAccess } from '../../application/stored-match-access.js';
 import { DeleteMatch } from '../../application/use-cases/delete-match.js';
 import { IngestDemo } from '../../application/use-cases/ingest-demo.js';
@@ -66,6 +68,7 @@ import { MatchPublicationsController } from './match-publications.controller.js'
     MatchPublications,
     ReportQueries,
     PlayerStyleQueries,
+    { provide: privateRadarCatalog, useFactory: loadPrivateRadars },
     ReplayQueries,
     RescoreMatch,
     DeleteMatch,

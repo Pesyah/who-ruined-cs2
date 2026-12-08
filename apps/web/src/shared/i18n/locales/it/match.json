@@ -171,6 +171,7 @@
   "replay-canvas-label": "Vista dall’alto delle posizioni dei giocatori nel round scelto",
   "replay-eyebrow": "COORDINATE REGISTRATE",
   "replay-feed-empty": "Nessun evento recente",
+  "replay-high-quality": "Qualità grafica elevata",
   "replay-kill-feed": "Feed delle eliminazioni",
   "replay-loading": "Caricamento ricostruzione 2D…",
   "replay-map-level": "Livello della mappa {{level}}",

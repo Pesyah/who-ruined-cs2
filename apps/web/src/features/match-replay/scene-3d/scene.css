@@ -73,3 +73,13 @@
 .replay-3d-equipment svg[data-active="true"] { fill: var(--accent); }
 .replay-3d-help { font-size: .82rem; }
 .replay-3d-help > summary { cursor: pointer; }
+
+.replay-3d-team { --side-color: var(--muted); border-inline-start: .2rem solid var(--side-color); padding-inline-start: .5rem; }
+.replay-3d-team[data-side=CT] { --side-color: var(--team-a); }
+.replay-3d-team[data-side=T] { --side-color: var(--team-b); }
+.replay-3d-team button[aria-pressed=true] { border-color: var(--side-color); }
+.replay-3d-team meter { flex-basis: 100%; inline-size: 100%; block-size: .35rem; appearance: none; border: 0; }
+.replay-3d-team meter::-webkit-meter-bar { background: var(--line); border: 0; }
+.replay-3d-team meter::-webkit-meter-optimum-value { background: var(--side-color); }
+.replay-roster-item { display: inline-flex; align-items: center; margin-inline-start: auto; min-inline-size: 0; }
+.replay-roster-item svg { inline-size: 1.65rem; block-size: 1rem; fill: var(--text-2); }

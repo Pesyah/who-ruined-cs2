@@ -113,7 +113,14 @@ export const replayRoundVisualsSchema = z.object({
       entityId: z.number().int().positive(), observedEndTick: visualTickSchema }).strict().optional(),
   }).refine(effect => !effect.recovery || effect.recovery.observedEndTick >= effect.endTick)).max(512),
 });
-export type ReplayRoundVisuals = z.infer<typeof replayRoundVisualsSchema>;
+// Additive HTTP v2 field. An open window has no recorded expiry at or before the final visible tick.
+export const extendedReplayVisualsSchema = replayRoundVisualsSchema.extend({
+  continuingEffects: z.array(z.object({
+    kind: z.enum(['SMOKE', 'FIRE', 'DECOY']), start: visualPointSchema,
+    observedEndTick: visualTickSchema.nullable(),
+  })).min(1).max(512).optional(),
+});
+export type ReplayRoundVisuals = z.infer<typeof extendedReplayVisualsSchema>;
 
 const replayChecksumSchema = z.string().regex(/^[a-f0-9]{64}$/);
 export const replayVisualsPayloadSchema = z.object({
@@ -123,10 +130,15 @@ export const replayVisualsPayloadSchema = z.object({
 });
 export const replayVisualsArtifactSchema = replayVisualsPayloadSchema.extend({ fingerprint: replayChecksumSchema });
 
+export const extendedVisualsPayloadSchema = replayVisualsPayloadSchema.extend({
+  schemaVersion: z.literal('replay-visuals@2'), visuals: extendedReplayVisualsSchema,
+});
+export const extendedVisualsArtifactSchema = extendedVisualsPayloadSchema.extend({ fingerprint: replayChecksumSchema });
+
 export const replayRoundWithVisualsSchema = z.object({
   schemaVersion: z.literal('m4.7-replay-round@2'),
   replay: replayRoundArtifactSchema,
-  visuals: replayRoundVisualsSchema.nullable(),
+  visuals: extendedReplayVisualsSchema.nullable(),
 });
 export type ReplayRoundWithVisuals = z.infer<typeof replayRoundWithVisualsSchema>;
 

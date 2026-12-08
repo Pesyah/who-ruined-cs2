@@ -173,6 +173,7 @@
   "replay-canvas-label": "Реконструкція позицій гравців згори для вибраного раунду",
   "replay-eyebrow": "ЗАПИСАНІ КООРДИНАТИ",
   "replay-feed-empty": "Немає недавніх подій",
+  "replay-high-quality": "Висока якість графіки",
   "replay-kill-feed": "Стрічка подій",
   "replay-loading": "Завантаження 2D-реконструкції…",
   "replay-map-level": "Рівень мапи {{level}}",

@@ -169,6 +169,7 @@
   "replay-canvas-label": "Valitun kierroksen pelaajasijaintien näkymä ylhäältä",
   "replay-eyebrow": "TALLENNETUT KOORDINAATIT",
   "replay-feed-empty": "Ei viimeaikaisia tapahtumia",
+  "replay-high-quality": "Korkea grafiikan laatu",
   "replay-kill-feed": "Eliminointisyöte",
   "replay-loading": "Ladataan 2D-rekonstruktiota…",
   "replay-map-level": "Kartan kerros {{level}}",

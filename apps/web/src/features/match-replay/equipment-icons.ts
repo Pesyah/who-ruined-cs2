@@ -38,9 +38,12 @@ const aliases = new Map([
   ['glock', 'glock18'], ['m4a1', 'm4a4'], ['m4a1silencer', 'm4a1s'], ['uspsilencer', 'usps'],
   ['knife', 'standardknife'], ['knifet', 'standardknife'], ['hegrenade', 'highexplosivegrenade'],
   ['incgrenade', 'incendiarygrenade'], ['decoy', 'decoygrenade'], ['deagle', 'deserteagle'],
+  ['usp', 'usps'], ['hkp2000', 'p2000'], ['cz75a', 'cz75auto'], ['cz75', 'cz75auto'],
+  ['sg553', 'sg556'], ['galil', 'galilar'], ['ppbizon', 'bizon'], ['mp5', 'mp5sd'],
+  ['r8revolver', 'revolver'], ['r8', 'revolver'], ['zeusx27', 'taser'],
 ]);
 
-function resolveEquipment(name: string) {
+export function resolveEquipment(name: string) {
   const item = name.trim().toLowerCase().replace(/^weapon_/, '').replace(/[^a-z0-9]/g, '');
   const key = aliases.get(item) ?? item;
   const icon = key.includes('knife') ? 'knife' : byName.get(key);

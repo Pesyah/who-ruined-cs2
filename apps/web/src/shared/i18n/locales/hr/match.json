@@ -171,6 +171,7 @@
   "replay-canvas-label": "Pogled odozgo na položaje igrača u odabranoj rundi",
   "replay-eyebrow": "SNIMLJENE KOORDINATE",
   "replay-feed-empty": "Nema nedavnih događaja",
+  "replay-high-quality": "Visoka kvaliteta grafike",
   "replay-kill-feed": "Popis eliminacija",
   "replay-loading": "Učitavanje 2D rekonstrukcije…",
   "replay-map-level": "Razina karte {{level}}",

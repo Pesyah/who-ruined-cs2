@@ -3,9 +3,11 @@ import { exportedAssetBytes, mapName, maxAssetBytes, maxManifestBytes, parseMapM
 export const localMapPrefix = '/_replay-3d/';
 export const previewManifestFile = 'preview.json';
 
+export const highManifestFile = 'preview-high.json';
+
 let recentImport: { sha256: string; bytes: ArrayBuffer } | undefined;
 
-async function fetchResource(url: string, limit: number, mimeType: string, signal: AbortSignal): Promise<ArrayBuffer> {
+export async function fetchResource(url: string, limit: number, mimeType: string, signal: AbortSignal): Promise<ArrayBuffer> {
   const response = await fetch(url, { signal, redirect: 'error', mode: 'same-origin', credentials: 'same-origin' })
     .catch(() => {
       signal.throwIfAborted();
@@ -30,7 +32,7 @@ async function fetchResource(url: string, limit: number, mimeType: string, signa
   return bytes;
 }
 
-export async function readPreparedScene(map: string, demoSha: string, signal: AbortSignal): Promise<{ manifest: MapManifest; bytes: ArrayBuffer }> {
+export async function readPreparedScene(map: string, demoSha: string, signal: AbortSignal, highQuality = false): Promise<{ manifest: MapManifest; bytes: ArrayBuffer }> {
   if (!mapName.safeParse(map).success || !sha256.safeParse(demoSha).success) throw new ReplaySceneError('missing');
   if (!globalThis.crypto?.subtle) throw new ReplaySceneError('secure-origin');
   const root = localMapPrefix + map + '/';
@@ -39,7 +41,13 @@ export async function readPreparedScene(map: string, demoSha: string, signal: Ab
       if (!(error instanceof ReplaySceneError) || error.reason !== 'missing') throw error;
       return null;
     });
-  const manifestBytes = exact ?? await fetchResource(root + previewManifestFile, maxManifestBytes, 'application/json', signal);
+  // The exact recording binding always wins. Fall back only on an absent optional profile.
+  const high = !exact && highQuality ? await fetchResource(root + highManifestFile, maxManifestBytes, 'application/json', signal)
+    .catch((error: unknown) => {
+      if (error instanceof ReplaySceneError && error.reason === 'missing') return null;
+      throw error;
+    }) : null;
+  const manifestBytes = exact ?? high ?? await fetchResource(root + previewManifestFile, maxManifestBytes, 'application/json', signal);
   const binding = parseMapManifest(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(manifestBytes)));
   const validBinding = exact ? binding.schemaVersion === 'wrc-replay-3d-map@1'
     && binding.verifiedDemoSha256.includes(demoSha) : binding.verifiedDemoSha256.length === 0;

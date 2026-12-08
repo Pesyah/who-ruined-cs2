@@ -1,4 +1,5 @@
-import { Box3, DoubleSide, Mesh, PerspectiveCamera, Raycaster, Vector2, Vector3, type Object3D } from 'three';
+import { acceleratedRaycast, MeshBVH, CENTER } from 'three-mesh-bvh';
+import { Box3, type BufferGeometry, DoubleSide, Mesh, PerspectiveCamera, Raycaster, Vector2, Vector3, type Object3D } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export type CameraMode = 'free' | 'follow' | 'pov';
@@ -6,7 +7,7 @@ export type CameraTarget = { id: string; position: Vector3; aim: Vector3 | null;
 const movementKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE']);
 
 export function createSpectatorCamera(canvas: HTMLCanvasElement, model: Object3D, center: Vector3, extent: number,
-  height: number, invalidate: () => void) {
+  height: number, invalidate: () => void, radar?: { center: Vector3; width: number }) {
   const orbit = new PerspectiveCamera(50, 1, Math.max(.005, extent / 10_000), extent * 6);
   const view = orbit.clone();
   const controls = new OrbitControls(orbit, canvas);
@@ -21,11 +22,14 @@ export function createSpectatorCamera(canvas: HTMLCanvasElement, model: Object3D
   const focus = new Vector3();
   const right = new Vector3();
   const ray = new Raycaster();
+  const rayEntry = new Vector3();
   const lastRayStart = new Vector3(Infinity, 0, 0);
   const lastRayOffset = new Vector3(Infinity, 0, 0);
   let lastRayDistance = Infinity;
   const keys = new Set<string>();
   const collisionMeshes: { mesh: Mesh; bounds: Box3 }[] = [];
+  const indexed = new Set<BufferGeometry>();
+  const accelerated = new Set<Mesh>();
   model.updateMatrixWorld(true);
   model.traverseVisible(node => {
     if (!(node instanceof Mesh)) return;
@@ -35,17 +39,47 @@ export function createSpectatorCamera(canvas: HTMLCanvasElement, model: Object3D
     if (!bounds.isEmpty()) collisionMeshes.push({ mesh: node, bounds });
   });
 
+  // Remote skybox meshes and the lower storeys of towers may dominate the
+  // full scene bounds. Frame the calibrated radar footprint for the overview.
+  const overviewCenter = center.clone();
+  let overviewSize = extent;
+  if (radar && radar.width > height && Number.isFinite(radar.width)) {
+    const elevations = collisionMeshes.flatMap(({bounds}) => {
+      const x = (bounds.min.x + bounds.max.x) / 2;
+      const z = (bounds.min.z + bounds.max.z) / 2;
+      return Math.abs(x - radar.center.x) <= radar.width / 2 && Math.abs(z - radar.center.z) <= radar.width / 2
+        ? [(bounds.min.y + bounds.max.y) / 2] : [];
+    }).sort((a,b) => a-b);
+    if (elevations.length) {
+      overviewCenter.copy(radar.center);
+      overviewCenter.y = elevations[Math.floor(elevations.length / 2)]!;
+      overviewSize = Math.min(extent, radar.width * 1.25);
+    }
+  }
+
   function distanceToMap(start: Vector3, rayDirection: Vector3, length: number, bothSides: boolean) {
     ray.set(start, rayDirection);
     ray.near = height * .07;
     ray.far = length;
     let distance = length;
     for (const { mesh, bounds } of collisionMeshes) {
-      if (!ray.ray.intersectsBox(bounds)) continue;
+      if (!bounds.containsPoint(start) && (!ray.ray.intersectBox(bounds, rayEntry) ||
+        rayEntry.distanceToSquared(start) > distance * distance)) continue;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       // The visible map surface can face inward or outward relative to the camera.
       const opaque = materials.filter(material => material.visible && !material.transparent);
       if (opaque.length === 0) continue;
+      // Build the spatial index only for dense static surfaces actually reached by a camera ray.
+      if (mesh.raycast === Mesh.prototype.raycast && !mesh.morphTargetInfluences &&
+        (mesh.geometry.index?.count ?? 0) >= 3000) {
+        if (!mesh.geometry.boundsTree) {
+          mesh.geometry.boundsTree = new MeshBVH(mesh.geometry, { strategy: CENTER, indirect: true });
+          indexed.add(mesh.geometry);
+        }
+        mesh.raycast = acceleratedRaycast;
+        accelerated.add(mesh);
+      }
+      ray.firstHitOnly = opaque.length === materials.length;
       const sides = opaque.map(material => material.side);
       try {
         if (bothSides) opaque.forEach(material => { material.side = DoubleSide; });
@@ -69,8 +103,8 @@ export function createSpectatorCamera(canvas: HTMLCanvasElement, model: Object3D
   let previousFrame = 0;
   let obstructionDistance = Infinity;
   function overview(): void {
-    controls.target.copy(center);
-    orbit.position.copy(center).addScaledVector(new Vector3(.65, .60, .65), extent);
+    controls.target.copy(overviewCenter);
+    orbit.position.copy(overviewCenter).addScaledVector(new Vector3(.65, .60, .65), overviewSize);
     controls.update();
     invalidate();
   }
@@ -203,6 +237,8 @@ export function createSpectatorCamera(canvas: HTMLCanvasElement, model: Object3D
       return hit.object;
     },
     dispose() {
+      for (const mesh of accelerated) mesh.raycast = Mesh.prototype.raycast;
+      for (const geometry of indexed) delete geometry.boundsTree;
       controls.removeEventListener('change', invalidate);
       controls.dispose();
       canvas.removeEventListener('keydown', onKey);

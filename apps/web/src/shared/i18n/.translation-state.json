@@ -322,6 +322,11 @@
         "targetHash": "319126fa7188b71b0d400d547f861e4a596b56be6f82b2e80058817b5cb7e6a0",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "58725773c94193daff9b11966119e99cd7f9f83638d45138c2b5bdad6ca5b97d",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "9e3420b848f21365a2d91c3e68635190d47b48daeaae24d2d83c2acb54e765e4",
@@ -330,11 +335,6 @@
       "award-pool-size_many": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "fc3349189fc5e8fad10b077ad55982e39fc7067ab866728a4166a19c2fcde3ff",
-        "stale": false
-      },
-      "award-pool-size_one": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "58725773c94193daff9b11966119e99cd7f9f83638d45138c2b5bdad6ca5b97d",
         "stale": false
       },
       "award-pool-size_other": {
@@ -892,6 +892,11 @@
         "targetHash": "f54f58cf08dfb9d1933f938463135c89a9d801989f1576ae94ec1dc876632050",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "c0c75dea2b254458a7e8355b02793734dff0a04a215e4575a3dc9d18356baaed",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "0ad556c517b1a1f22f0ddc0b68675ada013a3c0bba533a0627a1613291ed6a64",
@@ -900,11 +905,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "633e1248bdc48c17a2e395865a73562b52259fbbce9f852ed283d716d186364f",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "c0c75dea2b254458a7e8355b02793734dff0a04a215e4575a3dc9d18356baaed",
         "stale": false
       },
       "player-count_other": {
@@ -1162,6 +1162,11 @@
         "targetHash": "77be921df06f646871b9c715abb550bf73e867b1e91436702ee98ff8847c6844",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "0b2879a61ee193907936dbaf7fe32f52b3536f5636d417306807c42ab161c8e6",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "71af41b7c30c32355a3194c2d0f53e4691dcc2d10015d5a8459889a773f3da18",
@@ -1352,6 +1357,11 @@
         "targetHash": "5e6d6bd43a23d149d2eae272b5c234ee5b0925a3196f075c5afc1e8826bd7803",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "ec9ffaa45405a98618c9ff1ae063f848e657e6d86d46f84840233f7a896366a5",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "b9932a11b5066f1e3cf0f8b8dfb75de8d44be9741da1c06ae0fd883a0fee4503",
@@ -1360,11 +1370,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "8675caa1e5a590bea9bd0fcbaa7d84105cd06df1d79d1f83d3f8db9736e7f5b9",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "ec9ffaa45405a98618c9ff1ae063f848e657e6d86d46f84840233f7a896366a5",
         "stale": false
       },
       "round-count_other": {
@@ -3333,6 +3338,11 @@
         "targetHash": "4997a5143d9fa486a41469797af0b15f59e231a3d1c3a3aff8d141e29bf0cc81",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "6c3b2798304cdadd3da155533c70a6abc849be32ef31395b35ee459a4a84637d",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "589c7a8e16864b681222ccc026c626814d93e7c38d531e80118f3aa095f5135b",
@@ -3341,11 +3351,6 @@
       "award-pool-size_many": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "a9be63b1f2f7d6285a4b784c32cf2617d8821705784b91c373f6fffc64649521",
-        "stale": false
-      },
-      "award-pool-size_one": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "6c3b2798304cdadd3da155533c70a6abc849be32ef31395b35ee459a4a84637d",
         "stale": false
       },
       "award-pool-size_other": {
@@ -3903,6 +3908,11 @@
         "targetHash": "13cc134eac5eb644388b78975add483b073ba2ac837663424a9abb0312c40ab5",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "713e0fd5b72929801d8a1cd197c2ad59143e3a9b161f23dd90d6bee7593bb8ab",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "df066172f7577465ef772d64acd88e72c08208fece93bc7eed4859ec2465301b",
@@ -3911,11 +3921,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "54da191a666f1336cf8715aff485a4ff94ecd73e92a43ccc4582cb8dbab5ed42",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "713e0fd5b72929801d8a1cd197c2ad59143e3a9b161f23dd90d6bee7593bb8ab",
         "stale": false
       },
       "player-count_other": {
@@ -4173,6 +4178,11 @@
         "targetHash": "1ff7605755ac93d8c8c5badd3fec050a46426aa5e6412ad16f14da8637fb5d52",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "8cdf21f8b5c7c6909bc49f94f222c359b904a9fd2bf603b91456a20416b606a0",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "d923e6a62bee68c2213f7d1366589aab3af9109b26ed4bb226136e997b4385ad",
@@ -4363,6 +4373,11 @@
         "targetHash": "1e37229b9a6a1c0d3884515866a0b41c398102a229a1a683a8fe15f9842f885c",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "ec9ffaa45405a98618c9ff1ae063f848e657e6d86d46f84840233f7a896366a5",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "334ad05a4a46eceec8222d1ec6023a4552814f49a415607a487eb1d67174177d",
@@ -4371,11 +4386,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "a8718de36c9096d2061a9b547de13f399048e2c7096c9b70d77a813a489115c7",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "ec9ffaa45405a98618c9ff1ae063f848e657e6d86d46f84840233f7a896366a5",
         "stale": false
       },
       "round-count_other": {
@@ -6344,14 +6354,14 @@
         "targetHash": "f1ed9999c72bae393868a6ff125c929dcde019fb16b765eeaaac2237523a280c",
         "stale": false
       },
-      "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "26da309a1e88dd1dfef7ec82186a8e8835a78a49245a85a6df1febee13255968",
-        "stale": false
-      },
       "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "167d5f8e8b787c59b7def262a4eb6c0b429d3d728ccd6f30f101f0f837e866f5",
+        "stale": false
+      },
+      "award-pool-size_many": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "26da309a1e88dd1dfef7ec82186a8e8835a78a49245a85a6df1febee13255968",
         "stale": false
       },
       "award-pool-size_other": {
@@ -6909,14 +6919,14 @@
         "targetHash": "b80431a4642aebef8122398fd54f9482c5ca82d0477ed39f4c6f45bbbb762e98",
         "stale": false
       },
-      "player-count_many": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "e9ed5c977c2a30a4b633a1a5806f6783ebdfddc19116571aa582439e763c348e",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "759bf35256b0bd38b93765a7979169d5a88dd84b7f0971f66fc42b24ee15488d",
+        "stale": false
+      },
+      "player-count_many": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "e9ed5c977c2a30a4b633a1a5806f6783ebdfddc19116571aa582439e763c348e",
         "stale": false
       },
       "player-count_other": {
@@ -7174,6 +7184,11 @@
         "targetHash": "b7d34122336d1d93eb224ee48fc3a9f8ab1d303f8500060e3a03c3ee8ad68086",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "b2bd7e9a71fd75fd55ef04696203fa8e134cf48424f703c26aa751c00e28b38f",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "2c93789f2f35b0770db705fe47cd5a61ae3a7e5efaadf0a9b980fb5b199af054",
@@ -7364,14 +7379,14 @@
         "targetHash": "e238e3cdfeac410ab0f1344dad2c1493271a1f59ee09ec6a92dff017f560905d",
         "stale": false
       },
-      "round-count_many": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "40836a59c7ac37af1848abe4b3a42183729d2680831716b99d871f0ad59d8cf4",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "de9af4a13bd072faba68a21bcb41266fb4e802e310a3e84c85ac432f5519ba3d",
+        "stale": false
+      },
+      "round-count_many": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "40836a59c7ac37af1848abe4b3a42183729d2680831716b99d871f0ad59d8cf4",
         "stale": false
       },
       "round-count_other": {
@@ -10160,6 +10175,11 @@
         "targetHash": "cf15528e414c06a9ba6dbcc3278bef122c24ebe17cf8231289b6a869cc044039",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "1b529586d56891dd2d9b3a3f62ee096b13ad6354d26d852c20046e505d74e07b",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "8ee1c7825bf0a42d6a180df543820a90430a0cc4d9f24b5079d3deee0445bac0",
@@ -12321,14 +12341,14 @@
         "targetHash": "a71bc39fe3f33e42d1164472c83a9a340c52da9718ce3b8114c488647338fdf5",
         "stale": false
       },
-      "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "d4da9ce2ae64408cf74412aeec9ae0feba883ec879dd4228b48f5d4792fb0ed6",
-        "stale": false
-      },
       "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "ac97d32ef0de325340c137f10aa08da58142337caa229859c82d20aa0b6a3d99",
+        "stale": false
+      },
+      "award-pool-size_many": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "d4da9ce2ae64408cf74412aeec9ae0feba883ec879dd4228b48f5d4792fb0ed6",
         "stale": false
       },
       "award-pool-size_other": {
@@ -12886,14 +12906,14 @@
         "targetHash": "e47ce2a916e0ca71fc8299a4400dcd2ecf7df61057e34f6d71fd5453a75f263f",
         "stale": false
       },
-      "player-count_many": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "91874e636a61950ae50909846012269b1456446dcdbfabb21f720dc9b322745f",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "a863607df1aca9995def5acc31ad7dfda36d7a9ab0d420bd34139db9f3b3ec7f",
+        "stale": false
+      },
+      "player-count_many": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "91874e636a61950ae50909846012269b1456446dcdbfabb21f720dc9b322745f",
         "stale": false
       },
       "player-count_other": {
@@ -13151,6 +13171,11 @@
         "targetHash": "821a8a442ac41ba8ce495b4e9b9278ec0a561c3d4db6eaa94c235e9c24dda6aa",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "1490472d1a71f82534aeaca2a340cf22abfd0f1e889e5e3d9cbbccd3166d712f",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "af080b0990a207073483d2ec5511d82e3fa4f8346de7922978b40ea77fbc4790",
@@ -13341,14 +13366,14 @@
         "targetHash": "4bafd7255126f568afa8927cef3d7600db519c4e25f69ffdc682238b9200cd86",
         "stale": false
       },
-      "round-count_many": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "6761554e81df6cd864e7b5124924e4e7a4c23e7e9c1e840b31c85c6b8000020e",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "0baf0f10e28eef0bc1d7367c95f08b939d4ed07809f0af97ebcefa20c932554f",
+        "stale": false
+      },
+      "round-count_many": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "6761554e81df6cd864e7b5124924e4e7a4c23e7e9c1e840b31c85c6b8000020e",
         "stale": false
       },
       "round-count_other": {
@@ -15317,14 +15342,14 @@
         "targetHash": "a71bc39fe3f33e42d1164472c83a9a340c52da9718ce3b8114c488647338fdf5",
         "stale": false
       },
-      "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "8f5f0bf795720da96bef275d8797df644b5daf3e92776ab63d2fcc4b80630a7f",
-        "stale": false
-      },
       "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "e2f2cbbc9b4cd7d00726009027562318aee42e1a60c17d90eade836d71a602f6",
+        "stale": false
+      },
+      "award-pool-size_many": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "8f5f0bf795720da96bef275d8797df644b5daf3e92776ab63d2fcc4b80630a7f",
         "stale": false
       },
       "award-pool-size_other": {
@@ -15882,14 +15907,14 @@
         "targetHash": "93ff8e69892ebea9471e0870b5853418b0ff873447c620c94e4e5633ea17b02d",
         "stale": false
       },
-      "player-count_many": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "2053e39564afbec03ee5fbe814bba652135e211f4f7ff6489b3c7e2d5d8a6e2e",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "afe20d878c85195b7f18649bdc400414e05022a9090fcf1af77fc47ed56821c6",
+        "stale": false
+      },
+      "player-count_many": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "2053e39564afbec03ee5fbe814bba652135e211f4f7ff6489b3c7e2d5d8a6e2e",
         "stale": false
       },
       "player-count_other": {
@@ -16147,6 +16172,11 @@
         "targetHash": "ce0686af4173cf21325377b40fef95d702fea39d06263c7e215f7867e61237c2",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "e440951da3183161ff9eea963afdb69f50b8228d010d926cd427c62c16fdbf73",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "ab6bb850cf1b5db9d3c30ee7bda3fd0e39bb8e5558fac4372a2235a06497690e",
@@ -16337,14 +16367,14 @@
         "targetHash": "e7425ef49083c30f757c0d16aa201528f46f444ac30de4fda77369632cfd2a58",
         "stale": false
       },
-      "round-count_many": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "6761554e81df6cd864e7b5124924e4e7a4c23e7e9c1e840b31c85c6b8000020e",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "0baf0f10e28eef0bc1d7367c95f08b939d4ed07809f0af97ebcefa20c932554f",
+        "stale": false
+      },
+      "round-count_many": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "6761554e81df6cd864e7b5124924e4e7a4c23e7e9c1e840b31c85c6b8000020e",
         "stale": false
       },
       "round-count_other": {
@@ -19131,6 +19161,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "a75697409b4b9d10efa2a26c9b85d44f87b563c7b5434c2a01e5dd062c6fd795",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "c5418d6399dde894ad2d1c01aed6753686cbbb0f2a2fdaaf4253fa8f2601d4f0",
         "stale": false
       },
       "replay-kill-feed": {
@@ -22114,6 +22149,11 @@
         "targetHash": "ed05db922b810f1725fcd26b5f18e829c974b038bfc28c821d5dea8cefe3f37c",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "fa41cb34753299d9672424d6ffb2237f6b2063004219f4b5c8705572e7aa2dd6",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "7c51f091c6d8a9af5eedcfebe3f134b552bb10d9ab7b971b37694e7c74d4a795",
@@ -25093,6 +25133,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "16935cb565a0138e435422e92a46ce852db4b5ca173858a3d564372cf799ea16",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "f3c1bc8e03a86733401527b65fc61ec734b2cce4729ab028fa0f6b8180a726bb",
         "stale": false
       },
       "replay-kill-feed": {
@@ -28076,6 +28121,11 @@
         "targetHash": "4af39fa7f11c67b10b744b23bbd4e9241b2b3c1f3c5fa8adb22ecdf48a86633c",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "135c3d37779d4baabe374cf63ff9b1859fe7202bffb25646796f3657df86d154",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "5734bef1128478b365df5bb0698c192e6a2d73df5ecf05b9fe7faeff9f8c4fff",
@@ -31047,6 +31097,11 @@
         "targetHash": "a525fda29bb6cb4dc9950afe09654802ea532b4b1ce9dd12452aca2a1bddef39",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "f31c4407739e6a75ab3f6258807b656eb32f9e82778969d853b4ed96adf0d9b4",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "fd76ff9ac117a8e44cca57dd0cb0df13dfb603bc222eaf7197d34169fbd0eccd",
@@ -34011,6 +34066,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "d61ce60f07b007e93477cac66d58e5119b42c5eb40613448bab7958005dcf3a6",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "d4192c477881c7de5a03bb64f351b65adec368feea9b88fe1fd9c7a8763803bc",
         "stale": false
       },
       "replay-kill-feed": {
@@ -36987,6 +37047,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "d2acc8d3f28790b4e704daa37f747ce71a3e7cd88bc36d1dbb76b18d9acb5e40",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "31adbd48281737e4c15e0f4a01824d04d1f018a7f5e1c2075cccd398e14f2459",
         "stale": false
       },
       "replay-kill-feed": {
@@ -39970,6 +40035,11 @@
         "targetHash": "5f5296b47b1852c962e28f10f606cc2e0d7cf82b234ae8ced58256da01e1ea88",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "0330334377d80db6b694ada930a48f63039cce4f4ad1436253df92571b06fa15",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "c81cbec9bb8cb812b65cd2b3941b8f4ef024133c900d7abe1361a1658c704983",
@@ -42131,12 +42201,12 @@
         "targetHash": "01482f4cec9bf67eb0c5b764d41a6014708e792c24e795ea4ecb4bb3fe608e5e",
         "stale": false
       },
-      "award-pool-size_few": {
+      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "f139aeecdda5538aad125d5c96a2b00b9164ff4dabacbe8a9f6e5e46fdf3b126",
         "stale": false
       },
-      "award-pool-size_one": {
+      "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "f139aeecdda5538aad125d5c96a2b00b9164ff4dabacbe8a9f6e5e46fdf3b126",
         "stale": false
@@ -42696,14 +42766,14 @@
         "targetHash": "fde1abe244024fb8596c76e40975a65de64005b183dde52fd2f0b4a257e2b312",
         "stale": false
       },
-      "player-count_few": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "c009344c8e192527c411cb8c5a433942edd421c6908262f4e63ea835d11e6208",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "c0399194530045e88fa33b76c38b0c436048b79942f87e6c39cb2c343768f45f",
+        "stale": false
+      },
+      "player-count_few": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "c009344c8e192527c411cb8c5a433942edd421c6908262f4e63ea835d11e6208",
         "stale": false
       },
       "player-count_other": {
@@ -42961,6 +43031,11 @@
         "targetHash": "6cae05acab17458320eb14c4530f98da2b724580b803f69b0cc5f3971d97f2b0",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "a82e7a04559781f6b12d0159ab80cb252a4eda07175c8402bb3f3d3bb4442cf4",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "692307a6cbdfbccb9f55ebf51b1cdd82662e712f6ae7e296422150b07a1a60a6",
@@ -43151,14 +43226,14 @@
         "targetHash": "30a48708b3e2a5a350db850b8a752165f98af3c227d555493765d631096c0c6c",
         "stale": false
       },
-      "round-count_few": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "b8c29a261fe837f3c9a9d63641bf2ee58724a9fa3a19b72e4aae7ec420be62b7",
+        "stale": false
+      },
+      "round-count_few": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
         "stale": false
       },
       "round-count_other": {
@@ -45947,6 +46022,11 @@
         "targetHash": "798faa25dfb9bd01ad5466854c5f24e930d325221ff9858b03bd35cebd1d8cfc",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "fd5ac0c3427414766fedb06923a0bc931f7e81a70e3741d88c8245b476f9c109",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "a08ccda0864acbabf0e32edd17ab4cc98f86de83c0dce77e48f3f2bd5bdf433c",
@@ -48108,6 +48188,11 @@
         "targetHash": "931647da0d5b88f23c40aa81838efbdf3cf203ae29c3a11a14d2286592fe688e",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "3630650bd4978138dc7fa401c3fac5cbe060875f86c8df5e6adfd66491866f56",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "0c372ebe3d67db37bab0dd3b1b2fbac8fc151e0e1b616d708cf2d7d2ab9a799a",
@@ -48116,11 +48201,6 @@
       "award-pool-size_many": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "0c372ebe3d67db37bab0dd3b1b2fbac8fc151e0e1b616d708cf2d7d2ab9a799a",
-        "stale": false
-      },
-      "award-pool-size_one": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "3630650bd4978138dc7fa401c3fac5cbe060875f86c8df5e6adfd66491866f56",
         "stale": false
       },
       "award-pool-size_other": {
@@ -48678,6 +48758,11 @@
         "targetHash": "c7ada00045c9db8d6f43fe78b02d8504cc64d22aa8f670873c670cd86c25fd8d",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "ad8a0f0a168458c77f18ccd242a70ee30038f42139dc040531279175c76ec53d",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "85fbd315a80bc23027464d816bf78a7d62ffc96abe9d99619ec7452cc79090c1",
@@ -48686,11 +48771,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "85fbd315a80bc23027464d816bf78a7d62ffc96abe9d99619ec7452cc79090c1",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "ad8a0f0a168458c77f18ccd242a70ee30038f42139dc040531279175c76ec53d",
         "stale": false
       },
       "player-count_other": {
@@ -48948,6 +49028,11 @@
         "targetHash": "45d6edba2008f36cd409b14a74b7d684b58eaeb3dfe7251ce83910d5add61a4a",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "cf40f84f54f1cec7f595eb576e9f14ce093e2488d5b974a0b4231878e811c646",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "888e0fd2045b5cc58a896f390f35e917dad5fcff1c3826c05070a64f2e290192",
@@ -49138,6 +49223,11 @@
         "targetHash": "f111c4e86f54fb3b1fb15d8fd6ee0752a79385f61c68f8e026d49e023557ca14",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "afcfdd649fdc3ce829f8f841e3641a3b2e1d0b98d15d7a0a7a8dde4e5063b1fd",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "c338455657e80a237227bf9596328d9a5860bc3189aaea3d00a26cd98c71bb55",
@@ -49146,11 +49236,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "97609ce2a3f9b6badb4f00af48abf46b9871cd3de8c0e512d36eeb9b3c84518c",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "afcfdd649fdc3ce829f8f841e3641a3b2e1d0b98d15d7a0a7a8dde4e5063b1fd",
         "stale": false
       },
       "round-count_other": {
@@ -51119,17 +51204,17 @@
         "targetHash": "0b5e29e87629b68c563d938b411c0183f4d0c67e1333c223ae53b391f989727f",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
         "stale": false
       },
       "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
-        "stale": false
-      },
-      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
         "stale": false
@@ -51689,6 +51774,11 @@
         "targetHash": "f91ecfd21a83e667966a303c46183584d5e0ec2e73723c31ea9863c20d02ee2f",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "d62a7971d28e010220c451703a902f139c483f2964a86d24c5ebe9dbc7a305f5",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "5d6091348c538b1db8566f0e3bfc1b3c051fc6adbaced09f0634c3d399a23284",
@@ -51697,11 +51787,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "9bcb5bd61b5afe5ef1ac90615ff905044179db56d7cc0c2b27076bb37b7bc5a6",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "d62a7971d28e010220c451703a902f139c483f2964a86d24c5ebe9dbc7a305f5",
         "stale": false
       },
       "player-count_other": {
@@ -51959,6 +52044,11 @@
         "targetHash": "5518cf45193062ce5ec8a33ae486057953830c0b354b2b41f1dab26ff9f914dc",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "48cd992197c3979d8c791d3d69035c4f402b3dcdaf45d59acda8195263df01af",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "9531bd924d00fa7532ab4adb87d8b8a27787de0220fa28b5f9556cfdcfc98c2d",
@@ -52149,6 +52239,11 @@
         "targetHash": "f89c4b11298a43813358518f1d67e56e927b4fe1f8e8057020ff176f7018cb47",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "88f8dc8f3423c4f441eb8a29e2b9dd13219504cfec2123ee6f062300d5236c0c",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "37a011cc239d4b752c9f2eae73c97e56a0970ecf022bb86351116c10f31b241c",
@@ -52157,11 +52252,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "37a011cc239d4b752c9f2eae73c97e56a0970ecf022bb86351116c10f31b241c",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "88f8dc8f3423c4f441eb8a29e2b9dd13219504cfec2123ee6f062300d5236c0c",
         "stale": false
       },
       "round-count_other": {
@@ -54130,17 +54220,17 @@
         "targetHash": "78f98756e58930b06af883dafe59cfe7932fa667036087e85a9206137d7b4c6c",
         "stale": false
       },
-      "award-pool-size_few": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "765b20a117a47002d77a6415bd01c0c2dece3f41da6af86669943623f38294b2",
-        "stale": false
-      },
       "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "765b20a117a47002d77a6415bd01c0c2dece3f41da6af86669943623f38294b2",
         "stale": false
       },
       "award-pool-size_two": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "765b20a117a47002d77a6415bd01c0c2dece3f41da6af86669943623f38294b2",
+        "stale": false
+      },
+      "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "765b20a117a47002d77a6415bd01c0c2dece3f41da6af86669943623f38294b2",
         "stale": false
@@ -54700,11 +54790,6 @@
         "targetHash": "6972f7bc215f22b1b90af4f9b7d7ebac3b35cf0463bc54fa10f56ae7de23a760",
         "stale": false
       },
-      "player-count_few": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "d9fbd04bc032528745690bc9ccdb5ec45702ef89e50bdfe92aab51b065ffbaf8",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "9b2c9e90dc70bc78d98cbb2d434a6788eb147bad5af01a2ab4365fb67f505ade",
@@ -54713,6 +54798,11 @@
       "player-count_two": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "b5642a87a71bbc5fab4df8001ae45ceff79c818e618fe8a732da7c0954309f23",
+        "stale": false
+      },
+      "player-count_few": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "d9fbd04bc032528745690bc9ccdb5ec45702ef89e50bdfe92aab51b065ffbaf8",
         "stale": false
       },
       "player-count_other": {
@@ -54970,6 +55060,11 @@
         "targetHash": "ac1ecd738bc963a095c7e5e8b4cbc994daf6724f17ada9cfb334ea96c4c90289",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "bcbce70c530d0dd6adceff2942974d66463d93150c4640627935641d18b0424f",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "d9f0a69597bfb0114b6919515010e2e99a260b542c43ac862c853743abce0d8f",
@@ -55160,11 +55255,6 @@
         "targetHash": "b30e6435daedd7940932fdf5b17f28c6e5cb23b71f3808c029ecc786af226c23",
         "stale": false
       },
-      "round-count_few": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "afcfdd649fdc3ce829f8f841e3641a3b2e1d0b98d15d7a0a7a8dde4e5063b1fd",
@@ -55173,6 +55263,11 @@
       "round-count_two": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "94ed629bab52fec97686e26c89ebb8de05ef31aa062b691005f6040c4bfb0a29",
+        "stale": false
+      },
+      "round-count_few": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
         "stale": false
       },
       "round-count_other": {
@@ -57959,6 +58054,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "8077cd3a1cb48d1e7dcbcaaf0e2ba75a48571ee2d4c0514d40508757c86d71ed",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "4299516320a6a2e123044351a1dd84876ee12e9cf05b51983f61c4a3376ab2f7",
         "stale": false
       },
       "replay-kill-feed": {
@@ -60942,6 +61042,11 @@
         "targetHash": "d5291d771d35002962646a35c7a42e9f94da1aaa80acbbc0669b3bb3ba50676e",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "37e2f07ed89a788061513d884a8bd541534fc2aeb31553689cba032ffd72b95b",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "c43983fac831b4fd3a2921b52eea891b9f6f3fe8d64de591da97ca8e31b47688",
@@ -63103,17 +63208,17 @@
         "targetHash": "2e9ab068af4afdcc973f147a1a9b5dfea8b480e5bfa4cc15b285243611735961",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
         "stale": false
       },
       "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
-        "stale": false
-      },
-      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "caa0a716f04704d66af61f9f34a6b1c7c02b05fde180f5f0106b1aa3b9759344",
         "stale": false
@@ -63673,6 +63778,11 @@
         "targetHash": "f91ecfd21a83e667966a303c46183584d5e0ec2e73723c31ea9863c20d02ee2f",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "d62a7971d28e010220c451703a902f139c483f2964a86d24c5ebe9dbc7a305f5",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "5d6091348c538b1db8566f0e3bfc1b3c051fc6adbaced09f0634c3d399a23284",
@@ -63681,11 +63791,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "1a0e8316fabd4b5c908b962ff988b77d2e32e157bee0fe5d5fe5e497ad94fcb8",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "d62a7971d28e010220c451703a902f139c483f2964a86d24c5ebe9dbc7a305f5",
         "stale": false
       },
       "player-count_other": {
@@ -63943,6 +64048,11 @@
         "targetHash": "2c9807c938d1baeb8b60f025c4278213e327b7ae215cc579a801b0bce58e6ac4",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "48cd992197c3979d8c791d3d69035c4f402b3dcdaf45d59acda8195263df01af",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "70f88866d595c109aa36754f47383b507d8d601b2267591f782091ff2f1de1c9",
@@ -64133,6 +64243,11 @@
         "targetHash": "38f026474feab6a4e7991da33f477cab22694b843bc8194f70f142dfd6bda345",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "88f8dc8f3423c4f441eb8a29e2b9dd13219504cfec2123ee6f062300d5236c0c",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "66c3acee4cda3f90e72046a3179a24fe17a8631a3dab85fe9e95e1354742763c",
@@ -64141,11 +64256,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "37a011cc239d4b752c9f2eae73c97e56a0970ecf022bb86351116c10f31b241c",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "88f8dc8f3423c4f441eb8a29e2b9dd13219504cfec2123ee6f062300d5236c0c",
         "stale": false
       },
       "round-count_other": {
@@ -66114,14 +66224,9 @@
         "targetHash": "3c64ba0afab6c4a808228a7d356321f40b866accb1413af51e204dacdc625e10",
         "stale": false
       },
-      "award-pool-size_few": {
+      "award-pool-size_zero": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "e4a12f36c89a663b7b9d0b26304e4832569c1d7da8a221e1978bd1aa7e646d93",
-        "stale": false
-      },
-      "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "fda47d3f21346cb748b656a67b6ded7a23ea3d8ddf20f2c16afe9b71615d34ad",
+        "targetHash": "5a2de768909c1476fe10455ff120c75e678a73d0d795bfeb0cd29b784bc00589",
         "stale": false
       },
       "award-pool-size_one": {
@@ -66134,9 +66239,14 @@
         "targetHash": "bc1a305955998640823bfb890caa83a3a50f37a19fb08a2cd47e26ae7e57d01b",
         "stale": false
       },
-      "award-pool-size_zero": {
+      "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "5a2de768909c1476fe10455ff120c75e678a73d0d795bfeb0cd29b784bc00589",
+        "targetHash": "e4a12f36c89a663b7b9d0b26304e4832569c1d7da8a221e1978bd1aa7e646d93",
+        "stale": false
+      },
+      "award-pool-size_many": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "fda47d3f21346cb748b656a67b6ded7a23ea3d8ddf20f2c16afe9b71615d34ad",
         "stale": false
       },
       "award-pool-size_other": {
@@ -66694,14 +66804,9 @@
         "targetHash": "f61653ec4dac26963a22db387aadcd49fa0363f59336c5d6ead92e45dd579a76",
         "stale": false
       },
-      "player-count_few": {
+      "player-count_zero": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "9a54ae80d9db9ea4d9c128abc7f8a2cb8b2bb9d1fd60871cedbbfa1d70752459",
-        "stale": false
-      },
-      "player-count_many": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "f3268620bbd42c8e258837328231b3929da15ded4b19671a08996029ab115396",
+        "targetHash": "2f37c48ddf3b325646f8c94b4b963bd59e557654a7af1c0642277baa886b3e15",
         "stale": false
       },
       "player-count_one": {
@@ -66714,9 +66819,14 @@
         "targetHash": "3b479b698a879f633e250917986dfac5e09eba7ee85c49fb083f79f11f216136",
         "stale": false
       },
-      "player-count_zero": {
+      "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "2f37c48ddf3b325646f8c94b4b963bd59e557654a7af1c0642277baa886b3e15",
+        "targetHash": "9a54ae80d9db9ea4d9c128abc7f8a2cb8b2bb9d1fd60871cedbbfa1d70752459",
+        "stale": false
+      },
+      "player-count_many": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "f3268620bbd42c8e258837328231b3929da15ded4b19671a08996029ab115396",
         "stale": false
       },
       "player-count_other": {
@@ -66974,6 +67084,11 @@
         "targetHash": "9e2c18af2330e0fc7ff3e161358dd006fa706db44e11ea49a65e1363e3335f06",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "dabf8b045faa714c22e79ef085964a9dc8d12b74e1d7058c49a6fb5d7eb37014",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "4161e5488b8daffbc8dbdd90d31bb867b24a3bf95321a8d3fcf45628242b3ab0",
@@ -67164,12 +67279,7 @@
         "targetHash": "7bbe573942d665ef2fa2ac7b99bcb9c83d973b6f51204eeb01cb8c9b6d9b58bf",
         "stale": false
       },
-      "round-count_few": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "6f3cee8785ebe34d2b48df6d66e91c661152d65183990f65e50a8a8b32ff34e6",
-        "stale": false
-      },
-      "round-count_many": {
+      "round-count_zero": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "0570d708fe4a23a0666dc858029ea63637f0e22c374fada2f0b21e4fbc34c286",
         "stale": false
@@ -67184,7 +67294,12 @@
         "targetHash": "1257d292d458ec1517f3913f066b875972ddfaa446fbdee7cd41d5e04e7889f9",
         "stale": false
       },
-      "round-count_zero": {
+      "round-count_few": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "6f3cee8785ebe34d2b48df6d66e91c661152d65183990f65e50a8a8b32ff34e6",
+        "stale": false
+      },
+      "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "0570d708fe4a23a0666dc858029ea63637f0e22c374fada2f0b21e4fbc34c286",
         "stale": false
@@ -69975,6 +70090,11 @@
         "targetHash": "4f8213189b724a3273170b99944ceade43f19e8dc4948fb005c03e1ab8c854ef",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "e0498d0634aec4e9bb2c815a1059a442915fd544b7b744eb6d861e5f38304163",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "dac28ad6c80897b6796a5f71305b8837392dbb5c8bd5e041dc15f5f7024a86fe",
@@ -72136,14 +72256,14 @@
         "targetHash": "1b12f29b62e9ebfb724552c0368e9ff7f78817509ef97a0831d2974ea9039344",
         "stale": false
       },
-      "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "f727f9fe617b763a628b1d6c10915bb8dbd061a48c2d0c46e47279cd8b25998d",
-        "stale": false
-      },
       "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "d290ed3f5a64b1a7b132bcc769c8e94c94cb054231377a30bc22f993b513c8a3",
+        "stale": false
+      },
+      "award-pool-size_many": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "f727f9fe617b763a628b1d6c10915bb8dbd061a48c2d0c46e47279cd8b25998d",
         "stale": false
       },
       "award-pool-size_other": {
@@ -72701,14 +72821,14 @@
         "targetHash": "f537c6bd038e0c9bdd3d4bdf5ae4633fc09ce3cb2735c866f8b289be32002da5",
         "stale": false
       },
-      "player-count_many": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "37d367533bc8352a51da62758874dcd5a6838f129194d7f96d47aaa6483712c9",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "c7300df7737ed59650629c3322b13d753e66cfacc15aca989e00eeac82252dfa",
+        "stale": false
+      },
+      "player-count_many": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "37d367533bc8352a51da62758874dcd5a6838f129194d7f96d47aaa6483712c9",
         "stale": false
       },
       "player-count_other": {
@@ -72966,6 +73086,11 @@
         "targetHash": "f885ba0d361ead71f873e26bd64967a2cdf3d36e9bf3433e5dff48b70f2fbac3",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "1590dd18ca7930c2f4d8a9745da7cf87a0afe163c3c86a38e049e0da5d65feec",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "8793ff90804366e636de2ca911dd095822f773a38f4cdc2ac93a8aa7ee77b5e3",
@@ -73156,13 +73281,13 @@
         "targetHash": "e0baf2d1d92e6d99c79d06417c0ebf137d36c29ce87316dec95f3047ade24ed5",
         "stale": false
       },
-      "round-count_many": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "stale": false
       },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+      "round-count_many": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "stale": false
       },
@@ -75132,12 +75257,12 @@
         "targetHash": "9f7cea165832a0d53219197d340812a391d364d36e3f290db5b3802234558237",
         "stale": false
       },
-      "award-pool-size_one": {
+      "award-pool-size_zero": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "87e2471d37489798198b7b78ceb99d83273eb4a3df48ffbfa275b50567427061",
         "stale": false
       },
-      "award-pool-size_zero": {
+      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "87e2471d37489798198b7b78ceb99d83273eb4a3df48ffbfa275b50567427061",
         "stale": false
@@ -75697,14 +75822,14 @@
         "targetHash": "a047d763dcb3f94ffd4f33dee78379100f5da08418023bd897694b77656cf360",
         "stale": false
       },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "94d2fe0fa3958950db4037f20ee090c57abce2f470da37ca764cac23c0e7e7a1",
-        "stale": false
-      },
       "player-count_zero": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "3f2d28a0b1b7e061fbcb8735ab900cb177d549191a28649a97b5d8266ce3e238",
+        "stale": false
+      },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "94d2fe0fa3958950db4037f20ee090c57abce2f470da37ca764cac23c0e7e7a1",
         "stale": false
       },
       "player-count_other": {
@@ -75962,6 +76087,11 @@
         "targetHash": "71c78b09b7a82fb9feeaffaf278f662e5ff9b1ec933a198bae393d6ee8ba363b",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "ed16992091b6ce44fcb41b9f9f16d2b2a048f1f3cf0f7b5955fb933cd6cea12a",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "b6e0ec78d49e8075233be310305bb5f064444573f2611d09afb496447b2fad86",
@@ -76152,14 +76282,14 @@
         "targetHash": "fb38f8d3dc2cd504bc4122919630e2deafb8f06dfafc4f449ddb2284231c6fc0",
         "stale": false
       },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "5aaa035fc52d7ab819a509f3a35739f0fff99ce3872efd8bb915e5fd08d618f7",
-        "stale": false
-      },
       "round-count_zero": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "95113fb52f921e75ee03a93e16d9feba4a5e8107b4737f987b03c37d1ade9510",
+        "stale": false
+      },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "5aaa035fc52d7ab819a509f3a35739f0fff99ce3872efd8bb915e5fd08d618f7",
         "stale": false
       },
       "round-count_other": {
@@ -78128,17 +78258,17 @@
         "targetHash": "9681a5c6e577eb3af3682aec37ad1c9c1212263c6f2edc930ce028351ad02392",
         "stale": false
       },
+      "award-pool-size_one": {
+        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
+        "targetHash": "6f9955d1efcf7d11c579ec4be7ed458fe424cbdca74526ed2a292eeb29b385f1",
+        "stale": false
+      },
       "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "6f9955d1efcf7d11c579ec4be7ed458fe424cbdca74526ed2a292eeb29b385f1",
         "stale": false
       },
       "award-pool-size_many": {
-        "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
-        "targetHash": "6f9955d1efcf7d11c579ec4be7ed458fe424cbdca74526ed2a292eeb29b385f1",
-        "stale": false
-      },
-      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "6f9955d1efcf7d11c579ec4be7ed458fe424cbdca74526ed2a292eeb29b385f1",
         "stale": false
@@ -78698,6 +78828,11 @@
         "targetHash": "63be1f92e7c1b1323df71d2577130c8c939d483f2497ca053f1e5ac945c8aa0b",
         "stale": false
       },
+      "player-count_one": {
+        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
+        "targetHash": "33e838e1851cb97edbd47e936dec33d11ccc4a6de64c689018fe3d6218e21752",
+        "stale": false
+      },
       "player-count_few": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "4a930be3033056f2c405102648c1de361cd1809d2c9e33fabb17d7c58b3b7fc5",
@@ -78706,11 +78841,6 @@
       "player-count_many": {
         "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
         "targetHash": "cdf84235ca43049839652232712e6e8f66bd1f6b1c6d60b172a2061a99ec3ef7",
-        "stale": false
-      },
-      "player-count_one": {
-        "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
-        "targetHash": "33e838e1851cb97edbd47e936dec33d11ccc4a6de64c689018fe3d6218e21752",
         "stale": false
       },
       "player-count_other": {
@@ -78968,6 +79098,11 @@
         "targetHash": "a95cd894f695f5394fd51bf154426b7a8398664e459ca27b65b4cd3bc6ae9350",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "f0d69fa7b60f82ec9dd9f10e6242d1ca169a9561d53715544d5e6d69c979db38",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "99179af6abc36c59e5e4d64ea50474ac89f0e96b123527ae9d969440a438af21",
@@ -79158,6 +79293,11 @@
         "targetHash": "e95ee41f9581f1f578f91e17b2083a7a85e746bd76b601d79fded15cfe8dbed9",
         "stale": false
       },
+      "round-count_one": {
+        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
+        "targetHash": "3059b38a091dca9614f56f70729828e32ba400a51e931f99e9650efffa6fbd8f",
+        "stale": false
+      },
       "round-count_few": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "dbaf87b5a357c4825edb3dd7fe9230d59625609bba581a34a7889f8e7cf9fac4",
@@ -79166,11 +79306,6 @@
       "round-count_many": {
         "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
         "targetHash": "12cfb8f2c8e1cb548f6ddd8f6fe858fdb18abfdd622e2ec96cdfed82e2bb8da9",
-        "stale": false
-      },
-      "round-count_one": {
-        "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
-        "targetHash": "3059b38a091dca9614f56f70729828e32ba400a51e931f99e9650efffa6fbd8f",
         "stale": false
       },
       "round-count_other": {
@@ -81957,6 +82092,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "c06019c45f211b23c9e64d13a1d7c99eaadbce59e3ab807d7fbb8e026fdbb529",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "60da884742bcba6fce5602421002432148a7adafd2b4538d856c6ba0ecb57733",
         "stale": false
       },
       "replay-kill-feed": {
@@ -84940,6 +85080,11 @@
         "targetHash": "47018b3cc6f26fe05c8adfa151901969d2fe1c9d1ffe3b4cd4661d0035d2c298",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "c50d46d5955ea300cfee39cbd558925ad8f3c2a6d4c59344536dedfd80a0f5b6",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "b875ab4fc719766b32dc594881edb9c210784376a51368f877281cdb289021a2",
@@ -87919,6 +88064,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "73a0c8ce16eb3ced5357059d0797864c488c38b719e0aeccc37913a7f48abdd2",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "50b6f2693bf55e867aaccce2f733cdd160e9aa7d26519a0e2c7b3f331eb9f8e1",
         "stale": false
       },
       "replay-kill-feed": {
@@ -90902,6 +91052,11 @@
         "targetHash": "0a216204e072b7f45543f96fd4feae2b48edfd5a0709c5c4c9743e59160294db",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "84eacc41d8d5ddeb4e0a7fe0310e9642d7c22cd94a6bc6c26a6e5ba24edf9116",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "913871ae84ebb4d0e9094d92eda8d0c1b8c4c88075794a3c6466d509fa6bc957",
@@ -93063,12 +93218,12 @@
         "targetHash": "ea22a1213a9ca9381190500b0c71a31dc60ee987b994a67f7da42984b03110f2",
         "stale": false
       },
-      "award-pool-size_few": {
+      "award-pool-size_one": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "f6803b2a094f4a8533d9a95a6aca31164cfa25009cd2fa5b4e76ad532b267dfb",
         "stale": false
       },
-      "award-pool-size_one": {
+      "award-pool-size_few": {
         "sourceHash": "4af3720c9e659a35685aaf0ec2ef61ee2f803c55731a42567ae5f2ca089addd4",
         "targetHash": "f6803b2a094f4a8533d9a95a6aca31164cfa25009cd2fa5b4e76ad532b267dfb",
         "stale": false
@@ -93628,14 +93783,14 @@
         "targetHash": "19e11d67db0638d170430a40a401d63df40b9f49f641495325b0f512f03b2dc3",
         "stale": false
       },
-      "player-count_few": {
-        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
-        "targetHash": "e5c43e0eac491402669535dcdc0dc936990195452e1129fdd01dc2a54c490868",
-        "stale": false
-      },
       "player-count_one": {
         "sourceHash": "48db48835fa3cd1f11d8d8c68b9d411e0044c5052444e9c168400195ff8c0647",
         "targetHash": "8e6beaf530fd2d79c5bc42cafefe4ce3ceb3e72d50415645396e1eb5459c4e48",
+        "stale": false
+      },
+      "player-count_few": {
+        "sourceHash": "0e94c16dbbd792c12e18a1519b269b74f8e8b4dbeb16f692da921e3b6f7d0f77",
+        "targetHash": "e5c43e0eac491402669535dcdc0dc936990195452e1129fdd01dc2a54c490868",
         "stale": false
       },
       "player-count_other": {
@@ -93893,6 +94048,11 @@
         "targetHash": "677a1cf96b59804bd719b260fcdded293640799673d4a13f40a0effe7dec334d",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "cdb58c41d0f64ecab36678f494196895243a318e5deff5569294942cdb0405ec",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "c40a63bdbf32cb5f3b670200f5632af62ed429f2c59298a041385925e4183efa",
@@ -94083,14 +94243,14 @@
         "targetHash": "83e312b5c5f1f0146efa642fb3307cc1434d4aae555a95d7a55cbdcfcea39c9e",
         "stale": false
       },
-      "round-count_few": {
-        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
-        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
-        "stale": false
-      },
       "round-count_one": {
         "sourceHash": "4c1d0d4297d477a57686dc1dbdc9ccb29d505a6fc7f1ca678fcd6dee2c75d156",
         "targetHash": "afcfdd649fdc3ce829f8f841e3641a3b2e1d0b98d15d7a0a7a8dde4e5063b1fd",
+        "stale": false
+      },
+      "round-count_few": {
+        "sourceHash": "d79adfc5b1120d2cc417e5e5d226f83d658367ace37a0c44c3d65a354f6644bc",
+        "targetHash": "62170234581b6d49a4aa13823116405a948b01a25948aa938d9e82c736bc72ab",
         "stale": false
       },
       "round-count_other": {
@@ -96877,6 +97037,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "c1e4a2f5fbf0a8426b60775c5aab46e220c1890db8fb2e650dc36aee824fc2f5",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "c5ec22f42d19a44d802ad6f43c76f3a54b4922292a0b43eb74903e8d69028fbf",
         "stale": false
       },
       "replay-kill-feed": {
@@ -99860,6 +100025,11 @@
         "targetHash": "a7a2cfbc33d851db7266493b752a8a94ce97af3bc23ea96c8088a3aa7ea059a6",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "21f9c6df7a757b455fe298e200e837486dacde46de83ef2915050325f0d480b2",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "ee4d5de695a8f56012fc505d31ca18d090b9518826f00cec8796d7e25ab58cf9",
@@ -102841,6 +103011,11 @@
         "targetHash": "bd67ef0fe26f5cb82709f6384a794d9221cd7fc8590fbbbcb5ad7df44576b191",
         "stale": false
       },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "b2f364952403455eb5aa8975423a0be7b6a6719da9e8d1354324c9e8ae99d08f",
+        "stale": false
+      },
       "replay-kill-feed": {
         "sourceHash": "3e5d483991fb5677cf7b7eeb1c3a138ba1fab7bc8a276f4a69e9dada62cb6e73",
         "targetHash": "e56b919efc3f62779883d6e569aea73eded7187f8f43a00bd347e72b0114edce",
@@ -105820,6 +105995,11 @@
       "replay-feed-empty": {
         "sourceHash": "81d71639de87b18561a480c43b654aaa3760655ccc0a066c386b9365a04e54f7",
         "targetHash": "638fedecc423f7e49cb3af1f983cd41fa93056a26ee0c623def703e29f88117a",
+        "stale": false
+      },
+      "replay-high-quality": {
+        "sourceHash": "3e9904a09c2fa08b5410950b9389e1f8f364ab84ccd28a35661f66adbc8966ec",
+        "targetHash": "f89a889bcfd100c938cdabf2588b9992e644af39651493573f4a4002080fa761",
         "stale": false
       },
       "replay-kill-feed": {

@@ -1,4 +1,5 @@
-import type { MatchData, ReplayMetadata, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
+import { isDeathState } from '@who-ruined/contracts';
+import type { MatchData, MatchEvent, ReplayMetadata, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
 import { isOnRadarLayer, worldToRadar } from './geometry.js';
 import { countReplayEventsAtTick } from './playback.js';
 import { boundReplayEvents } from './tactical-events.js';
@@ -20,28 +21,37 @@ function latest<T extends { tick: number }>(items: readonly T[] | undefined, tic
 }
 
 export function replayPlayerEvidence(match: MatchData | undefined, round: ReplayRoundArtifact, players: ReplayMetadata['players'], visuals: ReplayRoundVisuals | null) {
+  return projectPlayerEvidence(boundReplayEvents(match, round), round, players, visuals);
+}
+
+export function projectPlayerEvidence(events: readonly MatchEvent[], round: ReplayRoundArtifact, players: ReplayMetadata['players'], visuals: ReplayRoundVisuals | null) {
   const index = new Map(players.map((player, i) => [player.id, i]));
   const changes = new Map<number, HealthChange[]>();
+  const life = new Map<number, { tick: number; alive: boolean }[]>();
   const flashes = new Map<number, Exposure[]>();
   const loadouts = new Map<number, Loadout[]>();
   const startingInventory = new Map<number, string[] | null>();
-  const effects = [...(visuals?.effects ?? [])];
-  const fireStarts = new Map<number, { start: Effect['start']; actor: string | null }>();
-
+  const effects = [...visuals?.effects ?? [], ...(visuals?.continuingEffects ?? []).map(effect => ({
+    kind: effect.kind, start: effect.start, endTick: effect.observedEndTick ?? Infinity,
+  }))];
   for (const [tick, player, hp, inventory, active] of visuals?.loadouts ?? []) {
     add(loadouts, player, { tick, hp, inventory, active });
   }
   for (const samples of loadouts.values()) samples.sort((a, b) => a.tick - b.tick);
-  for (const event of boundReplayEvents(match, round)) {
+  for (const event of events) {
     const player = event.targetId !== null ? index.get(event.targetId) : undefined;
-    if (player !== undefined && (event.kind === 'PLAYER_HURT' || event.kind === 'PLAYER_DEATH')) {
+    const death = isDeathState(event.kind) || event.kind === 'PLAYER_DEATH_NONLIVE';
+    if (player !== undefined && (death || (event.kind === 'PLAYER_LIFE_STATE' && typeof event.attrs.alive === 'boolean'))) {
+      add(life, player, { tick: event.tick, alive: !death && event.attrs.alive === true });
+    }
+    if (player !== undefined && (event.kind === 'PLAYER_HURT' || death)) {
       const value = event.attrs.healthAfter;
       const hp = event.kind === 'PLAYER_HURT' && typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 100
         ? value : null;
       add(changes, player, { tick: event.tick, hp });
     }
     const blind = event.attrs.blindDuration;
-    const blindObserved = event.kind === 'PLAYER_BLIND' || (event.kind === 'PLAYER_FLASH_STATE' && event.recovery?.method === 'ADJACENT_FLASH_TICKS');
+    const blindObserved = event.kind === 'PLAYER_BLIND' || event.kind === 'PLAYER_FLASH_STATE';
     if (blindObserved && player !== undefined
       && typeof blind === 'number' && Number.isFinite(blind) && blind > 0) {
       add(flashes, player, { tick: event.tick, end: event.tick + round.tickRate * blind });
@@ -52,24 +62,14 @@ export function replayPlayerEvidence(match: MatchData | undefined, round: Replay
       const actor = index.get(event.actorId);
       if (actor !== undefined) startingInventory.set(actor, startingInventory.has(actor) ? null : inventory);
     }
-    const { entityId, x, y, z } = event.attrs;
-    if (typeof entityId !== 'number') continue;
-    if (event.kind === 'INFERNO_START' && typeof x === 'number' && typeof y === 'number' && typeof z === 'number') {
-      fireStarts.set(entityId, { start: [event.tick, x, y, z], actor: event.actorId });
-    }
-    if (event.kind === 'INFERNO_EXPIRE') {
-      const fire = fireStarts.get(entityId);
-      fireStarts.delete(entityId);
-      if (fire && fire.actor === event.actorId && fire.start[0] < event.tick
-        && !effects.some(effect => effect.kind === 'FIRE' && effect.start[0] === fire.start[0] &&
-          effect.start.slice(1).every((value, i) => value === fire.start[i + 1]))) {
-        effects.push({ kind: 'FIRE', start: fire.start, endTick: event.tick });
-      }
-    }
   }
 
   return {
     effects,
+    observedLifeAt(player: number, tick: number, frameTick: number) {
+      const transition = latest(life.get(player), tick);
+      return transition && transition.tick >= frameTick ? transition.alive : undefined;
+    },
     playerAt(player: number, tick: number) {
       const loadout = latest(loadouts.get(player), tick);
       const change = latest(changes.get(player), tick);

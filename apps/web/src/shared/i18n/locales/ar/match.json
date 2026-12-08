@@ -177,6 +177,7 @@
   "replay-canvas-label": "إعادة بناء علوية لمواقع اللاعبين في الجولة المحددة",
   "replay-eyebrow": "الإحداثيات المسجّلة",
   "replay-feed-empty": "لا أحداث حديثة",
+  "replay-high-quality": "جودة رسومات عالية",
   "replay-kill-feed": "موجز الإقصاءات",
   "replay-loading": "جارٍ تحميل إعادة البناء ثنائية الأبعاد…",
   "replay-map-level": "مستوى الخريطة {{level}}",

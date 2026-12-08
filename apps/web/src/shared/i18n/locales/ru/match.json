@@ -173,6 +173,7 @@
   "replay-canvas-label": "Реконструкция позиций игроков сверху для выбранного раунда",
   "replay-eyebrow": "ЗАПИСАННЫЕ КООРДИНАТЫ",
   "replay-feed-empty": "Нет недавних событий",
+  "replay-high-quality": "Высокое качество графики",
   "replay-kill-feed": "Лента событий",
   "replay-loading": "Загрузка 2D-реконструкции…",
   "replay-map-level": "Уровень карты {{level}}",

@@ -167,6 +167,7 @@
   "replay-canvas-label": "Rekonstruksi posisi pemain dari atas untuk ronde terpilih",
   "replay-eyebrow": "KOORDINAT TEREKAM",
   "replay-feed-empty": "Tidak ada kejadian terbaru",
+  "replay-high-quality": "Kualitas grafis tinggi",
   "replay-kill-feed": "Linimasa eliminasi",
   "replay-loading": "Memuat rekonstruksi 2D…",
   "replay-map-level": "Lantai peta {{level}}",

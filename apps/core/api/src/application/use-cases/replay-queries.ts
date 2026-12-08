@@ -2,19 +2,21 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   replayMetadataSchema,
   type ReplayMetadata,
+  type ReplayRadarCalibration,
   type ReplayRoundArtifact,
   type ReplayRoundWithVisuals,
 } from '@who-ruined/contracts';
 import { ApplicationError } from '../application-error.js';
 import { ReplayReaderPort } from '../ports.js';
 import { StoredMatchAccess } from '../stored-match-access.js';
-import { resolveReplayRadar } from '../replay-maps.js';
+import { resolveReplayRadar, privateRadarCatalog } from '../replay-maps.js';
 
 @Injectable()
 export class ReplayQueries {
   constructor(
     @Inject(StoredMatchAccess) private readonly storedMatches: StoredMatchAccess,
     @Inject(ReplayReaderPort) private readonly replay: ReplayReaderPort,
+    @Inject(privateRadarCatalog) private readonly privateRadars: Readonly<Record<string, ReplayRadarCalibration>> = {},
   ) {}
 
   async metadata(id: string, version: 1 | 2 = 1): Promise<ReplayMetadata> {
@@ -48,7 +50,7 @@ export class ReplayQueries {
       });
     }
     if (index.map !== match.map) throw new ApplicationError('REPLAY_CORRUPT', 'Replay map does not match the stored match.', 409);
-    const calibration = version === 2 ? resolveReplayRadar(index.map, index.calibration) : index.calibration;
+    const calibration = version === 2 ? resolveReplayRadar(index.map, index.calibration, this.privateRadars) : index.calibration;
     const supported = version === 2 ? calibration !== null : index.map === 'de_dust2' && calibration !== null;
     return replayMetadataSchema.parse({
       schemaVersion: version === 2 ? 'm4.7-replay-metadata@2' : 'm4.7-replay-metadata@1',

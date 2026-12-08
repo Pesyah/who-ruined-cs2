@@ -24,6 +24,12 @@ export class StoredReplayReader implements ReplayReaderPort {
     if (!summary) return null;
     const { matchId, fileSha256, revision } = index.binding;
     try {
+      try {
+        const extended = await readBoundedGzipJson(replayVisualsRelative(matchId, fileSha256, summary.id, revision, 2));
+        return parseReplayVisualsArtifact(extended, summary.sha256, round, index.players.length, 2);
+      } catch (error) {
+        if (!(error instanceof BoundedGzipError) || error.reason !== 'MISSING') throw error;
+      }
       const decoded = await readBoundedGzipJson(replayVisualsRelative(matchId, fileSha256, summary.id, revision));
       return parseReplayVisualsArtifact(decoded, summary.sha256, round, index.players.length);
     } catch (error) {

@@ -2,6 +2,7 @@ import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Group, LineBasicMaterial, LineSegments,
   Mesh, MeshBasicMaterial, SphereGeometry, Vector3, type MeshBasicMaterialParameters,
 } from 'three';
+import { isDeathState } from '@who-ruined/contracts';
 import type { MatchEvent, ReplayMetadata, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
 import { countReplayEventsAtTick } from '../playback.js';
 import { sourcePosition, type MapCalibration, type ScenePoint } from './asset.js';
@@ -17,7 +18,7 @@ type Flight = ReplayRoundVisuals['flights'][number];
 export function recordedEventPosition(event: MatchEvent, round: ReplayRoundArtifact, players: ReplayMetadata['players']): ScenePoint | null {
   const { x, y, z } = event.attrs;
   if (typeof x === 'number' && typeof y === 'number' && typeof z === 'number' && [x, y, z].every(Number.isFinite)) return [x, y, z];
-  if (!['PLAYER_DEATH', 'PLAYER_HURT', 'BOMB_PLANTED', 'BOMB_DEFUSED'].includes(event.kind)) return null;
+  if (!isDeathState(event.kind) && !['PLAYER_DEATH_NONLIVE', 'PLAYER_HURT', 'BOMB_PLANTED', 'BOMB_DEFUSED'].includes(event.kind)) return null;
   const playerId = event.kind.startsWith('BOMB_') ? event.actorId : event.targetId;
   const index = players.findIndex(player => player.id === playerId);
   if (index < 0) return null;
@@ -37,7 +38,7 @@ export function recordedEventPosition(event: MatchEvent, round: ReplayRoundArtif
   const later = sample(after);
   if (!later) return null;
   // Place the elimination on the first observed dead state without interpolating across death.
-  if (event.kind === 'PLAYER_DEATH') return later.alive ? null : later.position;
+  if (isDeathState(event.kind) || event.kind === 'PLAYER_DEATH_NONLIVE') return later.alive ? null : later.position;
   const distance = Math.hypot(...earlier.position.map((value, i) => value - later.position[i]!));
   // For a plant, defuse or hit the snapshot locates the participant, not the bomb or point of impact.
   return later.alive && distance <= 24 ? earlier.position : null;
@@ -57,7 +58,7 @@ export function sceneEvidence(round: ReplayRoundArtifact, players: ReplayMetadat
   let bomb: Marker | null = null;
   for (const event of events) {
     const kind = ({
-      PLAYER_DEATH: 'ELIMINATION', PLAYER_HURT: 'HIT', BOMB_PLANTED: 'BOMB', BOMB_DEFUSED: 'DEFUSE',
+      PLAYER_DEATH: 'ELIMINATION', PLAYER_DEATH_NONLIVE: 'ELIMINATION', PLAYER_DEATH_CONFIRMED_STATE: 'ELIMINATION', PLAYER_HURT: 'HIT', BOMB_PLANTED: 'BOMB', BOMB_DEFUSED: 'DEFUSE',
       BOMB_EXPLODED: 'EXPLOSION', FLASH_DETONATE: 'FLASH', HE_DETONATE: 'HE',
     } as Record<string, Kind | undefined>)[event.kind];
     const planted: Marker | null = bomb;
@@ -101,7 +102,30 @@ export function createReplayEffects(height: number) {
   const root = new Group();
   const geometry = new SphereGeometry(1, 10, 7);
   const pool = Array.from({ length: maxMarkers + maxGrenades }, () => {
-    const mesh = new Mesh(geometry, new MeshBasicMaterial(materialOptions));
+    const material = new MeshBasicMaterial(materialOptions);
+    const mode = { value: 0 }, phase = { value: 0 };
+    material.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, { effectMode: mode, effectPhase: phase });
+      shader.vertexShader = 'varying vec3 effectPoint;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\neffectPoint = position;');
+      shader.fragmentShader = 'varying vec3 effectPoint; uniform float effectPhase, effectMode;\n' +
+        shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+if (effectMode > 0.0) {
+  vec3 p = effectPoint;
+  float field = 0.5 + 0.5*sin(6.0*p.x+effectPhase)*sin(5.0*p.y-0.8*effectPhase)*cos(7.0*p.z);
+  if (effectMode < 1.5) {
+    diffuseColor.rgb *= mix(0.65,1.08,field);
+    diffuseColor.a *= mix(0.55,1.0,field);
+  } else {
+    float heat = clamp(0.76-p.y*0.55+0.32*field,0.0,1.0);
+    diffuseColor.rgb = mix(diffuseColor.rgb,vec3(1.0,0.69,0.12),heat*heat);
+    diffuseColor.a *= smoothstep(0.0,0.6,heat);
+  }
+}`);
+    };
+    const mesh = new Mesh(geometry, material);
+    mesh.userData.effectMode = mode;
+    mesh.userData.effectPhase = phase;
     mesh.visible = false;
     root.add(mesh);
     return mesh;
@@ -118,9 +142,11 @@ export function createReplayEffects(height: number) {
   const trails = new LineSegments(trailGeometry, material);
   trails.frustumCulled = false;
   root.add(trails);
-  function paint(index: number, kind: Kind, x: number, y: number, z: number, radius: number, opacity: number) {
+  function paint(index: number, kind: Kind, x: number, y: number, z: number, radius: number, opacity: number, time = 0) {
     const mesh = pool[index]!;
     mesh.visible = true;
+    mesh.userData.effectPhase.value = time;
+    mesh.userData.effectMode.value = index >= maxMarkers ? 0 : kind === 'SMOKE' ? 1 : kind === 'FIRE' ? 2 : 0;
     mesh.position.set(x, y, z);
     mesh.scale.set(radius, radius * (kind === 'FIRE' ? .32 : kind === 'SMOKE' ? .7 : 1), radius);
     mesh.material.color.setHex(palette[kind]);
@@ -128,7 +154,7 @@ export function createReplayEffects(height: number) {
   }
   return {
     root,
-    update(evidence: SceneEvidence, tick: number, tickRate: number, show: boolean) {
+    update(evidence: SceneEvidence, tick: number, tickRate: number, show: boolean, reducedMotion = false) {
       root.visible = show;
       if (!show) return;
       pool.forEach(mesh => { mesh.visible = false; });
@@ -166,7 +192,8 @@ export function createReplayEffects(height: number) {
         const persisted = kind === 'SMOKE' || kind === 'FIRE' || kind === 'DECOY' || kind === 'BOMB';
         const opacity = persisted ? Math.min(1, (1 - elapsed) * (kind === 'FIRE' ? 12 : 4)) : 1 - elapsed;
         paint(active++, kind, x, y + height * (kind === 'SMOKE' ? .6 : .12), z,
-          height * radii[kind] * (persisted ? 1 : .45 + elapsed * .55), opacity * (kind === 'BOMB' ? .95 : .49));
+          height * radii[kind] * (persisted || reducedMotion ? 1 : .45 + elapsed * .55), opacity * (kind === 'BOMB' ? .95 : .49),
+          reducedMotion ? 0 : (tick - at) / tickRate);
       }
     },
     dispose() {

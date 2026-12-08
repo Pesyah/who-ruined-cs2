@@ -171,6 +171,7 @@
   "replay-canvas-label": "Izvēlētā raunda spēlētāju pozīciju skats no augšas",
   "replay-eyebrow": "IERAKSTĪTĀS KOORDINĀTAS",
   "replay-feed-empty": "Nav nesenu notikumu",
+  "replay-high-quality": "Augsta grafikas kvalitāte",
   "replay-kill-feed": "Notikumu plūsma",
   "replay-loading": "Ielādē 2D rekonstrukciju…",
   "replay-map-level": "Kartes līmenis {{level}}",

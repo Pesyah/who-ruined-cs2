@@ -1,6 +1,6 @@
 import { defineConfig, type Connect, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { localMapPrefix } from './src/features/match-replay/scene-3d/catalog.js';
 
 // Keep historical radar revisions available for replays. Only the active one dresses new reports.
@@ -28,9 +28,15 @@ const replaySource = process.env.WRC_REPLAY_3D_SOURCE;
 if (replaySource && !/^http:\/\/127\.0\.0\.1:[0-9]{1,5}$/u.test(replaySource)) {
   throw new Error('WRC_REPLAY_3D_SOURCE must be a loopback HTTP origin with an explicit port.');
 }
+const publicRadarRevisions = readdirSync(new URL('./public/maps/', import.meta.url)).filter(name => /^[a-f0-9]{40}$/.test(name));
+const privateRadarRoute = '^/maps/(?!(?:' + publicRadarRevisions.join('|') + ')/)([a-f0-9]{40})/([a-z0-9_]+)\\.png$';
 const proxy = {
   '/api': apiProxy(),
-  ...(replaySource ? { [localMapPrefix]: { target: replaySource, changeOrigin: true } } : {}),
+  ...(replaySource ? {
+    [localMapPrefix]: { target: replaySource, changeOrigin: true },
+    [privateRadarRoute]: { target: replaySource, changeOrigin: true,
+      rewrite: (path: string) => path.replace(new RegExp(privateRadarRoute), localMapPrefix + '$2/radar-$1.png') },
+  } : {}),
 };
 
 const noReplaySource: Connect.NextHandleFunction = (request, response, next) => {
@@ -46,6 +52,7 @@ const replayRoute: Plugin = {
 
 export default defineConfig({
   plugins: [react(), replayRoute],
+  optimizeDeps: { include: ['three/addons/utils/SkeletonUtils.js', 'three-mesh-bvh'] },
   define: { __MATCH_MAP_COVERS__: JSON.stringify(covers) },
   server: { port: 5174, strictPort: true, proxy },
   preview: { host: '0.0.0.0', port: 5174, strictPort: true, proxy }

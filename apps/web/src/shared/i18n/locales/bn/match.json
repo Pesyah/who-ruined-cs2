@@ -169,6 +169,7 @@
   "replay-canvas-label": "নির্বাচিত রাউন্ডে খেলোয়াড়দের অবস্থানের ওপর থেকে পুনর্গঠন",
   "replay-eyebrow": "রেকর্ড করা স্থানাঙ্ক",
   "replay-feed-empty": "সাম্প্রতিক কোনো ঘটনা নেই",
+  "replay-high-quality": "উচ্চ মানের গ্রাফিক্স",
   "replay-kill-feed": "ঘটনার ফিড",
   "replay-loading": "2D পুনর্গঠন লোড হচ্ছে…",
   "replay-map-level": "মানচিত্রের স্তর {{level}}",

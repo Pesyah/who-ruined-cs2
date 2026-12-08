@@ -138,7 +138,7 @@ export async function processJob(
     if (replaySnapshot) {
       try {
         const replayIndex = await persistReplayArtifacts({
-          dataRoot, match: validated, snapshot: replaySnapshot, config, assertOwned,
+          dataRoot, match: validated, snapshot: replaySnapshot, roundStarts, config, assertOwned,
           observe(index, replay, visuals) {
             const metadata = { ...index, matchId: index.binding.matchId };
             for (const [playerId, rounds] of observeReplayWeapons(validated, metadata, { replay, visuals })) {

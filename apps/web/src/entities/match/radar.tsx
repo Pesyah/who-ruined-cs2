@@ -25,7 +25,7 @@ function axisPoint(index: number, length: number, value: number) {
 
 type RadarChartAxis = { axisId: PlayerRadarAxisId; caption: string; geometry: number | null; partial: boolean; award: 'MVP' | 'EVP' | null };
 
-export function RadarChart({ axes }: { axes: RadarChartAxis[] }) {
+export function RadarChart({ axes, selected }: { axes: RadarChartAxis[]; selected?: PlayerRadarAxisId | null }) {
   const points = axes.map((axis, index) => axis.geometry === null ? null : axisPoint(index, axes.length, axis.geometry));
   return <div className="radar-chart" aria-hidden="true">
     <svg viewBox={`0 0 ${chart.width} ${chart.height}`}>
@@ -36,7 +36,7 @@ export function RadarChart({ axes }: { axes: RadarChartAxis[] }) {
         const nextIndex = (index + 1) % axes.length;
         const next = points[nextIndex];
         const partial = axis.partial || axes[nextIndex]?.partial;
-        return <g key={axis.axisId}>
+        return <g key={axis.axisId} data-highlight={axis.axisId === selected || undefined}>
           <line x1={chart.x} y1={chart.y} x2={end.x} y2={end.y} className="radar-grid"/>
           {point && next && <path d={`M ${chart.x} ${chart.y} L ${point.x} ${point.y} L ${next.x} ${next.y} Z`} className="radar-area"/>}
           {point && next && <line x1={point.x} y1={point.y} x2={next.x} y2={next.y} className={`radar-edge${partial ? ' radar-partial-edge' : ''}`}/>}
@@ -44,12 +44,12 @@ export function RadarChart({ axes }: { axes: RadarChartAxis[] }) {
       })}
       {axes.map((axis, index) => {
         const point = points[index];
-        return point && <circle key={axis.axisId} cx={point.x} cy={point.y} r={axis.award ? 5 : 4} className={axis.award === 'MVP' ? 'radar-mvp' : axis.award === 'EVP' ? 'radar-evp' : axis.partial ? 'radar-partial-point' : 'radar-point'}/>;
+        return point && <circle key={axis.axisId} cx={point.x} cy={point.y} r={axis.axisId === selected ? 7 : axis.award ? 5 : 4} className={axis.award === 'MVP' ? 'radar-mvp' : axis.award === 'EVP' ? 'radar-evp' : axis.partial ? 'radar-partial-point' : 'radar-point'}/>;
       })}
     </svg>
     {axes.map((axis, index) => {
       const label = axisPoint(index, axes.length, index === 0 ? 1.27 : 1.3);
-      return <span key={axis.axisId} className="radar-axis-label" style={{ left: `${label.x / chart.width * 100}%`, top: `${label.y / chart.height * 100}%` }}>
+      return <span key={axis.axisId} className="radar-axis-label" data-highlight={axis.axisId === selected || undefined} style={{ left: `${label.x / chart.width * 100}%`, top: `${label.y / chart.height * 100}%` }}>
         {axis.caption}{axis.award && <b className={`report-award ${axis.award.toLowerCase()}`}>{axis.award}</b>}
       </span>;
     })}

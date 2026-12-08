@@ -40,9 +40,6 @@ export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRo
   const events: MatchEvent[] = [];
   for (const event of match.events) {
     if (event.roundId !== round.id || !eventFitsRound(event.tick, range) || seen.has(event.id)) continue;
-    // Older reports may omit phase metadata. In that case require a recorded freeze boundary.
-    const phase = event.context?.phase;
-    if (event.attrs.excludedFromLiveFeatures === true || (phase ? phase !== 'LIVE' : range.startTick !== round.freezeEndTick)) continue;
     seen.add(event.id);
     events.push(event);
   }
@@ -50,7 +47,11 @@ export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRo
 }
 
 export function roundTacticalEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): TacticalEvent[] {
-  return boundReplayEvents(match, replay).flatMap(event => {
+  return tacticalEventsFrom(boundReplayEvents(match, replay));
+}
+
+export function tacticalEventsFrom(events: readonly MatchEvent[]): TacticalEvent[] {
+  return events.flatMap(event => {
     if (!isTacticalKind(event.kind)) return [];
     const x = coordinate(event.attrs.x);
     const y = coordinate(event.attrs.y);

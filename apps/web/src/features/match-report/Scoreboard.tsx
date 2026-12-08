@@ -59,7 +59,9 @@ export function Scoreboard({ match, analytics, base, awards, banStatus, notice, 
     const profile = !demoBuild && base.startsWith('/matches/') ? playerProfilePath(player?.steamId ?? null) : null;
     const award = awards?.mvpPlayerId === id ? 'MVP' : awards?.evpPlayerIds.includes(id) ? 'EVP' : null;
     return <div className="player-cell">
-      <span className={`player-avatar team-${teamIndex}`} aria-hidden="true">{String(ordinal + 1).padStart(2, '0')}</span>
+      <button type="button" className={`player-avatar team-${teamIndex}`} aria-pressed={selected?.id === id}
+        aria-label={t('replay-player', 'Highlight player') + ' · ' + (player?.displayName || t('unknown-player', 'Unknown player'))}
+        onClick={() => setSelectedId(id)}>{new Intl.NumberFormat(i18n.resolvedLanguage, { minimumIntegerDigits: 2 }).format(ordinal + 1)}</button>
       <span className="player-identity">
         <span className="player-name-row">
           {player ? <Link to={playerPath(base, id)}><bdi>{player.displayName || t('unnamed-player', 'Unnamed player')}</bdi></Link> : <span>{t('unknown-player', 'Unknown player')}</span>}

@@ -14,12 +14,7 @@ around the player and scroll or pinch changes distance. Reset camera restores
 the map overview. Follow retracts against visible map surfaces. The exported
 mesh lacks full Source 2 collision data, so clipping can still occur.
 
-The original player models use shared geometry and round-specific CT/T
-colors. Their walk cycles are schematic and derived from adjacent position
-samples. POV uses the latest recorded yaw and pitch and an approximate
-eye height. It holds the last view if position or aim is unavailable or
-the player is dead. Weapon models represent known categories. The inventory
-and HP shown in the HUD depend on stored evidence.
+An optional private catalogue supplies original SAS and Phoenix models, authored world animation clips and equipment. Side comes from the current round. Shared geometry, textures and clips support independent skeletons and mixers. Absent models use schematic markers. The equipped item comes from the stored loadout. POV uses measured yaw and pitch and an approximate eye height. See [current graphics profiles, preparation and handoff](replay-graphics-handoff.md).
 
 The renderer shows grenade trails and temporary effects from bound replay
 data. Smoke and fire are schematic. Event markers use recorded coordinates
@@ -214,16 +209,12 @@ its full configured height from that origin. The offset audit leaves
 the stored positions and the published Source transform intact. None of
 these probes establishes a historical demo-version binding.
 
-Valve's CT ramp reference shows a lit sky, sharp shadow boundaries and
-fine surface detail. The replay close-up has flatter shading and softer
-wood and stone textures. These are qualitative comparisons from different
-cameras. The glTF export omits the sky, indirect lighting, reflection
-probes and secondary terrain layers. The viewer has no realtime shadow
-pass. It uses the exported sun direction with bounded intensity and a
-neutral hemisphere fill to preserve the exported albedo. The 256 px
-offline ceiling accounts for lost texture detail. The practical next step
-is a per-material KTX2 texture budget and a bounded sun-shadow pass,
-measured on the same camera path before activation.
+The CT ramp comparison uses Valve's reference and two Replay images of
+the same saved round and tick. In the base glTF the ramp appears evenly
+paved. Original layer masks restore the patches of stone showing through
+the sand. Current High also renders the map's authored sky and shadows.
+Valve's reference retains warmer indirect lighting and finer surface detail.
+The comparison image and per-map results are in the private pack's review directory.
 [Valve's Source 2 CT ramp reference](https://cdn.fastly.steamstatic.com/apps/csgo/images/csgo_react/cs2/maps/dust2_ct_ramp_s2.jpg) ·
 [Source 2 Viewer map export limits](https://s2v.app/ValveResourceFormat/guides/exporting-maps)
 
@@ -241,8 +232,7 @@ browser and GPU.
 Only confirmed 3D positions are drawn. A missing frame, player or height
 cannot produce an interpolated position. Roster sides come from the matching
 round in the stored match report and can change between rounds. Unknown sides
-use a neutral marker. Pose, animation, weapon effects and POV are outside this
-viewer.
+use a neutral marker. Agent clips, current-weapon mounts and reconstructed POV depend on recorded state and available assets.
 
 For imported maps, compare stationary positions from the intended real demo
 against visible map surfaces on multiple levels. Record the tested locations

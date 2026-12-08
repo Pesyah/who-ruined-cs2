@@ -169,6 +169,7 @@
   "replay-canvas-label": "Valitud raundi mängijate asukohtade ülaltvaade",
   "replay-eyebrow": "SALVESTATUD KOORDINAADID",
   "replay-feed-empty": "Hiljutisi sündmusi pole",
+  "replay-high-quality": "Kõrge graafikakvaliteet",
   "replay-kill-feed": "Elimineerimiste voog",
   "replay-loading": "2D-rekonstruktsiooni laadimine…",
   "replay-map-level": "Kaardi korrus {{level}}",

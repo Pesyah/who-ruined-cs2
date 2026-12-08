@@ -1,3 +1,15 @@
 {
-  "revision": "c29c14dabcdce583ad122128aa14cc59185ae1eb"
+  "revision": "b54378b151c415c536a29a9207e6c9b515626814",
+  "coordinateGrids": {
+    "de_debris": {
+      "overviewSha256": "9765203ebe33aa68548f74fd0f1ac242508413f042b2d57d9971c01d9b623bc4",
+      "imageSha256": "10fa8612e562bb4027cbac61ad1b5d5d09165079918df37a8e3b3e3dca10eaaa",
+      "size": 2048
+    },
+    "de_eldorado": {
+      "overviewSha256": "c4b1cfddf4abffc28b51c8faf2824b1f21b6aeb869a74bc8a91a61a9100f9e62",
+      "imageSha256": "da14d07d792e5cb46ef1bbe66055107f5bee6df84c6b81f97cd22e0dc6d26ff5",
+      "size": 2048
+    }
+  }
 }

@@ -173,6 +173,7 @@
   "replay-canvas-label": "Widok z góry pozycji graczy w wybranej rundzie",
   "replay-eyebrow": "ZAPISANE WSPÓŁRZĘDNE",
   "replay-feed-empty": "Brak ostatnich zdarzeń",
+  "replay-high-quality": "Wysoka jakość grafiki",
   "replay-kill-feed": "Lista eliminacji",
   "replay-loading": "Wczytywanie rekonstrukcji 2D…",
   "replay-map-level": "Poziom mapy {{level}}",

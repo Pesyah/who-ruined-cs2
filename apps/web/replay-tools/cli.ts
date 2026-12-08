@@ -13,6 +13,7 @@ async function main(): Promise<void> {
       game: { type: 'string' },
       input: { type: 'string' },
       exports: { type: 'string' },
+      profile: { type: 'string' },
       'texture-side': { type: 'string' },
       cache: { type: 'string' },
       map: { type: 'string', multiple: true },
@@ -24,11 +25,11 @@ async function main(): Promise<void> {
   if (values.help) {
     console.log('replay:maps:prepare --game <CS2 directory>');
     console.log('replay:maps:prepare --input <authorized GLBs directory> --cache <external cache> [--map <name> ...] [--original] [--preview]');
-    console.log('replay:maps:prepare --exports <local glTF exports> --cache <external cache> [--map <name> ...] [--texture-side 128|256]');
+    console.log('replay:maps:prepare --exports <local glTF exports> --cache <external cache> [--map <name> ...] [--profile performance|high] [--texture-side 128|256 (legacy)]');
     return;
   }
   if (values.game) {
-    if (values.input || values.exports || values.cache || values.map || values.original || values.preview || values['texture-side']) {
+    if (values.input || values.exports || values.cache || values.map || values.original || values.preview || values['texture-side'] || values.profile) {
       throw new Error('--game is an inventory-only command.');
     }
     const root = await realpath(join(values.game, 'game', 'csgo', 'maps'));
@@ -40,7 +41,11 @@ async function main(): Promise<void> {
   }
   const source = values.exports ?? values.input;
   if (!source || !values.cache || (values.exports && (values.input || values.original || values.preview))
-    || (!values.exports && values['texture-side'])) throw new Error('Provide --input or --exports, plus --cache. Use --help.');
+    || (!values.exports && (values['texture-side'] || values.profile))) throw new Error('Provide --input or --exports, plus --cache. Use --help.');
+  const profile = values.profile ?? 'performance';
+  if ((profile !== 'performance' && profile !== 'high') || (values.profile && values['texture-side'])) {
+    throw new Error('Choose either --profile performance|high or a legacy --texture-side.');
+  }
   const textureSide = Number(values['texture-side'] ?? 256);
   if (textureSide !== 128 && textureSide !== 256) throw new Error('--texture-side must be 128 or 256.');
   const repo = fileURLToPath(new URL('../../../', import.meta.url));
@@ -55,7 +60,7 @@ async function main(): Promise<void> {
     try {
       if (!available.includes(map)) throw new Error('No such map directory in the authorized input.');
       const prepared = values.exports
-        ? await (await import('./import-export.js')).importExportedMap(input, cache, map, textureSide)
+        ? await (await import('./import-export.js')).importExportedMap(input, cache, map, profile === 'high' ? 2048 : textureSide)
         : await prepareMap(input, cache, map, values.original ?? false, values.preview ?? false);
       console.log(JSON.stringify(prepared));
     } catch (error) {

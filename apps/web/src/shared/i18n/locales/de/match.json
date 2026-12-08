@@ -169,6 +169,7 @@
   "replay-canvas-label": "Draufsicht der Spielerpositionen in der gewählten Runde",
   "replay-eyebrow": "AUFGEZEICHNETE KOORDINATEN",
   "replay-feed-empty": "Keine aktuellen Ereignisse",
+  "replay-high-quality": "Hohe Grafikqualität",
   "replay-kill-feed": "Ereignisfeed",
   "replay-loading": "2D-Rekonstruktion wird geladen…",
   "replay-map-level": "Kartenebene {{level}}",

@@ -1,3 +1,4 @@
+import { countReplayEventsAtTick } from './playback.js';
 import type { ReplayMapCalibration, ReplayRadarLayer, ReplayRoundArtifact } from '@who-ruined/contracts';
 
 type ReplayFrame = ReplayRoundArtifact['frames'][number];
@@ -37,24 +38,21 @@ function hasPosition(state: ReplayFrame['states'][number], spatial: boolean): bo
   return state[1] !== null && state[2] !== null && (!spatial || state[3] !== null);
 }
 
-export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, interpolate: boolean, spatial = false): PresentedReplayState[] {
+export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, interpolate: boolean, spatial = false,
+  observedLifeAt?: (player: number, tick: number, frameTick: number) => boolean | undefined): PresentedReplayState[] {
   const frames = round.frames;
   if (frames.length === 0 || tick < frames[0]!.tick) return [];
-  let before = frames[0]!;
-  let after = frames.at(-1)!;
-  let beforeIndex = 0;
-  for (let index = 0; index < frames.length; index += 1) {
-    const frame = frames[index]!;
-    if (frame.tick <= tick) { before = frame; beforeIndex = index; }
-    if (frame.tick >= tick) { after = frame; break; }
-  }
+  const beforeIndex = countReplayEventsAtTick(frames, tick) - 1;
+  const before = frames[beforeIndex]!;
+  const after = tick === before.tick ? before : frames[beforeIndex + 1] ?? before;
   const beforeByPlayer = new Map(before.states.map((state) => [state[0], state]));
   const afterByPlayer = new Map(after.states.map((state) => [state[0], state]));
   const previous = frames[beforeIndex - 1];
   const previousByPlayer = new Map(previous?.states.map((state) => [state[0], state]) ?? []);
   const indexes = [...beforeByPlayer.keys()].sort((a, b) => a - b);
   const nominalGap = round.tickRate / round.sampleRateHz;
-  if (spatial && tick > before.tick && (after.tick <= before.tick || after.tick - before.tick > nominalGap * 2.5)) return [];
+  if (tick > before.tick && (after.tick - before.tick > nominalGap * 2.5
+    || (after.tick <= before.tick && (spatial || tick - before.tick > nominalGap)))) return [];
   const canInterpolateFrames = interpolate && after.tick > before.tick && after.tick - before.tick <= nominalGap * 2.5;
   const amount = canInterpolateFrames ? Math.max(0, Math.min(1, (tick - before.tick) / (after.tick - before.tick))) : 0;
   // Aim settles shortly after each recorded update, without anticipating the next sample.
@@ -65,12 +63,14 @@ export function replayStatesAtTick(round: ReplayRoundArtifact, tick: number, int
     const next = afterByPlayer.get(playerIndex);
     if (spatial && (!hasPosition(prior, true) || (tick > before.tick && (!next || !hasPosition(next, true))))) return [];
     const state = asState(prior);
+    const observed = observedLifeAt?.(playerIndex, tick, before.tick);
+    if (observed !== undefined) state.alive = observed;
     const previousState = previousByPlayer.get(playerIndex);
     if (aimAmount < 1 && previousState?.[6] && prior[6] && hasPosition(previousState, spatial) && hasPosition(prior, spatial)) {
       if (previousState[4] !== null && prior[4] !== null) state.yaw = interpolateAngle(previousState[4], prior[4], aimAmount);
       if (previousState[5] !== null && prior[5] !== null) state.pitch = previousState[5] + (prior[5] - previousState[5]) * aimAmount;
     }
-    if (!next || !canInterpolateFrames || prior[6] !== next[6] || !prior[6] || prior[1] === null || prior[2] === null || next[1] === null || next[2] === null) {
+    if (!next || !canInterpolateFrames || prior[6] !== next[6] || !state.alive || !prior[6] || prior[1] === null || prior[2] === null || next[1] === null || next[2] === null) {
       return [state];
     }
     return [{
