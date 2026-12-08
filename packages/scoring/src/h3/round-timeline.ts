@@ -1,3 +1,4 @@
+import { defuseActivityBindings, isDeathState } from '@who-ruined/contracts';
 import type {
   C2S2PreparedSidecar,
   MatchData,
@@ -24,6 +25,7 @@ export type RoundPhase =
 export type RoundStartPlayerEvidence = {
   playerId: string;
   classification: ParticipationSidecar['participation'][number]['classification'];
+  leftBeforeDeath?: true | undefined;
   counted: boolean;
   startObserved: boolean;
   startAlive: boolean | null;
@@ -80,7 +82,8 @@ export type RoundTimelineEntry = {
   actionTypes: string[];
   before: VerifiedGameState;
   after: VerifiedGameState;
-  evidenceSource: 'PARTICIPATION_SIDECAR' | 'NORMALIZED_EVENT' | 'PREPARED_SUPPLEMENT';
+  evidenceSource: 'PARTICIPATION_SIDECAR' | 'NORMALIZED_EVENT' | 'PREPARED_SUPPLEMENT' | 'ENTITY_STATE';
+  observationInterval?: { afterTick: number; throughTick: number };
   confidence: TimelineConfidence;
   stateChangeConfidence: TimelineConfidence;
   attributionConfidence: TimelineConfidence;
@@ -369,7 +372,7 @@ function applyEvent(
   scenario: RoundStartEvidence['scenario'],
   teamByPlayer: ReadonlyMap<string, string>,
 ): ApplyResult {
-  if (event.kind === 'PLAYER_DEATH') return applyDeath(state, event, teamByPlayer);
+  if (isDeathState(event.kind)) return applyDeath(state, event, teamByPlayer);
   return applyObjective(state, event.kind, scenario);
 }
 
@@ -433,8 +436,18 @@ function attributionConfidenceFor(
     : 'UNAVAILABLE';
 }
 
+const informationalEventKinds = new Set([
+  'PLAYER_FLASH_STATE', 'WEAPON_FIRE', 'ITEM_PICKUP', 'ITEM_DROP', 'ITEM_PURCHASE',
+  'PLAYER_SPAWN', 'WEAPON_RELOAD', 'PLAYER_LIFE_STATE',
+  'STATE_TRANSITION', 'RECOVERED_WEAPON_DISCHARGE', 'RECOVERED_BULLET_IMPACT',
+  'ITEM_EQUIP', 'PLAYER_TEAM', 'PLAYER_CONNECT', 'PLAYER_CONNECT_FULL', 'PLAYER_DISCONNECT',
+  'BOT_TAKEOVER', 'BOMB_PICKUP', 'BOMB_DROPPED', 'BOMB_ABORT_PLANT',
+  'SMOKE_EXPIRE', 'DECOY_START', 'DECOY_EXPIRE',
+  'HOSTAGE_FOLLOWS', 'HOSTAGE_STOPS_FOLLOWING', 'HOSTAGE_KILLED',
+]);
+
 function normalizedEvents(match: MatchData): TimelineEvent[] {
-  return match.events.map((event): TimelineEvent => ({
+  return match.events.flatMap((event): TimelineEvent[] => informationalEventKinds.has(event.kind) ? [] : [{
     id: event.id,
     roundId: event.roundId,
     tick: event.tick,
@@ -447,7 +460,7 @@ function normalizedEvents(match: MatchData): TimelineEvent[] {
     aliveByTeamId: event.context?.aliveByTeamId ?? null,
     phase: event.context?.phase ?? 'UNKNOWN',
     source: 'NORMALIZED_EVENT',
-  }));
+  }]);
 }
 
 function supplementalEvents(rows: readonly TimelineSupplementalEvent[]): TimelineEvent[] {
@@ -510,7 +523,7 @@ function applyAtomicTick(
   const reasons = new Set<string>(['SAME_TICK_ORDER_UNAVAILABLE']);
   const deathsByVictim = new Map<string, TimelineEvent[]>();
   for (const event of events) {
-    if (event.kind !== 'PLAYER_DEATH' || !event.targetId) continue;
+    if (!isDeathState(event.kind) || !event.targetId) continue;
     const rows = deathsByVictim.get(event.targetId) ?? [];
     rows.push(event);
     deathsByVictim.set(event.targetId, rows);
@@ -754,12 +767,32 @@ function roundTimeline(
     rows.push(event);
     byTick.set(event.tick, rows);
   }
-  for (const tickEvents of byTick.values()) {
+  const eligible = new Map(candidates.map(event => [event.id, event]));
+  const stopsByTick = new Map<number, { stop: NonNullable<NonNullable<MatchData['primaryEvidence']>['defuseStops']>[number];
+    plant: TimelineEvent; begin: TimelineEvent }>();
+  if (evidence.scenario !== 'HOSTAGE' && match.primaryEvidence?.defuseStops?.length) {
+    const roundEvents = match.events.filter(event => event.roundId === evidence.roundId && event.kind.startsWith('BOMB_'));
+    const legacy = !match.unifiedRecovery?.propagation
+      ? defuseActivityBindings({ rounds: match.rounds, events: roundEvents, primaryEvidence: match.primaryEvidence }) : null;
+    for (const attempt of roundEvents) {
+      const proof = attempt.linkedRecovery;
+      const binding = proof?.method === 'DEFUSE_STOP_FROM_STATE' ? proof : legacy?.get(attempt.id);
+      if (!binding) continue;
+      const begin = eligible.get(attempt.id);
+      const plant = eligible.get('plantEventId' in binding ? binding.plantEventId : binding.plant.id);
+      const stop = match.primaryEvidence.defuseStops[binding.observationIndex];
+      if (!begin || !plant || !stop || stop.firstInactiveTick > evidence.liveEnd) continue;
+      stopsByTick.set(stop.firstInactiveTick, { stop, plant, begin });
+    }
+  }
+  const timelineTicks = [...new Set([...byTick.keys(), ...stopsByTick.keys()])].sort((a, b) => a - b);
+  for (const tick of timelineTicks) {
+    const tickEvents = byTick.get(tick) ?? [];
     const rowIndexes = tickEvents.map((event) => event.rowIndex);
     const ordered = tickEvents.length === 1
       || rowIndexes.every((value): value is number => value !== null)
       && new Set(rowIndexes).size === rowIndexes.length;
-    if (ordered) {
+    if (ordered || tickEvents.length === 0) {
       const beforeTick = cloneState(state);
       const firstEntryIndex = timeline.length;
       for (const event of tickEvents) {
@@ -799,6 +832,20 @@ function roundTimeline(
     for (const reason of snapshotDiagnostics(tickEvents, state, teamIds)) {
       diagnostics.add(reason);
       state.reasons.add(reason);
+    }
+    const observed = stopsByTick.get(tick);
+    if (observed && state.phase === 'DEFUSING') {
+      const { stop, plant, begin } = observed;
+      const before = gameState(state, teamIds);
+      state.phase = 'POSTPLANT';
+      const after = gameState(state, teamIds);
+      timeline.push({
+        tick, order: null, ordering: 'BOUNDARY', eventIds: [], actorIds: [stop.playerId], targetIds: [],
+        actionTypes: ['DEFUSE_ACTIVITY_STOPPED'], before, after, evidenceSource: 'ENTITY_STATE',
+        confidence: after.confidence, stateChangeConfidence: 'CONFIRMED', attributionConfidence: 'CONFIRMED',
+        evidenceAnchorIds: [plant.id, begin.id], uncertaintyReasons: [], advantage: null, sameTick: null,
+        observationInterval: { afterTick: stop.lastActiveTick, throughTick: stop.firstInactiveTick },
+      });
     }
   }
   state = cloneState(state);
@@ -875,6 +922,7 @@ export function roundStartEvidenceFromSidecars(
         playerId: row.playerId,
         classification: row.classification,
         counted: row.counted,
+        ...(row.reason === 'DISCONNECT_WHILE_STILL_ALIVE' ? { leftBeforeDeath: true as const } : {}),
         startObserved: row.evidence.startObserved,
         startAlive: row.evidence.startAlive,
       })),
@@ -889,7 +937,11 @@ export function reconstructRoundTimelines(
 ): RoundTimelineContract {
   const evidenceByRound = new Map(evidenceRows.map((row) => [row.roundId, row]));
   const supplemental = evidenceRows.flatMap((row) => supplementalEvents(row.supplementalEvents));
-  const allEvents = [...normalizedEvents(match), ...supplemental];
+  const hostageKey = ({ roundId, tick, kind, actorId }: TimelineEvent) => JSON.stringify([roundId, tick, kind, actorId]);
+  // The prepared seed retains historical anchors. Prefer the corresponding source
+  // already used by the frozen model when the same action is also in the match.
+  const preparedHostages = new Set(supplemental.map(hostageKey));
+  const allEvents = [...normalizedEvents(match).filter(event => !event.kind.startsWith('HOSTAGE_') || !preparedHostages.has(hostageKey(event))), ...supplemental];
   const eventsById = new Map<string, TimelineEvent[]>();
   const eventsByRound = new Map<string, TimelineEvent[]>();
   for (const event of allEvents) {

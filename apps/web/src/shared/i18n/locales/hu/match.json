@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "A részleges lefedettség nem elegendő",
   "rating-rank-title": "{{rank}}. hely az összesített rangsorban",
   "ratings-unavailable": "Az értékelés még nem érhető el",
+  "recovery-rating-risk": "Egy másik rekonstrukció megváltoztatja a sorrendet vagy a díjakat.",
+  "recovery-risk": "A rekonstruált adatok befolyásolhatják a jelentést",
   "replay-3d-alive": "Életben",
   "replay-3d-approximation": "A karaktermozgás és a gránáteffektek közelítőek. A belső nézet a demó mintáiban rögzített célirányt használja.",
   "replay-3d-camera": "Kamera",

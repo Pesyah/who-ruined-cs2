@@ -11,9 +11,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
-  "dependencies": { "@who-ruined/contracts": "workspace:*" },
+  "dependencies": { "@who-ruined/contracts": "workspace:*", "@who-ruined/features": "workspace:*" },
   "devDependencies": {
-    "@who-ruined/features": "workspace:*",
     "@who-ruined/testkit": "workspace:*"
   }
 }

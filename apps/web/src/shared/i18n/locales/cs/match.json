@@ -135,6 +135,8 @@
   "rating-partial-insufficient": "Částečné pokrytí je nedostatečné",
   "rating-rank-title": "Celkové pořadí {{rank}}",
   "ratings-unavailable": "Hodnocení zatím není dostupné",
+  "recovery-rating-risk": "Alternativní rekonstrukce mění pořadí nebo ocenění.",
+  "recovery-risk": "Rekonstruovaná data mohou ovlivnit report",
   "replay-3d-alive": "Naživu",
   "replay-3d-approximation": "Pohyby postav a efekty granátů jsou přibližné. Pohled z první osoby využívá směr míření zaznamenaný ve vzorcích dema.",
   "replay-3d-camera": "Kamera",

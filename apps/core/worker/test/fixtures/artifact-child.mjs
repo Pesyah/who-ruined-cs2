@@ -17,6 +17,9 @@ await mkdir(path.dirname(outputPath), { recursive: true });
 if (request.outputRelative.includes('optional-equipment-unavailable')) {
   process.exit(65);
 }
+if (request.outputRelative.includes('unsupported-wingman')) {
+  process.exit(66);
+}
 
 if (request.outputRelative.includes('partial-temp')) {
   await writeFile(`${outputPath}.tmp`, 'partial');

@@ -135,6 +135,8 @@
   "rating-partial-insufficient": "Dalinės aprėpties nepakanka",
   "rating-rank-title": "Bendra vieta {{rank}}",
   "ratings-unavailable": "Įvertinimas dar nepasiekiamas",
+  "recovery-rating-risk": "Alternatyvi rekonstrukcija keičia reitingą arba apdovanojimus.",
+  "recovery-risk": "Atkurti duomenys gali paveikti ataskaitą",
   "replay-3d-alive": "Gyvas",
   "replay-3d-approximation": "Veikėjų judesiai ir granatų efektai apytiksliai. Pirmojo asmens vaizdas naudoja demonstracijos mėginiuose įrašytą taikymosi kryptį.",
   "replay-3d-camera": "Kamera",

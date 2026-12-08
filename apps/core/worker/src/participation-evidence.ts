@@ -29,7 +29,7 @@ export function classifyParticipation(
   );
   const disconnects = rows.filter(
     (row) => row.kind === 'player_disconnect'
-      && row.tick > evidence.liveStart
+      && row.tick >= evidence.liveStart
       && row.tick < evidence.liveEnd,
   );
   const entries = rows.filter(
@@ -42,22 +42,26 @@ export function classifyParticipation(
       && row.tick > evidence.liveStart
       && row.tick < evidence.liveEnd,
   );
+  const leftBeforeDeath = disconnects.some(
+    (row) => evidence.deathTick === null || row.tick < evidence.deathTick,
+  );
+  if (leftBeforeDeath && (evidence.startAlive === true || evidence.gameplayEventCount > 0 || entries.length)) {
+    return { classification: 'INTERRUPTED_PARTIAL_ROUND', reason: 'DISCONNECT_WHILE_STILL_ALIVE' };
+  }
   if (
     evidence.startObserved
     && evidence.startAlive === true
     && evidence.startTeamNum === evidence.expectedTeamNum
   ) {
-    const material = disconnects.some(
-      (row) => evidence.deathTick === null || row.tick < evidence.deathTick,
-    );
     return {
-      classification: material ? 'INTERRUPTED_PARTIAL_ROUND' : 'PRESENT_VERIFIED',
-      reason: material
-        ? 'DISCONNECT_WHILE_STILL_ALIVE'
-        : disconnects.length
+      classification: 'PRESENT_VERIFIED',
+      reason: disconnects.length
           ? 'DISCONNECT_AFTER_DEATH'
           : 'VERIFIED_ALIVE_ON_EXPECTED_SIDE_AT_LIVE_START',
     };
+  }
+  if (disconnects.length > 0 && evidence.deathTick !== null && !leftBeforeDeath) {
+    return { classification: 'PRESENT_VERIFIED', reason: 'DISCONNECT_AFTER_DEATH' };
   }
   if (entries.length || evidence.gameplayEventCount > 0) {
     return {
@@ -68,9 +72,7 @@ export function classifyParticipation(
     };
   }
   if (
-    evidence.startObserved
-    && evidence.startAlive === false
-    && ![2, 3].includes(evidence.startTeamNum ?? -1)
+    (!evidence.startObserved || (evidence.startAlive === false && ![2, 3].includes(evidence.startTeamNum ?? -1)))
     && evidence.disconnectedBeforeStart
     && !evidence.reconnectedBeforeStart
   ) {

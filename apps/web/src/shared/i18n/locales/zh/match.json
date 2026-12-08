@@ -129,6 +129,8 @@
   "rating-partial-insufficient": "部分覆盖不足以计算评分",
   "rating-rank-title": "总排名第 {{rank}}",
   "ratings-unavailable": "评分暂不可用",
+  "recovery-rating-risk": "另一种重建结果会改变排名或奖项。",
+  "recovery-risk": "重建数据可能影响报告",
   "replay-3d-alive": "存活",
   "replay-3d-approximation": "角色动作和投掷物效果为近似呈现。第一人称视角使用录像采样时记录的朝向。",
   "replay-3d-camera": "镜头",

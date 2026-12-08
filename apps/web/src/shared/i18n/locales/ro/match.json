@@ -133,6 +133,8 @@
   "rating-partial-insufficient": "Acoperirea parțială este insuficientă",
   "rating-rank-title": "Locul {{rank}} în clasamentul general",
   "ratings-unavailable": "Evaluarea nu este încă disponibilă",
+  "recovery-rating-risk": "O reconstrucție alternativă schimbă clasamentul sau premiile.",
+  "recovery-risk": "Datele reconstruite pot influența raportul",
   "replay-3d-alive": "În viață",
   "replay-3d-approximation": "Mișcările jucătorilor și efectele grenadelor sunt aproximative. Perspectiva la persoana întâi folosește direcția privirii înregistrată în eșantioanele din demo.",
   "replay-3d-camera": "Cameră",

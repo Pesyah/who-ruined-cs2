@@ -135,6 +135,8 @@
   "rating-partial-insufficient": "Čiastočné pokrytie je nedostatočné",
   "rating-rank-title": "Celkové poradie {{rank}}",
   "ratings-unavailable": "Hodnotenie zatiaľ nie je dostupné",
+  "recovery-rating-risk": "Alternatívna rekonštrukcia mení poradie alebo ocenenia.",
+  "recovery-risk": "Rekonštruované údaje môžu ovplyvniť report",
   "replay-3d-alive": "Nažive",
   "replay-3d-approximation": "Pohyby postáv a účinky granátov sú približné. Pohľad z prvej osoby využíva smer mierenia zaznamenaný vo vzorkách dema.",
   "replay-3d-camera": "Kamera",

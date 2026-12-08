@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Kısmi kapsam yetersiz",
   "rating-rank-title": "Genel sıra {{rank}}",
   "ratings-unavailable": "Puan henüz mevcut değil",
+  "recovery-rating-risk": "Alternatif bir yeniden oluşturma sıralamayı veya ödülleri değiştirir.",
+  "recovery-risk": "Yeniden oluşturulan veriler raporu etkileyebilir",
   "replay-3d-alive": "Hayatta",
   "replay-3d-approximation": "Karakter hareketleri ve el bombası efektleri yaklaşık gösterilir. Birinci şahıs görünümü, demonun örnekleme hızında kaydedilen bakış yönünü kullanır.",
   "replay-3d-camera": "Kamera",

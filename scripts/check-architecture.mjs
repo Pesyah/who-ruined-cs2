@@ -20,7 +20,7 @@ const allowedProductionDependencies = new Map([
   ['@who-ruined/parser-adapter', new Set(['@who-ruined/match-domain'])],
   ['@who-ruined/match-domain', new Set(['@who-ruined/contracts'])],
   ['@who-ruined/features', new Set(['@who-ruined/contracts'])],
-  ['@who-ruined/scoring', new Set(['@who-ruined/contracts'])],
+  ['@who-ruined/scoring', new Set(['@who-ruined/contracts', '@who-ruined/features'])],
   ['@who-ruined/database', new Set()],
   [
     '@who-ruined/validation',
@@ -176,11 +176,15 @@ for (const workspacePackage of packages) {
       const isComparison = repositoryPath.startsWith('apps/core/worker/src/rating-comparison/');
       const comparisonTarget = internalTarget?.startsWith('apps/core/worker/src/rating-comparison/');
       const h3Target = specifier === '@who-ruined/scoring/h3' || internalTarget?.startsWith('packages/scoring/src/h3/');
+      const styleEvidence = repositoryPath.startsWith('packages/scoring/src/player-style/') && [
+        'packages/scoring/src/h3/canonical-trades.js', 'packages/scoring/src/h3/round-timeline.js',
+        'packages/scoring/src/h3/economy-evidence.js', 'packages/scoring/src/h3/utility-evidence.js',
+      ].includes(internalTarget);
       if (!isTestOnly && internalTarget && testFilePattern.test(internalTarget)) {
         violations.push(`${repositoryPath}: runtime code depends on test implementation via ${specifier}; move shared code under src`);
       }
       if (!isTestOnly && !isComparison && (comparisonTarget
-        || (h3Target && !h3WorkerConsumers.has(repositoryPath) && !repositoryPath.startsWith('packages/scoring/src/h3/')))) {
+        || (h3Target && !styleEvidence && !h3WorkerConsumers.has(repositoryPath) && !repositoryPath.startsWith('packages/scoring/src/h3/')))) {
         violations.push(`${repositoryPath}: H3 calculation is owned by the worker scoring pipeline; forbidden import ${specifier}`);
       }
       if (!isTestOnly && repositoryPath.startsWith('apps/web/src/') && internalTarget !== null) {

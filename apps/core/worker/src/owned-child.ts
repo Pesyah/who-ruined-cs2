@@ -32,6 +32,7 @@ async function terminateAndWait(child: ChildProcess, graceMs: number): Promise<v
 
 export async function runOwnedChild(options: {
   entrypoint: string;
+  nativeExecutable?: boolean;
   nodeArguments?: readonly string[];
   args?: string[];
   timeoutMs: number;
@@ -40,11 +41,9 @@ export async function runOwnedChild(options: {
   environment?: NodeJS.ProcessEnv;
 }): Promise<OwnedChildResult> {
   const started = performance.now();
-  const child = spawn(process.execPath, [
-    ...(options.nodeArguments ?? []),
-    options.entrypoint,
-    ...(options.args ?? []),
-  ], {
+  const executable = options.nativeExecutable ? options.entrypoint : process.execPath;
+  const entryArguments = options.nativeExecutable ? [] : [...(options.nodeArguments ?? []), options.entrypoint];
+  const child = spawn(executable, [...entryArguments, ...(options.args ?? [])], {
     shell: false,
     windowsHide: true,
     stdio: ['ignore', 'ignore', 'ignore'],

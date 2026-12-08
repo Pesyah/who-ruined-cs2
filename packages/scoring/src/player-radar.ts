@@ -20,6 +20,8 @@ import {
   type PlayerRadarWithConfirmedEvidence,
   type RadarConfirmedValue,
 } from '@who-ruined/contracts';
+import { healthDamage, numericAttribute, type PreparedMatchStatistics } from '@who-ruined/features';
+export { measureEnemyDamage } from '@who-ruined/features';
 import { H2_PARTICIPATION_RATING_POLICY } from './participation-policy.js';
 import { buildStoredParticipationExplanation } from './participation-explanation.js';
 
@@ -258,74 +260,6 @@ function clutchWins(canonical: CanonicalMatchResult, teamByPlayer: ReadonlyMap<s
   return result;
 }
 
-type NumericAttribute =
-  | { status: 'VALID'; value: number }
-  | { status: 'MISSING'; value: null }
-  | { status: 'INVALID'; value: null };
-
-function numericAttribute(
-  event: MatchEvent,
-  key: string,
-  valid: (value: number) => boolean,
-): NumericAttribute {
-  const value = event.attrs[key];
-  if (value === null || value === undefined) return { status: 'MISSING', value: null };
-  if (typeof value !== 'number' || !Number.isFinite(value) || !valid(value)) return { status: 'INVALID', value: null };
-  return { status: 'VALID', value };
-}
-
-type HealthDamage = { actual: number | null; nextHealth: number | null };
-
-function healthDamage(event: MatchEvent, previousHealth: number | null): HealthDamage {
-  const raw = numericAttribute(event, 'rawHealthDamage', (value) => value >= 0);
-  const after = numericAttribute(event, 'healthAfter', (value) => value >= 0 && value <= 100);
-
-  if (previousHealth === null) {
-    return { actual: null, nextHealth: after.status === 'VALID' ? after.value : null };
-  }
-  if (raw.status !== 'VALID') {
-    return { actual: null, nextHealth: after.status === 'VALID' ? after.value : null };
-  }
-
-  const actual = Math.min(raw.value, previousHealth);
-  const expectedAfter = previousHealth - actual;
-  if (after.status === 'MISSING') return { actual, nextHealth: expectedAfter };
-  if (after.status === 'INVALID' || !closeMetric(after.value, expectedAfter)) {
-    return { actual: null, nextHealth: null };
-  }
-  return { actual, nextHealth: after.value };
-}
-
-/** Factual damage for read projections. Counts are separate from the frozen M2/H3 inputs. */
-export function measureEnemyDamage(match: CanonicalMatchResult['artifact']['match'], playerId: string, roundIds: ReadonlySet<string>) {
-  const teamByPlayer = new Map(match.players.map(player => [player.id, player.teamId]));
-  const rounds = new Map<string, { damage: number; he: number; fire: number; hits: number; heHits: number; fireHits: number; complete: boolean; heComplete: boolean; fireComplete: boolean }>();
-  const hpByTarget = new Map<string, number | null>();
-  const hurts = match.events.filter(event => roundIds.has(event.roundId) && isLive(event) && event.kind === 'PLAYER_HURT').sort(eventOrder);
-  for (const event of hurts) {
-    const round = rounds.get(event.roundId) ?? { damage: 0, he: 0, fire: 0, hits: 0, heHits: 0, fireHits: 0, complete: true, heComplete: true, fireComplete: true };
-    rounds.set(event.roundId, round);
-    const relation = teamRelation(teamByPlayer, event);
-    const weapon = event.attrs.weapon;
-    const hpKey = JSON.stringify([event.roundId, event.targetId]);
-    const damage = healthDamage(event, hpByTarget.has(hpKey) ? hpByTarget.get(hpKey)! : 100);
-    if (event.targetId) hpByTarget.set(hpKey, damage.nextHealth);
-    if ((event.actorId !== playerId && event.actorId !== null) || relation === 'SELF' || relation === 'FRIENDLY') continue;
-    if (relation !== 'ENEMY' || damage.actual === null) {
-      round.complete = false;
-      if (typeof weapon !== 'string' || weapon === 'hegrenade') round.heComplete = false;
-      if (typeof weapon !== 'string' || weapon === 'inferno') round.fireComplete = false;
-      continue;
-    }
-    round.damage += damage.actual;
-    round.hits += 1;
-    if (weapon === 'hegrenade') { round.he += damage.actual; round.heHits += 1; }
-    if (weapon === 'inferno') { round.fire += damage.actual; round.fireHits += 1; }
-    if (typeof weapon !== 'string') { round.heComplete = false; round.fireComplete = false; }
-  }
-  return [...rounds.values()];
-}
-
 type UtilityDamage = { he: number; inferno: number; events: MatchEvent[]; complete: boolean };
 
 function utilityDamage(
@@ -333,10 +267,11 @@ function utilityDamage(
   playerId: string,
   teamByPlayer: ReadonlyMap<string, string>,
   roundIds?: ReadonlySet<string>,
+  hp?: PreparedMatchStatistics['hp'],
 ): UtilityDamage {
   const result: UtilityDamage = { he: 0, inferno: 0, events: [], complete: true };
   const hpByRoundPlayer = new Map<string, number | null>();
-  const hurts = canonical.artifact.match.events
+  const hurts = hp?.hurts ?? canonical.artifact.match.events
     .filter((event) => isLive(event) && event.kind === 'PLAYER_HURT')
     .sort(eventOrder);
   for (const event of hurts) {
@@ -350,10 +285,14 @@ function utilityDamage(
       if (ownEvent && (utilityWeapon || weapon === null)) result.complete = false;
       continue;
     }
-    const hpKey = `${event.roundId}:${event.targetId}`;
-    const previousHp = hpByRoundPlayer.has(hpKey) ? hpByRoundPlayer.get(hpKey)! : 100;
-    const damage = healthDamage(event, previousHp);
-    hpByRoundPlayer.set(hpKey, damage.nextHealth);
+    let actual = hp?.actualHpByEvent.get(event.id) ?? null;
+    if (!hp) {
+      const hpKey = `${event.roundId}:${event.targetId}`;
+      const previousHp = hpByRoundPlayer.has(hpKey) ? hpByRoundPlayer.get(hpKey)! : 100;
+      const damage = healthDamage(event, previousHp, Boolean(canonical.artifact.match.unifiedRecovery));
+      hpByRoundPlayer.set(hpKey, damage.nextHealth);
+      actual = damage.actual;
+    }
 
     if (!ownEvent || relation === 'SELF' || relation === 'FRIENDLY') continue;
     if (weapon === null) {
@@ -361,12 +300,12 @@ function utilityDamage(
       continue;
     }
     if (!utilityWeapon) continue;
-    if (relation !== 'ENEMY' || damage.actual === null) {
+    if (relation !== 'ENEMY' || actual === null) {
       result.complete = false;
       continue;
     }
-    if (weapon === 'hegrenade') result.he += damage.actual;
-    else result.inferno += damage.actual;
+    if (weapon === 'hegrenade') result.he += actual;
+    else result.inferno += actual;
     result.events.push(event);
   }
   return result;
@@ -420,6 +359,7 @@ function axisDrafts(
   playerId: string,
   verifiedRounds: number,
   confirmed: RadarConfirmedValue[] | undefined,
+  observations: { openings: MatchEvent[]; clutches: ClutchWin[]; hp: PreparedMatchStatistics['hp'] | undefined },
 ): AxisDraft[] {
   if (!analytics) return playerRadarAxisIds.map((axisId) => unavailable(axisId, verifiedRounds, 'ANALYTICS_MISSING'));
   const verifiedRoundIds = countedRounds(canonical, playerId, verifiedRounds);
@@ -493,7 +433,7 @@ function axisDrafts(
       { metricId: 'TRADE_KILLS', value: scopedTradeFacts.length, unit: 'COUNT' },
     ], tradeEvidence.eventIds, tradeEvidence.roundIds));
 
-  const playerClutches = clutchWins(canonical, teamByPlayer).filter((row) => row.playerId === playerId);
+  const playerClutches = observations.clutches.filter((row) => row.playerId === playerId);
   const allClutchCounts = Object.fromEntries(Object.keys(CLUTCH_WEIGHTS).map((label) => [label, playerClutches.filter((row) => label === `1v${row.opponents}`).length]));
   const clutchSourceConsistent = Object.entries(analytics.clutches).every(([label, count]) => (allClutchCounts[label] ?? 0) === count)
     && Object.entries(allClutchCounts).every(([label, count]) => (analytics.clutches[label] ?? 0) === count);
@@ -507,7 +447,7 @@ function axisDrafts(
       { metricId: 'CLUTCH_POINTS', value: clutchPoints, unit: 'POINTS' },
     ], [], scopedClutches.map((row) => row.roundId)));
 
-  const allOpeningEvents = openingEvents(canonical, teamByPlayer);
+  const allOpeningEvents = observations.openings;
   const ownOpeningKills = allOpeningEvents.filter((event) => event.actorId === playerId);
   const ownOpeningDeaths = allOpeningEvents.filter((event) => event.targetId === playerId);
   const scopedOpeningKills = ownOpeningKills.filter((event) => verifiedRoundIds.has(event.roundId));
@@ -520,8 +460,8 @@ function axisDrafts(
       { metricId: 'OPENING_DEATHS', value: scopedOpeningDeaths.length, unit: 'COUNT' },
     ], scopedOpeningKills.map((event) => event.id), scopedOpeningKills.map((event) => event.roundId)));
 
-  const allUtility = utilityDamage(canonical, playerId, teamByPlayer);
-  const scopedUtility = utilityDamage(canonical, playerId, teamByPlayer, verifiedRoundIds);
+  const allUtility = utilityDamage(canonical, playerId, teamByPlayer, undefined, observations.hp);
+  const scopedUtility = utilityDamage(canonical, playerId, teamByPlayer, verifiedRoundIds, observations.hp);
   const utilitySourceConsistent = analytics.grenades.heEnemyDamage !== null
     && analytics.grenades.infernoEnemyDamage !== null
     && (allUtility.complete
@@ -705,18 +645,22 @@ function hasActiveH2(canonical: CanonicalMatchResult): boolean {
 /** Read-only projection of stored M2/H2/EVP data. It never evaluates either award policy. */
 export function buildPlayerRadar(canonical: HistoricalMatchResult, evpReport: EvpReport | null): PlayerRadarReport;
 export function buildPlayerRadar(canonical: CanonicalMatchResult, evpReport: EvpReport | null): StoredPlayerRadarReport;
-export function buildPlayerRadar(canonical: CanonicalMatchResult, evpReport: EvpReport | null, includeConfirmed: true): PlayerRadarWithConfirmedEvidence;
-export function buildPlayerRadar(canonical: CanonicalMatchResult, evpReport: EvpReport | null, includeConfirmed = false): StoredPlayerRadarReport | PlayerRadarWithConfirmedEvidence {
+export function buildPlayerRadar(canonical: CanonicalMatchResult, evpReport: EvpReport | null, includeConfirmed: true, prepared?: PreparedMatchStatistics): PlayerRadarWithConfirmedEvidence;
+export function buildPlayerRadar(
+  canonical: CanonicalMatchResult, evpReport: EvpReport | null, includeConfirmed = false, prepared?: PreparedMatchStatistics,
+): StoredPlayerRadarReport | PlayerRadarWithConfirmedEvidence {
   const ratingAvailable = canonical.schemaVersion === 'match-result@2' || hasActiveH2(canonical);
   const explanation = ratingAvailable ? buildStoredParticipationExplanation(canonical) : null;
   const explanationByPlayer = new Map(explanation?.players.map((player) => [player.playerId, player]) ?? []);
   const analyticsByPlayer = new Map(canonical.artifact.analytics.players.map((player) => [player.playerId, player]));
   const ratingByPlayer = new Map(canonical.activeRating.players.map((player) => [player.playerId, player]));
   const mvpPlayerId = ratingAvailable ? canonical.activeRating.awards.mvp.playerId : null;
+  const teams = new Map(canonical.artifact.match.players.map(player => [player.id, player.teamId]));
+  const observations = { openings: openingEvents(canonical, teams), clutches: clutchWins(canonical, teams), hp: prepared?.hp };
   const drafts = canonical.artifact.match.players.map((identity) => {
     const rating = ratingByPlayer.get(identity.id);
     const confirmed: RadarConfirmedValue[] | undefined = includeConfirmed ? [] : undefined;
-    const axes = axisDrafts(canonical, analyticsByPlayer.get(identity.id), identity.id, rating?.coverage.verifiedRounds ?? 0, confirmed);
+    const axes = axisDrafts(canonical, analyticsByPlayer.get(identity.id), identity.id, rating?.coverage.verifiedRounds ?? 0, confirmed, observations);
     const h2 = explanationByPlayer.get(identity.id);
     const mvp = identity.id === mvpPlayerId && h2?.rating ? mvpAttributions(canonical, identity.id, h2.rating.families) : new Map();
     return {

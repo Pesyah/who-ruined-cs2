@@ -2,7 +2,8 @@ import { Body, Controller, Get, HttpCode, Inject, Param, Post, Req } from '@nest
 import type { Request } from 'express';
 import { ApiAcceptedResponse, ApiBody, ApiConflictResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiQuery, ApiTags, ApiUnprocessableEntityResponse } from '@nestjs/swagger';
 import type { SchemaObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface.js';
-import { storedParticipationRatingOpenApiSchema, evpReportOpenApiSchema, storedParticipationExplanationOpenApiSchema, storedPlayerRadarOpenApiSchema, playerRadarWithConfirmedEvidenceOpenApiSchema, rescoreRequestSchema } from '@who-ruined/contracts';
+import { adaptivePlayerStyleOpenApiSchema, playerStyleScopeSchema, storedParticipationRatingOpenApiSchema, evpReportOpenApiSchema, storedParticipationExplanationOpenApiSchema, storedPlayerRadarOpenApiSchema, playerRadarWithConfirmedEvidenceOpenApiSchema, rescoreRequestSchema } from '@who-ruined/contracts';
+import { PlayerStyleQueries } from '../../application/use-cases/player-style-queries.js';
 import { ReportQueries } from '../../application/use-cases/report-queries.js';
 import { RescoreMatch, type RescoreMatchRequest } from '../../application/use-cases/rescore-match.js';
 import { assertExactQuery, assertNoPolicySelector, assertOpaqueId, assertPlainObjectWithKeys } from '../../http-validation.js';
@@ -24,15 +25,35 @@ export class ReportsController {
   constructor(
     @Inject(ReportQueries) private readonly queries: ReportQueries,
     @Inject(RescoreMatch) private readonly rescoreMatch: RescoreMatch,
+    @Inject(PlayerStyleQueries) private readonly styles: PlayerStyleQueries,
   ) {}
 
   @Get('matches/:id/analytics')
   @ApiOperation({ operationId: 'MatchesController_analytics', summary: 'Versioned factual M2 analytics without scores or blame labels' })
   analytics(@Param('id') id: string, @Req() request: Request) { assertExactQuery(request, []); return this.queries.analytics(assertOpaqueId(id, 'MATCH_NOT_FOUND')); }
 
+  @Get('matches/:id/reconstruction')
+  @ApiOperation({ summary: 'Stored state transitions and separate diagnostic timing estimates' })
+  @ApiOkResponse({ description: 'state-reconstruction-report@1, or null stateReconstruction for an older or unscanned match' })
+  reconstruction(@Param('id') id: string, @Req() request: Request) {
+    assertExactQuery(request, []);
+    return this.queries.reconstruction(assertOpaqueId(id, 'MATCH_NOT_FOUND'));
+  }
+
   @Get('matches/:id/players/:playerId/analytics')
   @ApiOperation({ operationId: 'MatchesController_playerAnalytics', summary: 'Factual M2 analytics for one match participant' })
   playerAnalytics(@Param('id') id: string, @Param('playerId') playerId: string, @Req() request: Request) { assertExactQuery(request, []); return this.queries.playerAnalytics(assertOpaqueId(id, 'MATCH_NOT_FOUND'), assertOpaqueId(playerId, 'PLAYER_NOT_FOUND')); }
+
+  @Get('matches/:id/players/:playerId/style')
+  @ApiQuery({ name: 'scope', required: false, enum: playerStyleScopeSchema.options })
+  @ApiOperation({ summary: 'Adaptive radar and measured characteristics from the saved match' })
+  @ApiOkResponse({ description: 'player-style@1', schema: adaptivePlayerStyleOpenApiSchema as unknown as SchemaObject })
+  playerStyle(@Param('id') id: string, @Param('playerId') playerId: string, @Req() request: Request) {
+    const { scope } = assertExactQuery(request, ['scope']);
+    const parsed = playerStyleScopeSchema.safeParse(scope ?? 'MATCH');
+    if (!parsed.success) throw new ApiError('INVALID_QUERY', 'Unsupported player style scope.', 422);
+    return this.styles.style(assertOpaqueId(id, 'MATCH_NOT_FOUND'), assertOpaqueId(playerId, 'PLAYER_NOT_FOUND'), parsed.data);
+  }
 
   @Get('matches/:id/experimental-participation-rating')
   @ApiOperation({ operationId: 'MatchesController_participationRating', summary: 'Owner-selected participation rating; policy is server-only and cannot be selected over HTTP' })

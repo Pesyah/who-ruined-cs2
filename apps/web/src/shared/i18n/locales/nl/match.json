@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Gedeeltelijke dekking is onvoldoende",
   "rating-rank-title": "Algemene positie {{rank}}",
   "ratings-unavailable": "Beoordeling nog niet beschikbaar",
+  "recovery-rating-risk": "Een alternatieve reconstructie verandert de rangschikking of de prijzen.",
+  "recovery-risk": "Gereconstrueerde gegevens kunnen het verslag beïnvloeden",
   "replay-3d-alive": "In leven",
   "replay-3d-approximation": "Bewegingen van personages en granaateffecten zijn benaderingen. Het eerstepersoonsperspectief volgt de op de meetmomenten van de demo vastgelegde kijkrichting.",
   "replay-3d-camera": "Camera",

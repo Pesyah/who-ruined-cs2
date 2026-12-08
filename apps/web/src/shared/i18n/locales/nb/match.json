@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Delvis dekning er utilstrekkelig",
   "rating-rank-title": "Samlet plassering {{rank}}",
   "ratings-unavailable": "Vurdering ikke tilgjengelig ennå",
+  "recovery-rating-risk": "En alternativ rekonstruksjon endrer rangeringen eller utmerkelsene.",
+  "recovery-risk": "Rekonstruerte data kan påvirke rapporten",
   "replay-3d-alive": "I live",
   "replay-3d-approximation": "Figurbevegelser og granateffekter er omtrentlige. Førstepersonsvisningen bruker sikteretningen registrert ved demoprøvene.",
   "replay-3d-camera": "Kamera",

@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Qismən əhatə kifayət deyil",
   "rating-rank-title": "Ümumi reytinqdə {{rank}}-ci yer",
   "ratings-unavailable": "Reytinq hələ əlçatan deyil",
+  "recovery-rating-risk": "Alternativ bərpa sıralamanı və ya mükafatları dəyişir.",
+  "recovery-risk": "Bərpa edilmiş məlumat hesabatı dəyişə bilər",
   "replay-3d-alive": "Sağdır",
   "replay-3d-approximation": "Oyunçuların hərəkəti və qumbara effektləri təxminidir. Birinci şəxs görünüşü demoda nümunələr üzrə qeydə alınan baxış istiqamətindən istifadə edir.",
   "replay-3d-camera": "Kamera",

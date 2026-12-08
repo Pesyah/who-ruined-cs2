@@ -133,6 +133,8 @@
   "rating-partial-insufficient": "Djelomična pokrivenost nije dovoljna",
   "rating-rank-title": "Ukupni poredak {{rank}}",
   "ratings-unavailable": "Ocjena još nije dostupna",
+  "recovery-rating-risk": "Alternativna rekonstrukcija mijenja poredak ili nagrade.",
+  "recovery-risk": "Rekonstruirani podaci mogu utjecati na izvještaj",
   "replay-3d-alive": "Živ",
   "replay-3d-approximation": "Kretanje likova i učinci granata približni su. Pogled iz prvog lica koristi smjer ciljanja zabilježen u uzorcima snimke.",
   "replay-3d-camera": "Kamera",

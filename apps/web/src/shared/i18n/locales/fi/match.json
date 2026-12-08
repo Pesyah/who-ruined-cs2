@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Osittainen kattavuus ei riitä",
   "rating-rank-title": "Kokonaissija {{rank}}",
   "ratings-unavailable": "Arvio ei ole vielä saatavilla",
+  "recovery-rating-risk": "Vaihtoehtoinen rekonstruktio muuttaa sijoituksia tai palkintoja.",
+  "recovery-risk": "Rekonstruoidut tiedot voivat vaikuttaa raporttiin",
   "replay-3d-alive": "Elossa",
   "replay-3d-approximation": "Hahmojen liikkeet ja kranaattien tehosteet ovat likimääräisiä. Ensimmäisen persoonan näkymä käyttää demossa näytteenottohetkellä tallennettua tähtäyssuuntaa.",
   "replay-3d-camera": "Kamera",

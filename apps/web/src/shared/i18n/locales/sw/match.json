@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Ufunikaji wa sehemu hautoshi",
   "rating-rank-title": "Nafasi ya jumla {{rank}}",
   "ratings-unavailable": "Ukadiriaji bado haupatikani",
+  "recovery-rating-risk": "Uundaji upya wa njia nyingine hubadilisha nafasi au tuzo.",
+  "recovery-risk": "Data iliyoundwa upya inaweza kuathiri ripoti",
   "replay-3d-alive": "Hai",
   "replay-3d-approximation": "Mwendo wa wahusika na athari za maguruneti zinaonyeshwa takriban. Mwonekano wa mtu wa kwanza hutumia mwelekeo wa kulenga uliorekodiwa katika sampuli za demo.",
   "replay-3d-camera": "Kamera",

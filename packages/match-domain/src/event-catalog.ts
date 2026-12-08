@@ -1,0 +1,18 @@
+export const matchEventKinds: Readonly<Record<string, string>> = {
+  player_death: 'PLAYER_DEATH', player_hurt: 'PLAYER_HURT', player_blind: 'PLAYER_BLIND',
+  player_falldamage: 'PLAYER_FALL_DAMAGE',
+  player_spawn: 'PLAYER_SPAWN', player_team: 'PLAYER_TEAM', player_connect: 'PLAYER_CONNECT',
+  player_connect_full: 'PLAYER_CONNECT_FULL', player_disconnect: 'PLAYER_DISCONNECT', bot_takeover: 'BOT_TAKEOVER',
+  weapon_reload: 'WEAPON_RELOAD', item_equip: 'ITEM_EQUIP',
+  bomb_beginplant: 'BOMB_BEGIN_PLANT', bomb_abortplant: 'BOMB_ABORT_PLANT',
+  bomb_begindefuse: 'BOMB_BEGIN_DEFUSE', bomb_abortdefuse: 'BOMB_ABORT_DEFUSE',
+  bomb_planted: 'BOMB_PLANTED', bomb_defused: 'BOMB_DEFUSED', bomb_exploded: 'BOMB_EXPLODED',
+  bomb_pickup: 'BOMB_PICKUP', bomb_dropped: 'BOMB_DROPPED',
+  hostage_follows: 'HOSTAGE_FOLLOWS', hostage_stops_following: 'HOSTAGE_STOPS_FOLLOWING',
+  hostage_hurt: 'HOSTAGE_HURT', hostage_killed: 'HOSTAGE_KILLED', hostage_rescued: 'HOSTAGE_RESCUED',
+  hostage_rescued_all: 'HOSTAGES_ALL_RESCUED', hostage_call_for_help: 'HOSTAGE_CALL_FOR_HELP',
+  flashbang_detonate: 'FLASH_DETONATE', hegrenade_detonate: 'HE_DETONATE',
+  smokegrenade_detonate: 'SMOKE_DETONATE', smokegrenade_expired: 'SMOKE_EXPIRE',
+  inferno_startburn: 'INFERNO_START', inferno_expire: 'INFERNO_EXPIRE', inferno_extinguish: 'INFERNO_EXPIRE',
+  decoy_started: 'DECOY_START', decoy_detonate: 'DECOY_EXPIRE',
+};

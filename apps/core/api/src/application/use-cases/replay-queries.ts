@@ -19,7 +19,7 @@ export class ReplayQueries {
 
   async metadata(id: string, version: 1 | 2 = 1): Promise<ReplayMetadata> {
     const match = await this.storedMatches.match(id);
-    const index = await this.replay.readIndex(match.matchId, match.fileSha256);
+    const index = await this.replay.readIndex(match.matchId, match.fileSha256, match.unifiedRecovery?.replayRevision);
     if (!index) {
       return replayMetadataSchema.parse({
         schemaVersion: version === 2 ? 'm4.7-replay-metadata@2' : 'm4.7-replay-metadata@1',
@@ -81,7 +81,7 @@ export class ReplayQueries {
   async round(id: string, roundId: string, version: 1 | 2): Promise<ReplayRoundArtifact | ReplayRoundWithVisuals>;
   async round(id: string, roundId: string, version: 1 | 2 = 1): Promise<ReplayRoundArtifact | ReplayRoundWithVisuals> {
     const match = await this.storedMatches.match(id);
-    const index = await this.replay.readIndex(match.matchId, match.fileSha256);
+    const index = await this.replay.readIndex(match.matchId, match.fileSha256, match.unifiedRecovery?.replayRevision);
     if (!index) throw new ApplicationError('REPLAY_UNAVAILABLE', 'Для этого матча координаты 2D-реконструкции не сохранены.', 409);
     const replay = await this.replay.readRound(index, roundId);
     if (version === 1) return replay;

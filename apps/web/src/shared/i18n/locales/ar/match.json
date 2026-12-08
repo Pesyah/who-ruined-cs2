@@ -139,6 +139,8 @@
   "rating-partial-insufficient": "التغطية الجزئية غير كافية",
   "rating-rank-title": "الترتيب العام {{rank}}",
   "ratings-unavailable": "التقييم غير متاح بعد",
+  "recovery-rating-risk": "إعادة بناء بديلة تغيّر الترتيب أو الجوائز.",
+  "recovery-risk": "قد تؤثر البيانات المعاد بناؤها في التقرير",
   "replay-3d-alive": "حي",
   "replay-3d-approximation": "حركة الشخصيات وتأثيرات القنابل تقريبية. يستخدم منظور الشخص الأول اتجاه التصويب المسجّل في عينات تسجيل المباراة.",
   "replay-3d-camera": "الكاميرا",

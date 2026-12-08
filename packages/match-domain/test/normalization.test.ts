@@ -19,7 +19,10 @@ describe('parser-neutral normalization input', () => {
 
     const match = normalizeSnapshot(input);
 
-    expect(digest(match)).toBe('e73523157a910d11754cfb1d7b0157ce49b19573f06be690058def6cdfed4e7a');
+    expect(digest(match)).toBe('317a6f8c4a5733991e321fb5ecd5f3adb41b179bb6cf73885b0d03f0c881d77c');
+    expect(match.players).toEqual([]);
+    expect(match.events).toEqual([]);
+    expect(match.unifiedRecovery?.propagation?.firstWaveFacts).toBe(0);
     expect(match.quality).toBe('PARTIAL');
     expect(match.qualityIssues.map((issue) => issue.code)).toContain('ROSTER_UNVERIFIED');
     expect(match.qualityIssues.map((issue) => issue.code)).toContain('ROUNDS_MISSING');

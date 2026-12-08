@@ -133,6 +133,8 @@
   "rating-partial-insufficient": "A cobertura parcial é insuficiente",
   "rating-rank-title": "Posição geral {{rank}}",
   "ratings-unavailable": "Avaliação ainda indisponível",
+  "recovery-rating-risk": "Uma reconstrução alternativa altera a classificação ou os prêmios.",
+  "recovery-risk": "Os dados reconstruídos podem afetar o relatório",
   "replay-3d-alive": "Vivo",
   "replay-3d-approximation": "O movimento dos personagens e os efeitos das granadas são aproximados. A vista em primeira pessoa usa a mira registada em cada amostra da demo.",
   "replay-3d-camera": "Câmara",

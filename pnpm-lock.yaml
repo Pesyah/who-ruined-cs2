@@ -361,10 +361,10 @@ importers:
       '@who-ruined/contracts':
         specifier: workspace:*
         version: link:../contracts
-    devDependencies:
       '@who-ruined/features':
         specifier: workspace:*
         version: link:../features
+    devDependencies:
       '@who-ruined/testkit':
         specifier: workspace:*
         version: link:../testkit

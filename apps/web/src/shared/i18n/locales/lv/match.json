@@ -133,6 +133,8 @@
   "rating-partial-insufficient": "Daļējs pārklājums nav pietiekams",
   "rating-rank-title": "Kopējā vieta {{rank}}",
   "ratings-unavailable": "Vērtējums vēl nav pieejams",
+  "recovery-rating-risk": "Alternatīva rekonstrukcija maina rangu vai balvu sadalījumu.",
+  "recovery-risk": "Rekonstruētie dati var ietekmēt pārskatu",
   "replay-3d-alive": "Dzīvs",
   "replay-3d-approximation": "Tēlu kustības un granātu efekti ir aptuveni. Pirmās personas skats izmanto demonstrācijas paraugos ierakstīto skatiena virzienu.",
   "replay-3d-camera": "Kamera",

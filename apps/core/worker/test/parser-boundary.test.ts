@@ -47,6 +47,10 @@ async function parse(
 }
 
 describe('isolated parser artifact boundary', () => {
+  it('preserves the Wingman rejection across the bounded parser child', async () => {
+    await expect(parse('worker-tmp/unsupported-wingman.snapshot.json.gz'))
+      .rejects.toThrow('UNSUPPORTED_WINGMAN');
+  });
   it('identifies the equipment-only capability failure without weakening the primary parse boundary', async () => {
     const options = {
       dataRoot: await root(), rawRelative: 'uploads/synthetic.dem', config: config(),

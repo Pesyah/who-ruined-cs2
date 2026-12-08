@@ -32,7 +32,7 @@ export const c2s2PreparedSidecarSchema = z.object({
   physicalAnchors: z.array(z.object({ profileKey: id, anchorId: id, components: z.record(z.string(), z.number()), tags: z.array(z.string()) })),
   contextTagRegistry: z.array(z.enum(['OPENING','TRADE','FAST_TRADE','MULTI_KILL','DISADVANTAGE','ALIVE_LEAD_TAKEN','POSTPLANT','FLASH_ASSIST','FLASH_TEAM_KILL_WINDOW','FLASH_TEAM_DAMAGE_WINDOW','LOW_EQUIP_COMBAT'])).length(11).refine((tags) => new Set(tags).size === 11),
   contextTags: z.array(z.object({ profileKey: id, anchorId: id, tag: z.enum(['OPENING','TRADE','FAST_TRADE','MULTI_KILL','DISADVANTAGE','ALIVE_LEAD_TAKEN','POSTPLANT','FLASH_ASSIST','FLASH_TEAM_KILL_WINDOW','FLASH_TEAM_DAMAGE_WINDOW','LOW_EQUIP_COMBAT']) })),
-  preparedProfiles: z.array(c2s2PreparedProfileSchema).length(10)
+  preparedProfiles: z.array(c2s2PreparedProfileSchema).max(64)
 });
 export type C2S2PreparedSidecar = z.infer<typeof c2s2PreparedSidecarSchema>;
 export type C2S2PreparedProfileDto = z.infer<typeof c2s2PreparedProfileSchema>;
@@ -82,7 +82,7 @@ export const participationSidecarSchema = z.object({
     unknownRounds: z.number().int().nonnegative(), globalExcludedRounds: z.number().int().nonnegative(),
     tRounds: z.number().int().nonnegative(), ctRounds: z.number().int().nonnegative(),
     countedRoundIds: z.array(id), excludedRoundIds: z.array(id), prepared: c2s2PreparedProfileSchema
-  })).length(10),
+  })).max(64),
   provenance: z.object({
     source: z.literal('RAW_DEMO_EVENTS_AND_TICKS'), lifecycleEvents: z.array(z.string()),
     contextTags: z.array(z.string()), s2AppliedBy: z.string().min(1)

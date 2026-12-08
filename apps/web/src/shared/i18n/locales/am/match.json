@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "ከፊል ሽፋን በቂ አይደለም",
   "rating-rank-title": "አጠቃላይ ደረጃ {{rank}}",
   "ratings-unavailable": "ደረጃ ገና አይገኝም",
+  "recovery-rating-risk": "ሌላ መልሶ ግንባታ ደረጃውን ወይም ሽልማቶቹን ይቀይራል።",
+  "recovery-risk": "ዳግም የተገነባው መረጃ ሪፖርቱን ሊነካ ይችላል",
   "replay-3d-alive": "በሕይወት",
   "replay-3d-approximation": "የገጸ ባህሪያት እንቅስቃሴና የቦምብ ተፅዕኖዎች ግምታዊ ናቸው። የመጀመሪያ ሰው እይታ በዴሞ ናሙናዎች የተመዘገበውን የዒላማ አቅጣጫ ይጠቀማል።",
   "replay-3d-camera": "ካሜራ",

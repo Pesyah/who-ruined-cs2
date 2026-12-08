@@ -1,7 +1,16 @@
-import type { MatchAnalytics, MatchData, MatchEvent, PlayerAnalytics } from '@who-ruined/contracts';
+import { eventHistoryComplete, hasExternalDamageSource, isDeathState, type MatchAnalytics, type MatchData, type MatchEvent, type PlayerAnalytics } from '@who-ruined/contracts';
+
+import type { PlayerRoundScope } from './kast.js';
+import { prepareMatchStatistics } from './match-statistics.js';
+import { TRADE_WINDOW_SECONDS } from './trades.js';
+
+export { buildCanonicalTradeLinks, H2_E2_TRADE_CONTRACT_VERSION, TRADE_WINDOW_SECONDS,
+  type CanonicalTradeLink, type CanonicalTradeResult, type SameTickPolicy } from './trades.js';
+export { measureKastRounds, playerRoundScope, statisticsTrades, storedKastRoundCount, type PlayerRoundScope } from './kast.js';
+export { healthDamage, measureEnemyDamage, numericAttribute, prepareDamageMeasurements } from './damage.js';
+export { prepareMatchStatistics, type PreparedMatchStatistics } from './match-statistics.js';
 
 export const FEATURE_VERSION = 'm2-0.1.0' as const;
-export const TRADE_WINDOW_SECONDS = 5 as const;
 
 type Fact = PlayerAnalytics['facts'][number];
 type MutableMetrics = Omit<PlayerAnalytics, 'facts'> & { facts: Fact[] };
@@ -37,105 +46,152 @@ function addFact(metrics: MutableMetrics, category: Fact['category'], kind: stri
   metrics.facts.push({ category, kind, roundId: event.roundId, eventId: event.id, value });
 }
 
-function nullableIncrement(value: number | null, amount = 1): number | null {
-  return value === null ? null : value + amount;
+function addObserved(value: number | null, amount = 1): number {
+  return (value ?? 0) + amount;
 }
 
-export function computeMatchAnalytics(match: MatchData, generatedAt = new Date().toISOString()): MatchAnalytics {
+export function computeMatchAnalytics(
+  match: MatchData, generatedAt = new Date().toISOString(), scope?: PlayerRoundScope,
+  prepared = prepareMatchStatistics(match, scope),
+): MatchAnalytics {
+  const rounds = new Map(match.rounds.map(round => [round.id, round]));
   const teamByPlayer = new Map(match.players.map((player) => [player.id, player.teamId]));
-  const liveEvents = match.events.filter((event) => event.context?.phase === 'LIVE' && event.kind !== 'PLAYER_DEATH_NONLIVE');
-  const deaths = liveEvents.filter((event) => event.kind === 'PLAYER_DEATH').sort((a, b) => a.tick - b.tick || a.source.rowIndex - b.source.rowIndex);
-  const hurts = liveEvents.filter((event) => event.kind === 'PLAYER_HURT').sort((a, b) => a.tick - b.tick || a.source.rowIndex - b.source.rowIndex);
+  const { live: liveEvents, deaths, hp: { hurts, actualHpByEvent }, kast: kastByPlayer } = prepared;
+  const deathStates = liveEvents.filter(event => isDeathState(event.kind)).sort((a, b) => a.tick - b.tick || a.source.rowIndex - b.source.rowIndex);
   const blinds = liveEvents.filter((event) => event.kind === 'PLAYER_BLIND');
   const economyEvents = match.events.filter((event) => event.kind === 'ECONOMY_SNAPSHOT');
-  const damageAvailability = hurts.length === 0 ? 'UNAVAILABLE' : hurts.every((event) => numberAttr(event, 'rawHealthDamage') !== null) ? 'AVAILABLE' : 'PARTIAL';
-  const flashAvailability = blinds.length === 0 ? 'UNAVAILABLE' : blinds.every((event) => numberAttr(event, 'blindDuration') !== null) ? 'AVAILABLE' : 'PARTIAL';
-  const economyAvailability = economyEvents.length === 0 ? 'UNAVAILABLE' : economyEvents.every((event) => numberAttr(event, 'equipmentValue') !== null) ? 'AVAILABLE' : 'PARTIAL';
-  const aliveAvailability = deaths.length === 0 ? 'UNAVAILABLE' : deaths.every((event) => event.context?.aliveByTeamId !== null && event.context?.aliveByTeamId !== undefined) ? 'AVAILABLE' : 'PARTIAL';
-  const damageKnown = damageAvailability !== 'UNAVAILABLE';
-  const flashKnown = flashAvailability !== 'UNAVAILABLE';
-
-  const metrics = new Map<string, MutableMetrics>(match.players.map((player) => [player.id, {
-    playerId: player.id, teamId: player.teamId, roundsPlayed: match.rounds.length,
-    kills: 0, deaths: 0, assists: 0, kdaRatio: null,
-    enemyDamage: damageKnown ? 0 : null, teamDamage: damageKnown ? 0 : null, adr: null,
-    kastRounds: 0, kastPercent: null, survivedRounds: 0,
-    openingKills: 0, openingDeaths: 0, tradeKills: 0, deathsTraded: 0, untradedDeaths: 0, tradeParticipation: 0,
-    multiKills: { two: 0, three: 0, four: 0, five: 0 }, clutches: {}, killsWithAdvantage: aliveAvailability === 'UNAVAILABLE' ? null : 0, killsAtDisadvantage: aliveAvailability === 'UNAVAILABLE' ? null : 0,
-    teamKills: 0, suicides: 0, bomb: { plants: 0, defuses: 0, explosions: 0 },
-    grenades: {
-      flashesThrown: 0, enemiesFlashed: flashKnown ? 0 : null, teammatesFlashed: flashKnown ? 0 : null, enemyBlindSeconds: flashKnown ? 0 : null, teamBlindSeconds: flashKnown ? 0 : null,
-      heThrown: 0, heEnemyDamage: damageKnown ? 0 : null, heTeamDamage: damageKnown ? 0 : null,
-      infernosStarted: 0, infernoEnemyDamage: damageKnown ? 0 : null, infernoTeamDamage: damageKnown ? 0 : null,
-      smokesThrown: 0, smokeEffectiveness: null
-    },
-    economy: { availability: economyAvailability, freezeEquipmentValueTotal: economyAvailability === 'UNAVAILABLE' ? null : 0, freezeRoundsObserved: economyAvailability === 'UNAVAILABLE' ? null : 0, money: null },
-    facts: []
-  }]));
-
-  const enemyDeath = (event: MatchEvent): boolean => event.actorId !== null
-    && event.targetId !== null
-    && event.actorId !== event.targetId
-    && teamRelation(teamByPlayer, event.actorId, event.targetId) === 'ENEMY';
-  const usedTradeKills = new Set<string>();
-  const tradedDeaths = new Set<string>();
-  const tickRate = match.tickRate;
-  if (tickRate !== null) {
-    for (const original of deaths.filter(enemyDeath)) {
-      const revenge = deaths.find((candidate) => candidate.roundId === original.roundId
-        && !usedTradeKills.has(candidate.id)
-        && enemyDeath(candidate)
-        && (candidate.tick > original.tick || candidate.tick === original.tick && candidate.source.rowIndex > original.source.rowIndex)
-        && (candidate.tick - original.tick) / tickRate <= TRADE_WINDOW_SECONDS
-        && candidate.actorId !== null
-        && candidate.targetId === original.actorId
-        && original.targetId !== null
-        && teamRelation(teamByPlayer, candidate.actorId, original.targetId) === 'FRIENDLY');
-      if (!revenge) continue;
-      usedTradeKills.add(revenge.id); tradedDeaths.add(original.id);
+  const deathGaps = new Set(deaths.filter(event => !event.targetId || !teamByPlayer.has(event.targetId)
+    || (!event.actorId && event.attrs.weapon == null)).map(event => event.roundId));
+  const blindTargets = new Set(blinds.map(event => `${event.roundId}:${event.tick}:${event.targetId}`));
+  const flashGaps = new Set(liveEvents.filter(event => event.kind === 'PLAYER_FLASH_STATE'
+    && !blindTargets.has(`${event.roundId}:${event.tick}:${event.targetId}`)).map(event => event.roundId));
+  for (const event of blinds) {
+    if (!event.actorId || !teamByPlayer.has(event.actorId) || !event.targetId || !teamByPlayer.has(event.targetId)) {
+      flashGaps.add(event.roundId);
     }
   }
+  const openActionRounds = new Map<string, Set<string>>();
+  for (const event of liveEvents) if (!event.actorId && !event.localParticipants?.actorId) {
+    const disputed = openActionRounds.get(event.kind) ?? new Set<string>();
+    disputed.add(event.roundId);
+    openActionRounds.set(event.kind, disputed);
+  }
+  const observed = (kind: string, rows: readonly MatchEvent[], usable: (event: MatchEvent) => boolean, gaps = new Set<string>()): MatchAnalytics['availability']['damage'] => {
+    const incomplete = new Set(gaps);
+    for (const event of rows) if (!usable(event)) incomplete.add(event.roundId);
+    const closed = match.rounds.filter(round => eventHistoryComplete(round, kind) && !incomplete.has(round.id)).length;
+    if (closed === 0 && !rows.some(usable)) return 'UNAVAILABLE';
+    return closed === match.rounds.length ? 'AVAILABLE' : 'PARTIAL';
+  };
+  const damageAvailability = observed('PLAYER_HURT', hurts, event => actualHpByEvent.get(event.id) != null
+    && (hasExternalDamageSource(event) || (!!event.actorId && !!event.targetId && teamByPlayer.has(event.actorId) && teamByPlayer.has(event.targetId))));
+  const flashAvailability = observed('PLAYER_BLIND', blinds, event => numberAttr(event, 'blindDuration') !== null
+    && !!event.actorId && !!event.targetId && teamByPlayer.has(event.actorId) && teamByPlayer.has(event.targetId), flashGaps);
+  const knownEquipment = economyEvents.filter(event => event.actorId && numberAttr(event, 'equipmentValue') !== null);
+  const economyAvailability = knownEquipment.length === 0 ? 'UNAVAILABLE'
+    : knownEquipment.length === economyEvents.length ? 'AVAILABLE' : 'PARTIAL';
+  const aliveAvailability = deaths.length === 0 ? 'UNAVAILABLE' : deaths.every((event) => event.context?.aliveByTeamId !== null && event.context?.aliveByTeamId !== undefined) ? 'AVAILABLE' : 'PARTIAL';
+
+  const { links: trades } = prepared.trades;
+  const roundComplete = (id: string, kind: string) => eventHistoryComplete(rounds.get(id), kind)
+    && (kind === 'PLAYER_DEATH' ? !deathGaps.has(id) : kind === 'PLAYER_BLIND' ? !flashGaps.has(id) && !openActionRounds.get(kind)?.has(id)
+      : !openActionRounds.get(kind)?.has(id));
+  const knownZero = (playerId: string, kind: string) => kastByPlayer.get(playerId)?.some(row => roundComplete(row.roundId, kind)) ? 0 : null;
+  const uncertainFriendlyDamage = new Map<string, MatchEvent[]>();
+  for (const event of hurts) {
+    if (hasExternalDamageSource(event) || event.actorId === event.targetId && event.actorId !== null) continue;
+    const actorTeam = event.actorId ? teamByPlayer.get(event.actorId) : undefined;
+    const targetTeam = event.targetId ? teamByPlayer.get(event.targetId) : undefined;
+    if (actorTeam && targetTeam && actorTeam !== targetTeam) continue;
+    if (actorTeam && targetTeam && weapon(event) !== null && actualHpByEvent.get(event.id) != null) continue;
+    const pending = uncertainFriendlyDamage.get(event.roundId) ?? [];
+    pending.push(event);
+    uncertainFriendlyDamage.set(event.roundId, pending);
+  }
+  const knownFriendlyZero = (playerId: string, channel?: string) => kastByPlayer.get(playerId)?.some(({ roundId }) =>
+    eventHistoryComplete(rounds.get(roundId), 'PLAYER_HURT') && !uncertainFriendlyDamage.get(roundId)?.some(event => {
+      if (event.actorId && teamByPlayer.has(event.actorId) && event.actorId !== playerId) return false;
+      if (event.targetId && teamByPlayer.has(event.targetId) && teamByPlayer.get(event.targetId) !== teamByPlayer.get(playerId)) return false;
+      const source = weapon(event);
+      return channel ? source === null || source === channel : actualHpByEvent.get(event.id) == null
+        || !event.targetId || !teamByPlayer.has(event.targetId) || !event.actorId || !teamByPlayer.has(event.actorId);
+    })) ? 0 : null;
+  const combatCount = (playerId: string) => knownZero(playerId, 'PLAYER_DEATH');
+  const bombScenario = match.map?.toLowerCase().startsWith('de_') ?? false;
+  const objectiveCount = (playerId: string, kind: string) => bombScenario ? knownZero(playerId, kind) : null;
+
+  const metrics = new Map<string, MutableMetrics>(match.players.map((player) => [player.id, {
+    playerId: player.id, teamId: player.teamId, roundsPlayed: kastByPlayer.get(player.id)?.length ?? 0,
+    kills: combatCount(player.id), deaths: combatCount(player.id), assists: combatCount(player.id), kdaRatio: null,
+    enemyDamage: null, teamDamage: knownFriendlyZero(player.id), adr: null,
+    kastRounds: null, kastPercent: null, survivedRounds: null,
+    openingKills: combatCount(player.id), openingDeaths: combatCount(player.id),
+    tradeKills: match.tickRate !== null ? combatCount(player.id) : null, deathsTraded: match.tickRate !== null ? combatCount(player.id) : null,
+    untradedDeaths: null, tradeParticipation: null,
+    multiKills: { two: 0, three: 0, four: 0, five: 0 }, clutches: {}, killsWithAdvantage: aliveAvailability === 'UNAVAILABLE' ? null : 0, killsAtDisadvantage: aliveAvailability === 'UNAVAILABLE' ? null : 0,
+    teamKills: combatCount(player.id), suicides: combatCount(player.id),
+    bomb: { plants: objectiveCount(player.id, 'BOMB_PLANTED'), defuses: objectiveCount(player.id, 'BOMB_DEFUSED'), explosions: objectiveCount(player.id, 'BOMB_EXPLODED') },
+    grenades: {
+      flashesThrown: knownZero(player.id, 'FLASH_DETONATE'), enemiesFlashed: knownZero(player.id, 'PLAYER_BLIND'),
+      teammatesFlashed: knownZero(player.id, 'PLAYER_BLIND'), enemyBlindSeconds: null, teamBlindSeconds: null,
+      heThrown: knownZero(player.id, 'HE_DETONATE'), heEnemyDamage: null, heTeamDamage: knownFriendlyZero(player.id, 'hegrenade'),
+      infernosStarted: knownZero(player.id, 'INFERNO_START'), infernoEnemyDamage: null, infernoTeamDamage: knownFriendlyZero(player.id, 'inferno'),
+      smokesThrown: knownZero(player.id, 'SMOKE_DETONATE'), smokeEffectiveness: null
+    },
+    economy: { availability: 'UNAVAILABLE', freezeEquipmentValueTotal: null, freezeRoundsObserved: null, money: null },
+    facts: []
+  }]));
+  const duringPlay = (playerId: string | null, roundId: string) => playerId !== null
+    && (!scope || scope.played.get(playerId)?.has(roundId)) ? metrics.get(playerId) : undefined;
+
+  const enemyDeath = (event: MatchEvent) => prepared.enemyKillIds.has(event.id);
+  const usedTradeKills = new Set(trades.map(trade => trade.revengeDeathEventId));
+  const tradedDeaths = new Set(trades.map(trade => trade.originalDeathEventId));
 
   const killsByRoundPlayer = new Map<string, number>();
-  const kastByRoundPlayer = new Set<string>();
-  const deadByRoundPlayer = new Set<string>();
   for (const event of deaths) {
-    const actor = event.actorId ? metrics.get(event.actorId) : undefined;
-    const target = event.targetId ? metrics.get(event.targetId) : undefined;
-    if (target) { target.deaths = nullableIncrement(target.deaths); deadByRoundPlayer.add(`${event.roundId}:${target.playerId}`); addFact(target, 'NEUTRAL', 'DEATH', event); }
-    if (boolAttr(event, 'suicide') === true && actor) { actor.suicides = nullableIncrement(actor.suicides); addFact(actor, 'ERROR', 'SUICIDE', event); }
-    else if (boolAttr(event, 'friendlyFire') === true && actor) { actor.teamKills = nullableIncrement(actor.teamKills); addFact(actor, 'ERROR', 'TEAM_KILL', event); }
+    const actor = duringPlay(event.actorId, event.roundId);
+    const target = duringPlay(event.targetId, event.roundId);
+    if (target) { target.deaths = addObserved(target.deaths); addFact(target, 'NEUTRAL', 'DEATH', event); }
+    if (boolAttr(event, 'suicide') === true && actor) { actor.suicides = addObserved(actor.suicides); addFact(actor, 'ERROR', 'SUICIDE', event); }
+    else if (boolAttr(event, 'friendlyFire') === true && actor) { actor.teamKills = addObserved(actor.teamKills); addFact(actor, 'ERROR', 'TEAM_KILL', event); }
     else if (enemyDeath(event) && actor) {
-      actor.kills = nullableIncrement(actor.kills); kastByRoundPlayer.add(`${event.roundId}:${actor.playerId}`); addFact(actor, 'POSITIVE_CONTRIBUTION', 'KILL', event);
+      actor.kills = addObserved(actor.kills); addFact(actor, 'POSITIVE_CONTRIBUTION', 'KILL', event);
       const key = `${event.roundId}:${actor.playerId}`; killsByRoundPlayer.set(key, (killsByRoundPlayer.get(key) ?? 0) + 1);
       const ownAlive = event.context?.aliveByTeamId?.[actor.teamId];
       const enemyTeam = match.teams.find((team) => team.id !== actor.teamId)?.id;
       const enemyAlive = enemyTeam ? event.context?.aliveByTeamId?.[enemyTeam] : undefined;
       if (ownAlive !== undefined && enemyAlive !== undefined) {
-        if (ownAlive > enemyAlive) actor.killsWithAdvantage = nullableIncrement(actor.killsWithAdvantage);
-        if (ownAlive < enemyAlive) actor.killsAtDisadvantage = nullableIncrement(actor.killsAtDisadvantage);
+        if (ownAlive > enemyAlive) actor.killsWithAdvantage = addObserved(actor.killsWithAdvantage);
+        if (ownAlive < enemyAlive) actor.killsAtDisadvantage = addObserved(actor.killsAtDisadvantage);
       }
     }
     if (event.assisterId) {
-      const assister = metrics.get(event.assisterId);
-      if (assister) { assister.assists = nullableIncrement(assister.assists); kastByRoundPlayer.add(`${event.roundId}:${assister.playerId}`); addFact(assister, 'POSITIVE_CONTRIBUTION', boolAttr(event, 'assistedFlash') ? 'FLASH_ASSIST' : 'ASSIST', event); }
+      const assister = duringPlay(event.assisterId, event.roundId);
+      if (assister) { assister.assists = addObserved(assister.assists); addFact(assister, 'POSITIVE_CONTRIBUTION', boolAttr(event, 'assistedFlash') ? 'FLASH_ASSIST' : 'ASSIST', event); }
     }
-    if (usedTradeKills.has(event.id) && actor) { actor.tradeKills = nullableIncrement(actor.tradeKills); addFact(actor, 'POSITIVE_CONTRIBUTION', 'TRADE_KILL', event); }
-    if (tradedDeaths.has(event.id) && target) { target.deathsTraded = nullableIncrement(target.deathsTraded); kastByRoundPlayer.add(`${event.roundId}:${target.playerId}`); }
+    if (usedTradeKills.has(event.id) && actor) { actor.tradeKills = addObserved(actor.tradeKills); addFact(actor, 'POSITIVE_CONTRIBUTION', 'TRADE_KILL', event); }
+    if (tradedDeaths.has(event.id) && target) { target.deathsTraded = addObserved(target.deathsTraded); }
+  }
+
+  for (const event of liveEvents) {
+    if (event.kind !== 'PLAYER_DEATH_CONFIRMED_STATE' || !event.targetId) continue;
+    const target = duringPlay(event.targetId, event.roundId);
+    if (!target) continue;
+    target.deaths = addObserved(target.deaths);
+    addFact(target, 'NEUTRAL', 'DEATH', event);
   }
 
   for (const round of match.rounds) {
-    const opening = deaths.find((event) => event.roundId === round.id && enemyDeath(event));
-    if (opening?.actorId) metrics.get(opening.actorId)!.openingKills = nullableIncrement(metrics.get(opening.actorId)!.openingKills);
-    if (opening?.targetId) metrics.get(opening.targetId)!.openingDeaths = nullableIncrement(metrics.get(opening.targetId)!.openingDeaths);
-    for (const player of match.players) {
-      if (!deadByRoundPlayer.has(`${round.id}:${player.id}`)) {
-        const current = metrics.get(player.id)!; current.survivedRounds = nullableIncrement(current.survivedRounds); kastByRoundPlayer.add(`${round.id}:${player.id}`);
-      }
-    }
-    const alive = new Map(match.teams.map((team) => [team.id, new Set(team.playerIds)]));
+    const opening = prepared.deathsByRound.get(round.id)?.find(enemyDeath);
+    const firstAttacker = duringPlay(opening?.actorId ?? null, round.id);
+    const firstVictim = duringPlay(opening?.targetId ?? null, round.id);
+    if (firstAttacker) firstAttacker.openingKills = addObserved(firstAttacker.openingKills);
+    if (firstVictim) firstVictim.openingDeaths = addObserved(firstVictim.openingDeaths);
+    const starters = round.liveStartPlayerIds && new Set(round.liveStartPlayerIds);
+    const alive = new Map(match.teams.map(team => [team.id, new Set(team.playerIds.filter(id => !starters || starters.has(id)))]));
     const clutchCandidate = new Map<string, number>();
-    for (const death of deaths.filter((event) => event.roundId === round.id)) {
+    for (const death of deathStates.filter((event) => event.roundId === round.id)) {
       if (death.targetId) alive.get(teamByPlayer.get(death.targetId) ?? '')?.delete(death.targetId);
       for (const team of match.teams) {
         const survivors = alive.get(team.id);
@@ -146,77 +202,90 @@ export function computeMatchAnalytics(match: MatchData, generatedAt = new Date()
     }
     for (const [playerId, opponents] of clutchCandidate) {
       if (round.winnerTeamId === teamByPlayer.get(playerId) && alive.get(teamByPlayer.get(playerId) ?? '')?.has(playerId)) {
-        const current = metrics.get(playerId)!; const key = `1v${opponents}`; current.clutches[key] = (current.clutches[key] ?? 0) + 1;
+        const current = duringPlay(playerId, round.id);
+        const key = `1v${opponents}`;
+        if (current) current.clutches[key] = (current.clutches[key] ?? 0) + 1;
       }
     }
   }
 
-  const hpByRoundPlayer = new Map<string, number>();
   for (const event of hurts) {
-    if (!event.targetId) continue;
-    const raw = numberAttr(event, 'rawHealthDamage');
-    if (raw === null) continue;
-    const hpKey = `${event.roundId}:${event.targetId}`;
-    const previousHp = hpByRoundPlayer.get(hpKey) ?? 100;
-    const actual = Math.max(0, Math.min(raw, previousHp));
-    const after = numberAttr(event, 'healthAfter'); hpByRoundPlayer.set(hpKey, after === null ? previousHp - actual : Math.max(0, after));
-    if (!event.actorId || event.actorId === event.targetId) continue;
-    const current = metrics.get(event.actorId); if (!current) continue;
+    const actual = actualHpByEvent.get(event.id);
+    if (actual == null || !event.targetId || !event.actorId || event.actorId === event.targetId || hasExternalDamageSource(event)) continue;
+    const current = duringPlay(event.actorId, event.roundId); if (!current) continue;
     const relation = teamRelation(teamByPlayer, event.actorId, event.targetId);
-    if (relation === 'FRIENDLY') { current.teamDamage = current.teamDamage === null ? null : current.teamDamage + actual; addFact(current, 'ERROR', 'TEAM_DAMAGE', event, actual); }
-    if (relation === 'ENEMY') { current.enemyDamage = current.enemyDamage === null ? null : current.enemyDamage + actual; }
+    if (relation === 'FRIENDLY') { current.teamDamage = addObserved(current.teamDamage, actual); addFact(current, 'ERROR', 'TEAM_DAMAGE', event, actual); }
     if (weapon(event) === 'hegrenade') {
-      if (relation === 'FRIENDLY') current.grenades.heTeamDamage = current.grenades.heTeamDamage === null ? null : current.grenades.heTeamDamage + actual;
-      if (relation === 'ENEMY') current.grenades.heEnemyDamage = current.grenades.heEnemyDamage === null ? null : current.grenades.heEnemyDamage + actual;
+      if (relation === 'FRIENDLY') current.grenades.heTeamDamage = addObserved(current.grenades.heTeamDamage, actual);
     }
     if (weapon(event) === 'inferno') {
-      if (relation === 'FRIENDLY') current.grenades.infernoTeamDamage = current.grenades.infernoTeamDamage === null ? null : current.grenades.infernoTeamDamage + actual;
-      if (relation === 'ENEMY') current.grenades.infernoEnemyDamage = current.grenades.infernoEnemyDamage === null ? null : current.grenades.infernoEnemyDamage + actual;
+      if (relation === 'FRIENDLY') current.grenades.infernoTeamDamage = addObserved(current.grenades.infernoTeamDamage, actual);
     }
   }
 
   for (const event of liveEvents) {
-    const current = event.actorId ? metrics.get(event.actorId) : undefined;
+    const current = duringPlay(event.actorId, event.roundId);
     if (!current) continue;
-    if (event.kind === 'FLASH_DETONATE') current.grenades.flashesThrown = nullableIncrement(current.grenades.flashesThrown);
-    if (event.kind === 'HE_DETONATE') current.grenades.heThrown = nullableIncrement(current.grenades.heThrown);
-    if (event.kind === 'INFERNO_START') current.grenades.infernosStarted = nullableIncrement(current.grenades.infernosStarted);
-    if (event.kind === 'SMOKE_DETONATE') current.grenades.smokesThrown = nullableIncrement(current.grenades.smokesThrown);
-    if (event.kind === 'BOMB_PLANTED') { current.bomb.plants = nullableIncrement(current.bomb.plants); addFact(current, 'POSITIVE_CONTRIBUTION', 'BOMB_PLANT', event); }
-    if (event.kind === 'BOMB_DEFUSED') { current.bomb.defuses = nullableIncrement(current.bomb.defuses); addFact(current, 'POSITIVE_CONTRIBUTION', 'BOMB_DEFUSE', event); }
-    if (event.kind === 'BOMB_EXPLODED') current.bomb.explosions = nullableIncrement(current.bomb.explosions);
+    if (event.kind === 'FLASH_DETONATE') current.grenades.flashesThrown = addObserved(current.grenades.flashesThrown);
+    if (event.kind === 'HE_DETONATE') current.grenades.heThrown = addObserved(current.grenades.heThrown);
+    if (event.kind === 'INFERNO_START') current.grenades.infernosStarted = addObserved(current.grenades.infernosStarted);
+    if (event.kind === 'SMOKE_DETONATE') current.grenades.smokesThrown = addObserved(current.grenades.smokesThrown);
+    if (event.kind === 'BOMB_PLANTED') { current.bomb.plants = addObserved(current.bomb.plants); addFact(current, 'POSITIVE_CONTRIBUTION', 'BOMB_PLANT', event); }
+    if (event.kind === 'BOMB_DEFUSED') { current.bomb.defuses = addObserved(current.bomb.defuses); addFact(current, 'POSITIVE_CONTRIBUTION', 'BOMB_DEFUSE', event); }
+    if (event.kind === 'BOMB_EXPLODED') current.bomb.explosions = addObserved(current.bomb.explosions);
   }
   for (const event of blinds) {
     if (!event.actorId || !event.targetId || event.actorId === event.targetId) continue;
-    const current = metrics.get(event.actorId); if (!current) continue;
+    const current = duringPlay(event.actorId, event.roundId); if (!current) continue;
     const duration = numberAttr(event, 'blindDuration');
     const relation = teamRelation(teamByPlayer, event.actorId, event.targetId);
     if (relation === 'FRIENDLY') {
-      current.grenades.teammatesFlashed = nullableIncrement(current.grenades.teammatesFlashed);
-      if (duration !== null && current.grenades.teamBlindSeconds !== null) current.grenades.teamBlindSeconds += duration;
+      current.grenades.teammatesFlashed = addObserved(current.grenades.teammatesFlashed);
+      if (duration !== null) current.grenades.teamBlindSeconds = addObserved(current.grenades.teamBlindSeconds, duration);
       addFact(current, 'ERROR', 'TEAM_FLASH', event, duration);
     } else if (relation === 'ENEMY') {
-      current.grenades.enemiesFlashed = nullableIncrement(current.grenades.enemiesFlashed);
-      if (duration !== null && current.grenades.enemyBlindSeconds !== null) current.grenades.enemyBlindSeconds += duration;
+      current.grenades.enemiesFlashed = addObserved(current.grenades.enemiesFlashed);
+      if (duration !== null) current.grenades.enemyBlindSeconds = addObserved(current.grenades.enemyBlindSeconds, duration);
     }
   }
   const economyRounds = new Map<string, Set<string>>();
   for (const event of economyEvents) {
     if (!event.actorId) continue;
-    const current = metrics.get(event.actorId); const value = numberAttr(event, 'equipmentValue');
-    if (!current || value === null || current.economy.freezeEquipmentValueTotal === null) continue;
-    current.economy.freezeEquipmentValueTotal += value;
+    const current = duringPlay(event.actorId, event.roundId); const value = numberAttr(event, 'equipmentValue');
+    if (!current || value === null) continue;
+    current.economy.freezeEquipmentValueTotal = addObserved(current.economy.freezeEquipmentValueTotal, value);
     const seen = economyRounds.get(event.actorId) ?? new Set<string>(); seen.add(event.roundId); economyRounds.set(event.actorId, seen);
   }
 
   for (const current of metrics.values()) {
     current.untradedDeaths = current.deaths === null || current.deathsTraded === null ? null : current.deaths - current.deathsTraded;
     current.tradeParticipation = current.tradeKills === null || current.deathsTraded === null ? null : current.tradeKills + current.deathsTraded;
-    current.kastRounds = [...kastByRoundPlayer].filter((key) => key.endsWith(`:${current.playerId}`)).length;
-    current.kastPercent = current.roundsPlayed > 0 ? current.kastRounds / current.roundsPlayed * 100 : null;
-    current.adr = current.enemyDamage === null || current.roundsPlayed === 0 ? null : current.enemyDamage / current.roundsPlayed;
+    const played = kastByPlayer.get(current.playerId) ?? [];
+    const kastRounds = played.filter(round => round.value).length;
+    current.kastRounds = played.length ? kastRounds : null;
+    current.kastPercent = played.length ? 100 * kastRounds / played.length : null;
+    current.survivedRounds = played.some(round => round.survived !== null) ? played.filter(round => round.survived === true).length : null;
+    if (current.grenades.enemiesFlashed === 0) current.grenades.enemyBlindSeconds = 0;
+    if (current.grenades.teammatesFlashed === 0) current.grenades.teamBlindSeconds = 0;
+    if (current.roundsPlayed > 0) {
+      const damage = prepared.damage(current.playerId, new Set(played.map(round => round.roundId)));
+      current.enemyDamage = damage.some(round => round.complete || round.hits > 0)
+        ? damage.reduce((total, round) => total + round.damage, 0) : null;
+      current.adr = current.enemyDamage === null ? null : current.enemyDamage / current.roundsPlayed;
+      current.grenades.heEnemyDamage = damage.some(round => round.heComplete || round.heHits > 0)
+        ? damage.reduce((total, round) => total + round.he, 0) : null;
+      current.grenades.infernoEnemyDamage = damage.some(round => round.fireComplete || round.fireHits > 0)
+        ? damage.reduce((total, round) => total + round.fire, 0) : null;
+      const incomplete = damage.filter(round => !round.complete).map(round => round.roundId);
+      const incompleteKast = played.filter(round => round.incomplete).map(round => round.roundId);
+      if (scope && (incomplete.length || incompleteKast.length)) {
+        current.recovery = { estimatedAdrRoundIds: [], unresolvedAdrRoundIds: incomplete, unresolvedKastRoundIds: incompleteKast };
+      }
+    }
     current.kdaRatio = current.deaths && current.kills !== null && current.assists !== null ? (current.kills + current.assists) / current.deaths : null;
-    current.economy.freezeRoundsObserved = current.economy.freezeRoundsObserved === null ? null : economyRounds.get(current.playerId)?.size ?? 0;
+    current.economy.freezeRoundsObserved = economyRounds.get(current.playerId)?.size ?? null;
+    current.economy.availability = current.economy.freezeRoundsObserved === null ? 'UNAVAILABLE'
+      : current.economy.freezeRoundsObserved === current.roundsPlayed ? 'AVAILABLE' : 'PARTIAL';
     for (const round of match.rounds) {
       const count = killsByRoundPlayer.get(`${round.id}:${current.playerId}`) ?? 0;
       if (count === 2) current.multiKills.two += 1; else if (count === 3) current.multiKills.three += 1; else if (count === 4) current.multiKills.four += 1; else if (count >= 5) current.multiKills.five += 1;
@@ -225,6 +294,7 @@ export function computeMatchAnalytics(match: MatchData, generatedAt = new Date()
 
   return {
     schemaVersion: 'm2-1', featureVersion: FEATURE_VERSION, matchId: match.matchId, generatedAt, tradeWindowSeconds: TRADE_WINDOW_SECONDS,
+    ...(scope ? { roundScope: 'PARTICIPATION' as const, factBasis: 'CANONICAL_HISTORY' as const } : {}),
     availability: { damage: damageAvailability, flashes: flashAvailability, economy: economyAvailability, aliveContext: aliveAvailability },
     players: [...metrics.values()],
     limitations: [

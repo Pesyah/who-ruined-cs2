@@ -129,6 +129,8 @@
   "rating-partial-insufficient": "Cakupan sebagian tidak memadai",
   "rating-rank-title": "Peringkat keseluruhan {{rank}}",
   "ratings-unavailable": "Nilai belum tersedia",
+  "recovery-rating-risk": "Rekonstruksi alternatif mengubah peringkat atau penghargaan.",
+  "recovery-risk": "Data yang direkonstruksi dapat memengaruhi laporan",
   "replay-3d-alive": "Hidup",
   "replay-3d-approximation": "Gerakan karakter dan efek granat hanya perkiraan. Tampilan orang pertama menggunakan arah bidikan yang terekam pada setiap sampel demo.",
   "replay-3d-camera": "Kamera",

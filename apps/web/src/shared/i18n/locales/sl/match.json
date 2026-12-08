@@ -135,6 +135,8 @@
   "rating-partial-insufficient": "Delna pokritost ni zadostna",
   "rating-rank-title": "Skupna uvrstitev {{rank}}",
   "ratings-unavailable": "Ocena še ni na voljo",
+  "recovery-rating-risk": "Drugačna rekonstrukcija spremeni vrstni red ali nagrade.",
+  "recovery-risk": "Rekonstruirani podatki lahko vplivajo na poročilo",
   "replay-3d-alive": "Živ",
   "replay-3d-approximation": "Gibanje likov in učinki granat so približni. Prvoosebni pogled uporablja smer merjenja, zabeleženo ob vzorčenju posnetka.",
   "replay-3d-camera": "Kamera",

@@ -100,6 +100,7 @@ export function errorMessage(error: unknown, t: TFunction): string {
 export function errorCodeMessage(code: string, t: TFunction): string {
   if (isPublicApiErrorCode(code)) return publicErrorMessage(publicApiErrorCategory[code], t);
   switch (code) {
+    case 'UNSUPPORTED_WINGMAN': return publicErrorMessage('MODE', t);
     case 'PARSE_TIMEOUT': return t('error-timeout', 'The demo took too long to process. Try another demo.');
     case 'PARSE_FAILED': return t('error-parse', 'The demo could not be read. Try another demo.');
     case 'MISSING_REQUIRED_EVENTS': return t('error-events', 'Required demo events are missing.');

@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Qisman qamrov yetarli emas",
   "rating-rank-title": "Umumiy reytingda {{rank}}-o‘rin",
   "ratings-unavailable": "Reyting hali mavjud emas",
+  "recovery-rating-risk": "Muqobil tiklash reyting yoki mukofotlarni o‘zgartiradi.",
+  "recovery-risk": "Tiklangan ma’lumotlar hisobotga ta’sir qilishi mumkin",
   "replay-3d-alive": "Tirik",
   "replay-3d-approximation": "Qahramon harakati va granata effektlari taxminiy. Birinchi shaxs ko‘rinishi demodagi namunalarda yozilgan qarash yo‘nalishidan foydalanadi.",
   "replay-3d-camera": "Kamera",

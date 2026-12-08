@@ -22,12 +22,19 @@ validated with the shared Zod contract before being written atomically.
 - `availability` is `AVAILABLE`, `PARTIAL` or `UNAVAILABLE` for damage, flash,
   economy and alive-player context.
 - Enemy damage and ADR use chronological actual HP loss capped at the victim's
-  remaining health. Raw overkill is never added to ADR.
-- A trade is a deterministic one-to-one revenge kill at or after the original
-  death and no more than five seconds later. It is a sequence fact, not an
-  inference about intent.
-- KAST is the share of rounds with a kill, credited assist, survival or a death
-  matched as traded.
+  remaining health. ADR divides attributed enemy HP loss by all valid rounds
+  played. Incomplete damage coverage is reported independently.
+- A trade is a deterministic one-to-one revenge kill in the same round,
+  within five seconds of the original death. Both kills need confirmed
+  attribution. If they share a tick, both must have a confirmed order in
+  the original game-event stream.
+- KAST is the share of valid rounds played in which the player has a kill,
+  credited assist, survival or a traded death. A component with insufficient
+  evidence does not make the round ineligible for the denominator.
+- For H3 artifacts, GET analytics can project the corrected statistics from
+  persisted events and participation evidence. It leaves the artifact
+  and rating untouched. Older artifacts without that evidence retain their
+  stored statistics.
 - Opening kill/death is the first enemy-vs-enemy death in a live round.
 - Clutches are factual won 1vX states derived from roster survival and the
   validated round winner.

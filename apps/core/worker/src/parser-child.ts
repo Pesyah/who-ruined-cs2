@@ -73,5 +73,8 @@ try {
   process.exitCode = 0;
 } catch (error) {
   await rm(temporaryPath, { force: true });
-  process.exitCode = request.kind === 'EQUIPMENT' && error instanceof Error && error.message === 'EQUIPMENT_SOURCE_UNAVAILABLE' ? 65 : 1;
+  const code = error instanceof Error ? error.message : null;
+  if (request.kind === 'PARSE' && code === 'UNSUPPORTED_WINGMAN') process.exitCode = 66;
+  else if (request.kind === 'EQUIPMENT' && code === 'EQUIPMENT_SOURCE_UNAVAILABLE') process.exitCode = 65;
+  else process.exitCode = 1;
 }

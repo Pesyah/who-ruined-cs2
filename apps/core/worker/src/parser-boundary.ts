@@ -2,7 +2,11 @@ import { open, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { gunzip } from 'node:zlib';
 import { promisify } from 'node:util';
+import { isAbsolute } from 'node:path';
+import { wireDemoEvidenceSchema } from '@who-ruined/contracts';
 import {
+  isSource2Header,
+  withWireDemoEvidence,
   validateParsedMatchSnapshotEnvelope,
   validateParsedReplaySnapshot,
   type ParsedMatchSnapshotEnvelope,
@@ -10,7 +14,7 @@ import {
   type ReplaySamplingRequest,
 } from '@who-ruined/parser-adapter';
 import { runOwnedChild } from './owned-child.js';
-import { resolveDataPath } from './storage.js';
+import { assertNoSymlinkComponents, resolveDataPath } from './storage.js';
 import type { WorkerRuntimeConfig } from './runtime-config.js';
 
 const unzip = promisify(gunzip);
@@ -127,6 +131,7 @@ async function runParserChild(options: {
     });
     if (result.timedOut) throw new Error('PARSE_TIMEOUT');
     if (result.aborted) throw new Error('STALE_JOB_OWNER');
+    if (options.request.kind === 'PARSE' && result.code === 66) throw new Error('UNSUPPORTED_WINGMAN');
     if (options.request.kind === 'EQUIPMENT' && result.code === 65) throw new Error('EQUIPMENT_SOURCE_UNAVAILABLE');
     if (result.code !== 0) {
       throw new Error(options.request.kind === 'REPLAY' ? 'REPLAY_PARSE_FAILED' : 'PARSE_FAILED');
@@ -171,9 +176,50 @@ export async function parseInKillableProcess(options: {
     ...(options.childEntrypoint ? { childEntrypoint: options.childEntrypoint } : {}),
   });
   try {
-    return validateParsedMatchSnapshotEnvelope(value);
+    const envelope = validateParsedMatchSnapshotEnvelope(value);
+    if (!options.childEntrypoint && isSource2Header(envelope.snapshot.header)) {
+      envelope.snapshot = await readWireEvidence(options, envelope.snapshot);
+    }
+    return envelope;
   } catch (error) {
+    if (options.signal?.aborted) throw new Error('STALE_JOB_OWNER', { cause: error });
     throw new Error('PARSE_CHILD_OUTPUT_INVALID', { cause: error });
+  }
+}
+
+async function readWireEvidence(
+  options: Parameters<typeof parseInKillableProcess>[0], snapshot: ParsedMatchSnapshotEnvelope['snapshot'],
+): Promise<ParsedMatchSnapshotEnvelope['snapshot']> {
+  const executable = process.env.CORE_DEMO_EVIDENCE_DECODER_PATH
+    ?? (process.platform === 'linux' ? '/usr/local/bin/wrc-demo-evidence' : undefined);
+  if (!executable || !isAbsolute(executable)) return snapshot;
+  const outputPath = resolveDataPath(options.dataRoot, `${options.outputRelative}.wire.json`);
+  const rawPath = resolveDataPath(options.dataRoot, options.rawRelative);
+  let verifiedPaths = false;
+  try {
+    await assertNoSymlinkComponents(options.dataRoot, rawPath);
+    await assertNoSymlinkComponents(options.dataRoot, outputPath);
+    verifiedPaths = true;
+    const result = await runOwnedChild({
+      entrypoint: executable,
+      nativeExecutable: true,
+      args: [rawPath, outputPath],
+      timeoutMs: Math.min(options.config.parseTimeoutMs, 45_000),
+      killGraceMs: options.config.childKillGraceMs,
+      ...(options.signal ? { signal: options.signal } : {}),
+    });
+    if (result.code !== 0 || result.aborted || result.timedOut) throw new Error('WIRE_EVIDENCE_UNAVAILABLE');
+    const payload = await readBoundedFile(outputPath, 8 * 1024 * 1024);
+    const wire = wireDemoEvidenceSchema.parse(JSON.parse(payload.toString('utf8')));
+    return withWireDemoEvidence(snapshot, wire);
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
+    console.warn(JSON.stringify({ level: 'warn', event: 'optionalDemoWireEvidenceUnavailable' }));
+    return snapshot;
+  } finally {
+    if (verifiedPaths) await rm(outputPath, { force: true }).catch(() => {
+      console.warn(JSON.stringify({ level: 'warn', event: 'optionalDemoWireEvidenceCleanupFailed' }));
+    });
   }
 }
 

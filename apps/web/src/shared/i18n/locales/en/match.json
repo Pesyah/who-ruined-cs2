@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Partial coverage is insufficient",
   "rating-rank-title": "Overall rank {{rank}}",
   "ratings-unavailable": "Rating not available yet",
+  "recovery-rating-risk": "An alternative reconstruction changes the ranking or awards.",
+  "recovery-risk": "Reconstructed data may affect the report",
   "replay-3d-alive": "Alive",
   "replay-3d-approximation": "Character movement and grenade effects are approximate. POV uses recorded aim at the demo sampling rate.",
   "replay-3d-camera": "Camera",

@@ -28,6 +28,7 @@ export interface CompleteOwnedJobInput {
   leaseToken: string;
   terminal: 'COMPLETED' | 'PARTIAL';
   matchData: TerminalMatchUpdate;
+  replaceResult?: { path: string; sha256: string };
 }
 
 export interface TerminalMatchUpdate {
@@ -290,10 +291,15 @@ export function createJobRepository(
       const owned = await transaction.job.count({ where: ownership });
       if (owned !== 1) throw new Error('STALE_JOB_OWNER');
 
-      await transaction.match.update({
-        where: { id: options.matchId },
-        data: options.matchData,
-      });
+      if (options.replaceResult) {
+        const replaced = await transaction.match.updateMany({
+          where: { id: options.matchId, deletionState: null, resultFilePath: options.replaceResult.path, resultSha256: options.replaceResult.sha256 },
+          data: options.matchData,
+        });
+        if (replaced.count !== 1) throw new Error('MATCH_RESULT_POINTER_CHANGED');
+      } else {
+        await transaction.match.update({ where: { id: options.matchId }, data: options.matchData });
+      }
       const terminal = await transaction.job.updateMany({
         where: ownership,
         data: {

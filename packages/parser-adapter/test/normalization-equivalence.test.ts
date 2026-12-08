@@ -13,7 +13,7 @@ function digest(match: ReturnType<typeof normalizeSnapshot>): string {
 describe('synthetic parser-to-domain normalization equivalence', () => {
   it('does not guess absent rosters or rounds', () => {
     const match = normalizeSnapshot(toNormalizationInput({ matchId: 'm', fileSha256: 'b'.repeat(64), normalizedAt: '2026-10-15T00:00:00.000Z', snapshot: { header: { map_name: 'de_test' }, players: [], eventNames: [], events: [], ticks: [] } }));
-    expect(digest(match)).toBe('e73523157a910d11754cfb1d7b0157ce49b19573f06be690058def6cdfed4e7a');
+    expect(digest(match)).toBe('317a6f8c4a5733991e321fb5ecd5f3adb41b179bb6cf73885b0d03f0c881d77c');
     expect(match.quality).toBe('PARTIAL');
     expect(match.qualityIssues.map((issue) => issue.code)).toContain('ROSTER_UNVERIFIED');
     expect(match.qualityIssues.map((issue) => issue.code)).toContain('ROUNDS_MISSING');
@@ -46,8 +46,9 @@ describe('synthetic parser-to-domain normalization equivalence', () => {
       { event_name: 'player_hurt', tick: 5200, attacker_steamid: rosterA[1], user_steamid: rosterB[1], dmg_health: 37, health: 63, weapon: 'hegrenade' },
       { event_name: 'smokegrenade_detonate', tick: 5300, user_steamid: rosterA[2], entityid: 42 }
     );
-    const match = normalizeSnapshot(toNormalizationInput({ matchId: 'm', fileSha256: 'c'.repeat(64), normalizedAt: '2026-10-15T00:00:00.000Z', snapshot: { header: { map_name: 'de_synthetic' }, players, eventNames: ['round_start','round_freeze_end','round_end'], events, ticks } }));
-    expect(digest(match)).toBe('3c0861bf7b7c335f6a0ede2d0c1eb36472a9d01ea52a0ceed21587a9fd69163e');
+    const input = toNormalizationInput({ matchId: 'm', fileSha256: 'c'.repeat(64), normalizedAt: '2026-10-15T00:00:00.000Z', snapshot: { header: { map_name: 'de_synthetic' }, players, eventNames: ['round_start','round_freeze_end','round_end'], events, ticks } });
+    const match = normalizeSnapshot(input);
+    expect(digest(match)).toBe('843906bb1f1df1de3bff9b07559b6e660e28661a119d774f20f453772913b151');
     expect(match.quality).toBe('VALID');
     expect(match.teams).toHaveLength(2);
     expect(match.rounds).toHaveLength(8);
@@ -62,8 +63,14 @@ describe('synthetic parser-to-domain normalization equivalence', () => {
       expect.objectContaining({ kind: 'SMOKE_DETONATE', actorId: rosterA[2] })
     ]));
     expect(match.events.filter((event) => event.kind === 'ECONOMY_SNAPSHOT')).toHaveLength(80);
+    expect(match.events.filter(event => event.kind === 'PLAYER_DISCONNECT' || event.kind === 'PLAYER_CONNECT_FULL')
+      .map(event => [event.kind, event.tick])).toEqual([['PLAYER_DISCONNECT', 5400], ['PLAYER_CONNECT_FULL', 5450]]);
+    expect(match.qualityIssues.map(issue => issue.code)).toContain('DEMO_CAPTURE_GAPS');
     expect(match.players.find((player) => player.id === rosterA[0])?.scoreboard?.deaths).toBe(1);
     expect(match.players.find((player) => player.id === rosterB[0])?.scoreboard?.deaths).toBe(0);
+    const partiallyDecoded = normalizeSnapshot({ ...input, unreadEventNames: ['player_death', 'smokegrenade_detonate'] });
+    expect(partiallyDecoded.rounds.every(round => round.unresolvedEventKinds?.join(',') === 'PLAYER_DEATH,SMOKE_DETONATE')).toBe(true);
+    expect(partiallyDecoded.events.filter(event => event.kind === 'SMOKE_DETONATE').map(event => event.actorId)).toEqual([rosterA[2]]);
   });
 
   it('marks rounds after a 12:12 regulation tie as overtime and preserves roster teams across side switches', () => {
@@ -84,7 +91,7 @@ describe('synthetic parser-to-domain normalization equivalence', () => {
       for (const steamid of rosterB) ticks.push({ tick: end, game_time: end / 64, steamid, team_num: nextSideB, team_rounds_total: scoreB });
     }
     const match = normalizeSnapshot(toNormalizationInput({ matchId: 'ot', fileSha256: 'd'.repeat(64), normalizedAt: '2026-10-16T00:00:00.000Z', snapshot: { header: { map_name: 'de_synthetic' }, players, eventNames: [], events, ticks } }));
-    expect(digest(match)).toBe('0d9b63d3a83a283e88fda73587a038db2aa6d8b8c371b00cf21440571e8de143');
+    expect(digest(match)).toBe('2fa844e7e91d1710b8d59bd4315f10babaa8b7709a03d75b68b9e5d6e435686c');
     expect(match.quality).toBe('VALID');
     expect(match.rounds).toHaveLength(25);
     expect(match.rounds[23]?.isOvertime).toBe(false);

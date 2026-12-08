@@ -27,6 +27,14 @@ async function main() {
         Object.assign(bucket.keys, result.tasks);
       }
       for (const key of result.errors) problems.push(language + '/' + file + ': placeholder mismatch at ' + key);
+      if (file === 'player.json') for (const key of ['adaptive-vocabulary', 'adaptive-calculation-terms']) {
+        if (source[key] && target[key]) {
+          const terms = target[key].split('|');
+          if (terms.length !== source[key].split('|').length || terms.some(term => !term.trim())) {
+            problems.push(language + '/' + file + ': incomplete ' + key);
+          }
+        }
+      }
       if (args.check && Object.keys(target).some((key) => result.locale[key] === undefined)) problems.push(language + '/' + file + ': obsolete keys');
       if (!args.dryRun && !args.check) await writeJson(targetPath, unflatten(result.locale));
     }

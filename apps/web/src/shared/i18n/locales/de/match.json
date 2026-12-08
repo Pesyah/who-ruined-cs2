@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Die teilweise Abdeckung reicht nicht aus",
   "rating-rank-title": "Gesamtrang {{rank}}",
   "ratings-unavailable": "Bewertung noch nicht verfügbar",
+  "recovery-rating-risk": "Eine alternative Rekonstruktion ändert die Rangfolge oder die Auszeichnungen.",
+  "recovery-risk": "Rekonstruierte Daten können den Bericht beeinflussen",
   "replay-3d-alive": "Am Leben",
   "replay-3d-approximation": "Figurenbewegungen und Granateneffekte sind angenähert. Die Ego-Ansicht nutzt die in der Demo abgetastete Blickrichtung.",
   "replay-3d-camera": "Kamera",

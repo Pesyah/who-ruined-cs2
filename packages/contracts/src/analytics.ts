@@ -9,6 +9,11 @@ export const playerAnalyticsSchema = z.object({
   playerId: id, teamId: id, roundsPlayed: z.number().int().nonnegative(),
   kills: nullableCount, deaths: nullableCount, assists: nullableCount, kdaRatio: nullableMetric,
   enemyDamage: nullableCount, teamDamage: nullableCount, adr: nullableMetric,
+  recovery: z.strictObject({
+    estimatedAdrRoundIds: z.array(id).max(128), unresolvedAdrRoundIds: z.array(id).max(128),
+    estimatedDamage: z.array(z.strictObject({ roundId: id, amount: z.number().int().nonnegative() })).max(128).optional(),
+    unresolvedKastRoundIds: z.array(id).max(128),
+  }).optional(),
   kastRounds: nullableCount, kastPercent: nullableMetric, survivedRounds: nullableCount,
   openingKills: nullableCount, openingDeaths: nullableCount,
   tradeKills: nullableCount, deathsTraded: nullableCount, untradedDeaths: nullableCount, tradeParticipation: nullableCount,
@@ -32,6 +37,8 @@ export type PlayerAnalytics = z.infer<typeof playerAnalyticsSchema>;
 export const matchAnalyticsSchema = z.object({
   schemaVersion: z.literal('m2-1'), featureVersion: z.literal('m2-0.1.0'), matchId: id,
   generatedAt: z.string().datetime(), tradeWindowSeconds: z.literal(5),
+  roundScope: z.literal('PARTICIPATION').optional(),
+  factBasis: z.literal('CANONICAL_HISTORY').optional(),
   availability: z.object({ damage: availabilitySchema, flashes: availabilitySchema, economy: availabilitySchema, aliveContext: availabilitySchema }),
   players: z.array(playerAnalyticsSchema),
   limitations: z.array(z.string())

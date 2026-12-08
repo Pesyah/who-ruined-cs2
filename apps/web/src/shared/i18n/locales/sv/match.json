@@ -131,6 +131,8 @@
   "rating-partial-insufficient": "Partiell täckning är otillräcklig",
   "rating-rank-title": "Total placering {{rank}}",
   "ratings-unavailable": "Bedömning inte tillgänglig än",
+  "recovery-rating-risk": "En alternativ rekonstruktion ändrar rankningen eller utmärkelserna.",
+  "recovery-risk": "Rekonstruerade data kan påverka rapporten",
   "replay-3d-alive": "Vid liv",
   "replay-3d-approximation": "Figurernas rörelser och granateffekter är ungefärliga. Förstapersonsvyn använder den siktriktning som sparats i demots samplingspunkter.",
   "replay-3d-camera": "Kamera",
