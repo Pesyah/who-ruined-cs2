@@ -5,7 +5,8 @@ import { getReplayMetadata, getReplayRound } from './api.js';
 export const replayKeys = {
   metadata: (matchId: string | undefined) => ['replay-metadata', matchId] as const,
   roundPrefix: (matchId: string) => ['replay-round', matchId] as const,
-  round: (matchId: string | undefined, roundId: string | null) => ['replay-round', matchId, roundId] as const,
+  round: (matchId: string | undefined, roundId: string | null, revision?: string | null) =>
+    ['replay-round', matchId, roundId, ...(revision === undefined ? [] : [revision])] as const,
 };
 
 function retryReplay(count: number, error: unknown): boolean {
@@ -25,13 +26,15 @@ export function useReplayMetadata(matchId: string | undefined) {
   });
 }
 
-export function replayRoundOptions(matchId: string | undefined, roundId: string | null) {
+export function replayRoundOptions(matchId: string | undefined, roundId: string | null, revision?: string | null) {
   return queryOptions({
-    queryKey: replayKeys.round(matchId, roundId),
+    queryKey: replayKeys.round(matchId, roundId, revision),
     enabled: !!matchId && !!roundId,
-    queryFn: ({ signal }) => {
+    queryFn: async ({ signal }) => {
       if (!matchId || !roundId) throw new Error('A match and round are required');
-      return getReplayRound(matchId, roundId, signal);
+      const round = await getReplayRound(matchId, roundId, signal);
+      if (revision !== undefined && (round.replay.binding.revision ?? null) !== revision) throw new ApiClientError('INVALID_RESPONSE');
+      return round;
     },
     staleTime: 5 * 60_000,
     gcTime: 5 * 60_000,
@@ -39,6 +42,6 @@ export function replayRoundOptions(matchId: string | undefined, roundId: string 
   });
 }
 
-export function useReplayRound(matchId: string | undefined, roundId: string | null) {
-  return useQuery(replayRoundOptions(matchId, roundId));
+export function useReplayRound(matchId: string | undefined, roundId: string | null, revision?: string | null) {
+  return useQuery(replayRoundOptions(matchId, roundId, revision));
 }

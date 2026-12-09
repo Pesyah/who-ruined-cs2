@@ -54,7 +54,7 @@ function entity(kind: Flight['kind'], value: unknown): string | null {
   return typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? kind + ':' + value : null;
 }
 
-function readLifecycle(rows: UnknownRow[]) {
+function readLifecycle(rows: UnknownRow[], readDirectEffects: boolean) {
   const effects: Effect[] = [];
   const impacts = new Map<string, number[]>();
   const starts = new Map<string, { point: Point; owner: string | null; earlier: Set<string>; ambiguous: boolean }>();
@@ -73,7 +73,7 @@ function readLifecycle(rows: UnknownRow[]) {
       times.push(eventTick.data);
       impacts.set(key, times);
     }
-    if (kind === 'FLASH' || kind === 'HE') continue;
+    if (!readDirectEffects || kind === 'FLASH' || kind === 'HE') continue;
     if (row.event_name === 'inferno_extinguish') {
       const active = starts.get(key);
       const end = position(row);
@@ -270,7 +270,7 @@ function readProjectileOwners(events: readonly UnknownRow[], samples: readonly U
 }
 
 export function readReplayGrenades(path: string, parser: DemoParserPort, tickRate: number,
-  rounds: readonly ReplaySamplingRound[] = []): Grenades | undefined {
+  rounds: readonly ReplaySamplingRound[] = [], readDirectEffects = true): Grenades | undefined {
   let recorded: ReturnType<typeof readLifecycle> | undefined;
   let eventRows: UnknownRow[] = [];
   try {
@@ -285,7 +285,7 @@ export function readReplayGrenades(path: string, parser: DemoParserPort, tickRat
           catch { return []; }
         });
       }
-      recorded = readLifecycle(eventRows);
+      recorded = readLifecycle(eventRows, readDirectEffects);
     }
   } catch {
     // Effects and projectile tracks are independent sources.

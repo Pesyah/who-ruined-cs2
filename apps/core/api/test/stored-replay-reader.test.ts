@@ -64,13 +64,15 @@ describe('synthetic replay storage validation', () => {
     await expect(replay.readRound(replayIndex, 'round-2')).rejects.toMatchObject({ code: 'REPLAY_ROUND_NOT_FOUND', status: 404 });
     readBoundedGzipJson.mockReset().mockRejectedValueOnce(new Error('checksum mismatch'));
     await expect(replay.readRound(replayIndex, 'round-1')).rejects.toMatchObject({ code: 'REPLAY_CORRUPT', status: 409 });
+    readBoundedGzipJson.mockResolvedValueOnce({ ...round(), round: { ...round().round, endTick: 130 } });
+    await expect(replay.readRound(replayIndex, 'round-1')).rejects.toMatchObject({ code: 'REPLAY_CORRUPT', status: 409 });
   });
 
   it('keeps historical rounds playable and ignores a tampered optional visual supplement', async () => {
     const replayIndex = index();
     const replayRound = round();
     const visuals = { loadouts: [[0, 0, 0, null, null] as [number, number, number, null, null]], flights: [], effects: [] };
-    const stored = createReplayVisualsArtifact(replayIndex.rounds[0]!.sha256, visuals);
+    const stored = createReplayVisualsArtifact(replayIndex.rounds[0]!.sha256, visuals, 1);
     readBoundedGzipJson.mockReset().mockRejectedValueOnce(new BoundedGzipError('MISSING'))
       .mockRejectedValueOnce(new BoundedGzipError('MISSING'))
       .mockRejectedValueOnce(new BoundedGzipError('MISSING')).mockResolvedValueOnce(stored)
@@ -78,5 +80,17 @@ describe('synthetic replay storage validation', () => {
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toEqual(visuals);
     await expect(replay.readRoundVisuals(replayIndex, replayRound)).resolves.toBeNull();
+  });
+
+  it('prefers v2 and never substitutes v1 for an invalid v2 binding', async () => {
+    const replayIndex = index();
+    const visuals = { loadouts: [], flights: [], effects: [],
+      continuingEffects: [{ kind: 'SMOKE' as const, start: [100, 1, 2, 3] as [number, number, number, number], observedEndTick: 140 }] };
+    readBoundedGzipJson.mockReset().mockResolvedValueOnce(createReplayVisualsArtifact(replayIndex.rounds[0]!.sha256, visuals));
+    await expect(replay.readRoundVisuals(replayIndex, round())).resolves.toEqual(visuals);
+    expect(readBoundedGzipJson).toHaveBeenLastCalledWith(expect.stringContaining('replay-visuals@2'));
+    readBoundedGzipJson.mockReset().mockResolvedValueOnce(createReplayVisualsArtifact('f'.repeat(64), visuals));
+    await expect(replay.readRoundVisuals(replayIndex, round())).resolves.toBeNull();
+    expect(readBoundedGzipJson).toHaveBeenCalledTimes(1);
   });
 });

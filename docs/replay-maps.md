@@ -86,17 +86,19 @@ feed.
 - `?version=2` returns `m4.7-replay-metadata@2` with map-specific calibration, local immutable image URLs and altitude layers. Other versions, duplicate parameters and unknown query keys are rejected.
 - The frontend accepts both DTO versions and requests version 2. A v1 response without usable images is shown as unavailable rather than drawing a fake radar.
 - Stored `m4.7-replay-index@1` and `m4.7-replay-round@1` schemas, paths and fingerprints are unchanged. Existing non-Dust2 coordinates remain playable without reopening the demo. An absent index remains unavailable.
-- `GET /api/v1/matches/:id/replay/rounds/:roundId` defaults to `m4.7-replay-round@1`. With `?version=2` it returns `m4.7-replay-round@2` with the same payload in `replay` and optional `visuals`. The worker publishes a bounded, immutable `replay-visuals@1` supplement, plus `replay-visuals@2` when a confirmed effect continues past the visible round under the original replay root. The API verifies its fingerprint and binds it to the original round's compressed SHA. The reader prefers @2 and checks @1 when @2 is absent. A missing or unreadable supplement can produce `visuals: null`. In @2, `continuingEffects[].observedEndTick` distinguishes a later recorded end from an open lifetime at the final observation. The normalized report can still supply flash, HP updates and paired fire events. HTTP reads do not enrich existing artifacts or reopen demos.
+- `GET /api/v1/matches/:id/replay/rounds/:roundId` defaults to `m4.7-replay-round@1` and returns the stored round. With `?version=2`, the API overlays the canonical feed and projects smoke, fire and decoy from the stored match's accepted grenade lifecycles. The shared player projection supplies flash exposure, HP, life and equipment evidence to 2D, 3D and the HUD. Round sides come from the canonical round's roster-based team IDs.
+- The worker writes one bounded `replay-visuals@2` per round when it has loadout or trajectory samples. The base rounds and that single supplement share the per-attempt compressed byte budget. The index's `totalCompressedBytes` counts the base round payloads. Supplements have their own fingerprint and bind to the compressed round SHA. The API prefers @2 and tries @1 only when @2 is missing. A damaged supplement cannot override a verified base or canonical history.
+- Canonical effect boundaries take precedence when a historical observation matches an individual lifecycle. With entity IDs on both sides, the IDs must agree and the starts must coincide or fall within the other observed window. If either source lacks an ID, the start tick and all three coordinates must agree. Independent observations survive even when other effects have the same kind. If one observation could describe several canonical lifecycles, each canonical effect remains visible and the historical copy is omitted. End events beyond the viewport retain their actual tick in `continuingEffects[].observedEndTick`. A `null` end is unknown. `activeThroughTick` limits the display independently of expiry. Playback uses the stored round window and the recorded player frames. If the supplement is missing, the API can still show canonical effects at their known locations. Equipment samples and projectile tracks require their own observations.
+- PARSE and REPARSE use distinct revision roots based on the worker lease token. The committed match binds the reader to that revision, and metadata v2 passes it through to the shared player cache. Rounds without a legacy revision still use the original root. A retry can leave files in an unreferenced revision. Existing match deletion removes the match's replay directory, including old revisions. GET requests only read saved data.
 
 Compatibility owner is the replay API. Keep v1 until external clients have migrated, then remove it only with an explicitly announced API compatibility change. Deploy the updated API and worker to enable the optional visual supplement on new analyses. No database migration is required.
 
-For existing matches, give the worker tool the original demo and set `DATA_DIR`
-and `DATABASE_URL` to the matching environment. It verifies the demo SHA-256
-and stored replay bindings, then publishes only missing supplements. Existing
-reports, ratings, replay rounds and database rows stay intact. When no matching
-demo exists, the viewer is limited to already stored observations. A recorded
-smoke deployment shows a short cue at the detonation point. Recorded inventories
-can appear at the freeze-end snapshot, with no active-item highlight.
+For explicitly authorized sample backfill, give the worker tool the original
+demo and set `DATA_DIR` and `DATABASE_URL` to the matching environment. It verifies
+the demo SHA-256 and stored replay bindings, then fills missing supplements
+for the committed revision within the remaining budget. A valid historical
+supplement is left in place. Paired canonical effects and an observed
+freeze-end inventory are available from stored data without backfill.
 
 ~~~powershell
 pnpm.cmd --filter @who-ruined/worker replay-visuals:backfill '--demo=F:\CS2 Demos\original.dem'

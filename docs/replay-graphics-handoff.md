@@ -1,10 +1,12 @@
 ﻿# Private replay graphics and UI handoff
 
-The full match viewer and its embedded 2D view use the metadata and round endpoints under `/api/v1/matches/:id/replay`. The match report supplies events, roster IDs and round-specific sides. The worker publishes immutable coordinates, loadouts, flights and effect windows. The API binds results to the stored match and verifies the round hash. The browser never opens a demo.
+The full match viewer and its embedded 2D view use the metadata and round endpoints under `/api/v1/matches/:id/replay`. The match report supplies events, roster IDs and round-specific sides. The worker publishes immutable coordinates, loadouts and projectile samples. The API verifies the round hash and projects the feed and effect windows from the bound canonical history.
 
 `MatchReplay.tsx` owns the timeline, selected player and tick evidence. Both HUDs receive the same player states, HP, inventory and active item. World rendering also needs a measured Z coordinate. A selected player can drive floor selection, and a manual floor selection pins the view. A confirmed victim state can update between samples even without an attributed killer. Recovered events remain visible. Missing HP and missing equipment remain unknown.
 
-`replay-visuals@2` supplements the existing immutable @1 round supplement when an observed grenade effect outlasts the round window. A numeric observed end is distinct from an open effect at the final observed boundary. Older readers retain their original file. Reader fallback, round binding, parser version and integrity checks still apply. The change needs no database migration. Public metadata v1 retains its original Dust2 contract.
+New passes write a single `replay-visuals@2` sample supplement. The API can read older @1 and @2 supplements and show canonical effects from matches with neither file. See [format and binding details](replay-maps.md#http-and-artifact-compatibility).
+
+REPLAY-GFX-OPTIMIZATION-01 owns effect rendering budgets, atmosphere and particle performance, model and equipment detail, and measuring frame times on real maps. Those concerns are independent of the canonical events and replay bindings described here.
 
 ## Preparing an external bundle on Windows
 

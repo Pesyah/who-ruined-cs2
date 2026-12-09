@@ -44,8 +44,8 @@ export function replayVisualsRelative(matchId: string, fileSha256: string, round
   return replayVersionRoot(matchId, fileSha256, revision) + '/rounds/' + roundId + '.replay-visuals@' + version + '.json.gz';
 }
 
-export function createReplayVisualsArtifact(baseRoundSha256: string, visuals: ReplayRoundVisuals) {
-  const payload = visuals.continuingEffects?.length
+export function createReplayVisualsArtifact(baseRoundSha256: string, visuals: ReplayRoundVisuals, version: 1 | 2 = 2) {
+  const payload = version === 2
     ? extendedVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@2', baseRoundSha256, visuals })
     : replayVisualsPayloadSchema.parse({ schemaVersion: 'replay-visuals@1', baseRoundSha256, visuals });
   return { ...payload, fingerprint: sha256Bytes(JSON.stringify(payload)) };
@@ -68,8 +68,9 @@ export function parseReplayVisualsArtifact(value: unknown, baseRoundSha256: stri
       return false;
     })
     || visuals.flights.some(({ points }) => points.some(([tick], i) => !withinRound(tick) || (i > 0 && tick <= points[i - 1]![0])))
-    || visuals.continuingEffects?.some(({ start, observedEndTick }) =>
-      !withinRound(start[0]) || (observedEndTick !== null && observedEndTick <= round.round.endTick))
+    || visuals.continuingEffects?.some(({ start, observedEndTick, activeThroughTick }) =>
+      !withinRound(start[0]) || (observedEndTick !== null && observedEndTick <= round.round.endTick)
+      || (activeThroughTick !== undefined && (observedEndTick !== null || !withinRound(activeThroughTick) || activeThroughTick < start[0])))
     || visuals.effects.some(({ start, endTick }) => !withinRound(start[0]) || !withinRound(endTick) || start[0] >= endTick)) {
     throw new ArtifactError('INTEGRITY_MISMATCH');
   }
@@ -100,7 +101,14 @@ export function parseReplayIndex(value: unknown, expected: ReplayBinding): Repla
   const parsed = replayIndexArtifactSchema.safeParse(value);
   if (!parsed.success) throw new ArtifactError('SCHEMA_MISMATCH');
   assertReplayBinding(parsed.data, expected);
-  if (!verifyReplayIndexFingerprint(parsed.data)) throw new ArtifactError('INTEGRITY_MISMATCH');
+  const { rounds, totalFrames, totalCompressedBytes } = parsed.data;
+  if (!verifyReplayIndexFingerprint(parsed.data) || new Set(rounds.map(round => round.id)).size !== rounds.length
+    || rounds.some(round => round.startTick > round.endTick
+      || (round.freezeEndTick !== null && (round.freezeEndTick < round.startTick || round.freezeEndTick > round.endTick)))
+    || rounds.reduce((count, round) => count + round.sampleCount, 0) !== totalFrames
+    || rounds.reduce((bytes, round) => bytes + round.compressedBytes, 0) !== totalCompressedBytes) {
+    throw new ArtifactError('INTEGRITY_MISMATCH');
+  }
   return parsed.data;
 }
 
@@ -116,4 +124,22 @@ export function parseReplayRound(value: unknown, expected: ReplayRoundExpectatio
     throw new ArtifactError('INTEGRITY_MISMATCH');
   }
   return parsed.data;
+}
+
+export function parseIndexedReplayRound(value: unknown, index: ReplayIndexArtifact, summary: ReplayIndexArtifact['rounds'][number]): ReplayRoundArtifact {
+  const { matchId, fileSha256, revision, parserVersion, normalizerVersion } = index.binding;
+  const replay = parseReplayRound(value, { matchId, fileSha256, revision, roundId: summary.id,
+    sampleCount: summary.sampleCount, eventCount: summary.eventCount });
+  const { round } = replay;
+  if (replay.binding.parserVersion !== parserVersion || replay.binding.normalizerVersion !== normalizerVersion
+    || round.ordinal !== summary.ordinal || round.startTick !== summary.startTick || round.freezeEndTick !== summary.freezeEndTick
+    || round.endTick !== summary.endTick || replay.coverage !== summary.coverage
+    || replay.tickRate !== index.tickRate || replay.sampleRateHz !== index.sampleRateHz
+    || replay.frames.some(({ tick, states }, i) => tick < round.startTick || tick > round.endTick
+      || (i > 0 && tick <= replay.frames[i - 1]!.tick)
+      || states.some(([player]) => player >= index.players.length)
+      || new Set(states.map(([player]) => player)).size !== states.length)) {
+    throw new ArtifactError('INTEGRITY_MISMATCH');
+  }
+  return replay;
 }

@@ -1,6 +1,6 @@
 import type { MatchData, MatchEvent, ReplayRadarCalibration, ReplayRadarLayer, ReplayRoundArtifact } from '@who-ruined/contracts';
 import { isOnRadarLayer, worldToRadar } from './geometry.js';
-import { countReplayEventsAtTick, eventFitsRound, visibleReplayRange } from './playback.js';
+import { countReplayEventsAtTick, eventFitsRound } from './playback.js';
 
 export const tacticalAppearance = {
   FLASH_DETONATE: { glyph: '✦', color: '--text' },
@@ -25,7 +25,8 @@ function coordinate(value: unknown): number | null {
 }
 
 export function boundReplayRound(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchData['rounds'][number] | undefined {
-  if (!match || match.matchId !== replay.binding.matchId || match.fileSha256 !== replay.binding.fileSha256 || match.tickRate !== replay.tickRate) return;
+  if (!match || match.matchId !== replay.binding.matchId || match.fileSha256 !== replay.binding.fileSha256 || match.tickRate !== replay.tickRate
+    || match.unifiedRecovery?.replayRevision !== replay.binding.revision) return;
   const round = match.rounds.find(item => item.id === replay.round.id);
   if (!round || round.startTick !== replay.round.startTick || round.endTick !== replay.round.endTick
     || round.freezeEndTick !== replay.round.freezeEndTick) return;
@@ -35,11 +36,10 @@ export function boundReplayRound(match: MatchData | undefined, replay: ReplayRou
 export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): MatchEvent[] {
   const round = boundReplayRound(match, replay);
   if (!match || !round) return [];
-  const range = visibleReplayRange(replay.round);
   const seen = new Set<string>();
   const events: MatchEvent[] = [];
   for (const event of match.events) {
-    if (event.roundId !== round.id || !eventFitsRound(event.tick, range) || seen.has(event.id)) continue;
+    if (event.roundId !== round.id || !eventFitsRound(event.tick, replay.round) || seen.has(event.id)) continue;
     seen.add(event.id);
     events.push(event);
   }
@@ -47,12 +47,12 @@ export function boundReplayEvents(match: MatchData | undefined, replay: ReplayRo
 }
 
 export function roundTacticalEvents(match: MatchData | undefined, replay: ReplayRoundArtifact): TacticalEvent[] {
-  return tacticalEventsFrom(boundReplayEvents(match, replay));
+  return tacticalEventsFrom(boundReplayEvents(match, replay), replay.round.freezeEndTick ?? replay.round.startTick);
 }
 
-export function tacticalEventsFrom(events: readonly MatchEvent[]): TacticalEvent[] {
+export function tacticalEventsFrom(events: readonly MatchEvent[], firstVisibleTick: number): TacticalEvent[] {
   return events.flatMap(event => {
-    if (!isTacticalKind(event.kind)) return [];
+    if (event.tick < firstVisibleTick || !isTacticalKind(event.kind)) return [];
     const x = coordinate(event.attrs.x);
     const y = coordinate(event.attrs.y);
     return [{ id: event.id, tick: event.tick, kind: event.kind, position: x === null || y === null ? null : { x, y, z: coordinate(event.attrs.z) } }];

@@ -70,6 +70,7 @@ describe('synthetic tactical replay events', () => {
     expect(roundTacticalEvents({ ...source, matchId: 'other' }, replay)).toEqual([]);
     expect(roundTacticalEvents({ ...source, fileSha256: 'b'.repeat(64) }, replay)).toEqual([]);
     expect(roundTacticalEvents({ ...source, tickRate: 128 }, replay)).toEqual([]);
+    expect(roundTacticalEvents({ ...source, unifiedRecovery: { version: 'unified-recovery@1', replayRevision: 'b'.repeat(64) } }, replay)).toEqual([]);
     expect(roundTacticalEvents(source, { ...replay, round: { ...replay.round, endTick: 701 } })).toEqual([]);
   });
 
@@ -115,6 +116,22 @@ describe('synthetic tactical replay events', () => {
     expect(evidence.playerAt(0, 265).blindRatio).toBe(1);
     expect(evidence.playerAt(0, 329).blindRatio).toBe(.5);
     expect(evidence.playerAt(0, 400).blindRatio).toBe(1);
+  });
+
+  it('uses the same life and equipment evidence across stale samples and a later spawn', () => {
+    const players = [{ id: 'identity', displayName: 'Player', teamId: 'team-one' }];
+    const death = event('death', { tick: 260, kind: 'PLAYER_DEATH_NONLIVE',
+      context: { ...event('base').context!, phase: 'POST_ROUND' },
+      localParticipants: { source: 'NATIVE_DEMO_EVENT', targetId: 'identity' } });
+    const spawn = event('spawn', { tick: 300, kind: 'PLAYER_SPAWN', targetId: 'identity' });
+    const evidence = replayPlayerEvidence(match([death, spawn]), replay, players, {
+      effects: [], flights: [],
+      loadouts: [[255, 0, 60, ['AK-47'], 'AK-47'], [264, 0, 60, ['AK-47'], 'AK-47']],
+    });
+    expect(evidence.observedLifeAt(0, 265, 264)).toBe(false);
+    expect(evidence.playerAt(0, 265)).toEqual({ hp: 0, inventory: null, active: null, blindRatio: 0 });
+    expect(evidence.observedLifeAt(0, 300, 296)).toBe(true);
+    expect(evidence.playerAt(0, 300)).toEqual({ hp: null, inventory: null, active: null, blindRatio: 0 });
   });
 
   it('keeps each measured trail segment for three replay seconds without bridging floors', () => {

@@ -61,11 +61,14 @@ describe('synthetic replay artifact', () => {
     const legacy = await persist();
     const revision = 'f'.repeat(64);
     match.unifiedRecovery = { version: 'unified-recovery@1', replayRevision: revision };
+    snapshot.rows[0]!.X = 129;
     const rebuilt = await persist();
     const store = new FileArtifactStore(dataRoot, {
       compressedBytes: config.maxResultCompressedBytes, decompressedBytes: config.maxResultJsonBytes, jsonDepth: config.maxResultJsonDepth,
     });
     expect(verifyReplayIndexFingerprint(rebuilt)).toBe(true);
+    expect(rebuilt.rounds[0]!.sha256).not.toBe(legacy.rounds[0]!.sha256);
+    await expect(persist()).resolves.toEqual(rebuilt);
     await expect(store.readGzipJson(replayIndexRelative(match.matchId, match.fileSha256))).resolves.toEqual(legacy);
     await expect(store.readGzipJson(replayIndexRelative(match.matchId, match.fileSha256, revision))).resolves.toEqual(rebuilt);
   });
@@ -141,20 +144,48 @@ describe('synthetic replay artifact', () => {
     const store = new FileArtifactStore(dataRoot, {
       compressedBytes: config.maxResultCompressedBytes, decompressedBytes: config.maxResultJsonBytes, jsonDepth: config.maxResultJsonDepth,
     });
-    const persisted = await store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id));
+    const persisted = await store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id, undefined, 2));
     const [replay] = buildReplayRoundArtifacts(match, snapshot);
     const sha = index.rounds[0]!.sha256;
-    expect(parseReplayVisualsArtifact(persisted, sha, replay!, 10)).toEqual({
+    expect(parseReplayVisualsArtifact(persisted, sha, replay!, 10, 2)).toEqual({
       loadouts: [[tick, 0, 50, ['AK-47', 'Flashbang'], 'AK-47']],
       flights: [{ kind: 'SMOKE', points: [[tick, 2, 3, 4], [tick + 4, 3, 4, 5]] }],
-      effects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], endTick: fixtureRound.endTick }],
+      effects: [],
     });
-    const extended = await store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id, undefined, 2));
-    expect(parseReplayVisualsArtifact(extended, sha, replay!, 10, 2)).toMatchObject({
-      effects: [], continuingEffects: [{ kind: 'SMOKE', start: [tick + 4, 3, 4, 5], observedEndTick: fixtureRound.endTick + 16 }],
+    await expect(store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, fixtureRound.id))).rejects.toMatchObject({ reason: 'MISSING' });
+    expect(() => parseReplayVisualsArtifact(persisted, sha, replay!, 10, 1)).toThrow('SCHEMA_MISMATCH');
+    expect(() => parseReplayVisualsArtifact(persisted, 'f'.repeat(64), replay!, 10, 2)).toThrow('BINDING_MISMATCH');
+  });
+
+  it('does not assign a position to either contradictory observation for one player and tick', () => {
+    const { match, snapshot } = fixture();
+    snapshot.rows.push({ ...snapshot.rows[0]! });
+    expect(buildReplayRoundArtifacts(match, snapshot)[0]?.coverage).toBe('COMPLETE');
+    snapshot.rows.push({ ...snapshot.rows[0]!, X: 9999 });
+    const [replay] = buildReplayRoundArtifacts(match, snapshot);
+    expect(replay?.frames[0]?.states.map(([player]) => player)).not.toContain(0);
+    expect(replay?.warnings).toContain('MISSING_PLAYER_SAMPLES');
+  });
+
+  it('reserves the replay byte budget for indexed rounds before writing optional samples', async () => {
+    const { match, snapshot } = fixture();
+    const dataRoot = await mkdtemp(path.join(os.tmpdir(), 'wrc-replay-budget-'));
+    roots.push(dataRoot);
+    const config = resolveWorkerRuntimeConfig({});
+    const round = match.rounds[0]!;
+    const [sample] = snapshot.rows;
+    const write = (runtime = config) => persistReplayArtifacts({ dataRoot, match, snapshot, config: runtime, assertOwned: async () => undefined });
+    const revision = '1'.repeat(64);
+    match.unifiedRecovery = { version: 'unified-recovery@1', replayRevision: revision };
+    const first = await write();
+    sample!.health = 77;
+    const limited = await write({ ...config, maxReplayTotalCompressedBytes: first.totalCompressedBytes + 1 });
+    const store = new FileArtifactStore(dataRoot, {
+      compressedBytes: config.maxResultCompressedBytes, decompressedBytes: config.maxResultJsonBytes, jsonDepth: config.maxResultJsonDepth,
     });
-    expect(() => parseReplayVisualsArtifact(extended, sha, replay!, 10, 1)).toThrow('SCHEMA_MISMATCH');
-    expect(() => parseReplayVisualsArtifact(persisted, 'f'.repeat(64), replay!, 10)).toThrow('BINDING_MISMATCH');
+    await expect(store.readGzipJson(replayIndexRelative(match.matchId, match.fileSha256, revision))).resolves.toEqual(limited);
+    await expect(store.readGzipJson(replayVisualsRelative(match.matchId, match.fileSha256, round.id, revision, 2)))
+      .rejects.toMatchObject({ reason: 'MISSING' });
   });
 
   it('preserves missing coordinates as null and marks coverage partial', () => {

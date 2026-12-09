@@ -19,7 +19,8 @@ export function recordedEventPosition(event: MatchEvent, round: ReplayRoundArtif
   const { x, y, z } = event.attrs;
   if (typeof x === 'number' && typeof y === 'number' && typeof z === 'number' && [x, y, z].every(Number.isFinite)) return [x, y, z];
   if (!isDeathState(event.kind) && !['PLAYER_DEATH_NONLIVE', 'PLAYER_HURT', 'BOMB_PLANTED', 'BOMB_DEFUSED'].includes(event.kind)) return null;
-  const playerId = event.kind.startsWith('BOMB_') ? event.actorId : event.targetId;
+  const playerId = event.kind.startsWith('BOMB_') ? event.actorId ?? event.localParticipants?.actorId
+    : event.targetId ?? event.localParticipants?.targetId;
   const index = players.findIndex(player => player.id === playerId);
   if (index < 0) return null;
   const frameIndex = countReplayEventsAtTick(round.frames, event.tick) - 1;
