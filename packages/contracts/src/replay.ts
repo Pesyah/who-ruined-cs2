@@ -113,11 +113,13 @@ export const replayRoundVisualsSchema = z.object({
       entityId: z.number().int().positive(), observedEndTick: visualTickSchema }).strict().optional(),
   }).refine(effect => !effect.recovery || effect.recovery.observedEndTick >= effect.endTick)).max(512),
 });
-// Additive HTTP v2 field. An open window has no recorded expiry at or before the final visible tick.
+// HTTP v2 can carry an effect into the next round without changing its original start.
 export const extendedReplayVisualsSchema = replayRoundVisualsSchema.extend({
   continuingEffects: z.array(z.object({
     kind: z.enum(['SMOKE', 'FIRE', 'DECOY']), start: visualPointSchema,
     observedEndTick: visualTickSchema.nullable(),
+    // A display bound for an open effect, independent of the unknown expiry.
+    activeThroughTick: visualTickSchema.optional(),
   })).min(1).max(512).optional(),
 });
 export type ReplayRoundVisuals = z.infer<typeof extendedReplayVisualsSchema>;
@@ -196,6 +198,7 @@ export const replayMetadataV1Schema = z.object({
 export const replayMetadataV2Schema = replayMetadataV1Schema.extend({
   schemaVersion: z.literal('m4.7-replay-metadata@2'),
   calibration: replayRadarCalibrationSchema.nullable(),
+  replayRevision: replayBindingSchema.shape.revision.nullable(),
 }).refine(value => value.calibration === null || value.calibration.map === value.map, 'Radar map mismatch')
   .refine(value => value.availability !== 'AVAILABLE' || (value.calibration !== null && value.reason === null), 'Available replay needs a radar');
 export const replayMetadataSchema = z.union([replayMetadataV1Schema, replayMetadataV2Schema]);

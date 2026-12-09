@@ -7,7 +7,7 @@ import {
 import {
   ArtifactError,
   parseReplayIndex,
-  parseReplayRound,
+  parseIndexedReplayRound,
   parseReplayVisualsArtifact,
   replayIndexRelative,
   replayRoundRelative,
@@ -78,14 +78,7 @@ export class StoredReplayReader implements ReplayReaderPort {
     }
 
     try {
-      return parseReplayRound(decoded, {
-        matchId: index.binding.matchId,
-        fileSha256: index.binding.fileSha256,
-        revision: index.binding.revision,
-        roundId,
-        sampleCount: summary.sampleCount,
-        eventCount: summary.eventCount,
-      });
+      return parseIndexedReplayRound(decoded, index, summary);
     } catch (error) {
       if (error instanceof ArtifactError && error.reason === 'SCHEMA_MISMATCH') {
         throw new ApplicationError('REPLAY_CORRUPT', 'Данные раунда 2D-реконструкции не соответствуют поддерживаемой схеме.', 409);

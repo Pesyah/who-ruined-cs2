@@ -13,6 +13,7 @@ interface DurationSample {
   endEventId: string;
   throwEventId?: string;
 }
+const lifecycleBoundaries = new Set<string>(grenadeLifecycleKinds.flat());
 
 function hasOrigin(event: MatchEvent): boolean {
   return ['x', 'y', 'z'].every(key => typeof event.attrs[key] === 'number');
@@ -72,6 +73,22 @@ function lifecycles(events: readonly MatchEvent[], startKind: string, endKind: s
     }
   }
   return { rows, unmatchedEnds };
+}
+
+/** Project the accepted boundaries without estimating or filling in missing events. */
+export function canonicalGrenadeLifecycles(events: readonly MatchEvent[]) {
+  const distinct = new Map<string, MatchEvent>();
+  for (const event of events) if (lifecycleBoundaries.has(event.kind) && !distinct.has(event.id)) distinct.set(event.id, event);
+  const ordered = [...distinct.values()].sort((a, b) => a.tick - b.tick || a.source.rowIndex - b.source.rowIndex);
+  return grenadeLifecycleKinds.flatMap(([startKind, endKind]) => {
+    const { rows } = lifecycles(ordered, startKind, endKind);
+    for (const start of ordered) {
+      if (start.kind !== startKind) continue;
+      const entity = start.attrs.entityId;
+      if (typeof entity !== 'number' || !Number.isSafeInteger(entity) || entity <= 0) rows.push({ start, contradicted: false });
+    }
+    return rows;
+  }).sort((a, b) => a.start.tick - b.start.tick || a.start.source.rowIndex - b.start.source.rowIndex);
 }
 
 export function eventsWithUnpairedGrenadeBoundaries(ordered: readonly MatchEvent[]): MatchEvent[] {

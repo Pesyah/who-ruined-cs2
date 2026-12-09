@@ -125,8 +125,9 @@ export async function processJob(
     const defaultReport = reports.find((report) => report.scorerVersion === SUCCESSOR_75_25_CONFIG.version);
     if (!defaultReport) throw new Error('SCORING_REPORT_UNAVAILABLE');
     const validated = artifact.match;
-    if (replacing) {
-      if (!replaySnapshot || !validated.unifiedRecovery) throw new Error('REPARSE_REPLAY_UNAVAILABLE');
+    if (replacing && !replaySnapshot) throw new Error('REPARSE_REPLAY_UNAVAILABLE');
+    if (replaySnapshot) {
+      validated.unifiedRecovery ??= { version: 'unified-recovery@1' };
       validated.unifiedRecovery.replayRevision = createHash('sha256').update(leaseToken).digest('hex');
     }
     const terminal = validated.quality === 'VALID' ? 'COMPLETED' : 'PARTIAL';

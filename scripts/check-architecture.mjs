@@ -35,7 +35,7 @@ const allowedProductionDependencies = new Map([
   ['@who-ruined/web', new Set(['@who-ruined/contracts'])],
   [
     '@who-ruined/api',
-    new Set(['@who-ruined/artifacts', '@who-ruined/contracts', '@who-ruined/database', '@who-ruined/features', '@who-ruined/parser-adapter', '@who-ruined/scoring']),
+    new Set(['@who-ruined/artifacts', '@who-ruined/contracts', '@who-ruined/database', '@who-ruined/features', '@who-ruined/match-domain', '@who-ruined/parser-adapter', '@who-ruined/scoring']),
   ],
   ['@who-ruined/profiles', new Set(['@who-ruined/contracts'])],
   ['@who-ruined/auth', new Set(['@who-ruined/contracts'])],

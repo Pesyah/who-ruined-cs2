@@ -7,6 +7,7 @@ import { ArtifactError, FileArtifactStore, parseReplayIndex, parseReplayVisualsA
 import { Prisma, prisma, runSerializedMatchArtifactWrite } from '@who-ruined/database';
 import { parseReplayInKillableProcess } from './parser-boundary.js';
 import { prepareReplayVisuals, readIndexedReplayRound } from './replay-artifact.js';
+import { readCanonicalMatchResult } from './match-result-storage.js';
 import { resolveWorkerRuntimeConfig } from './runtime-config.js';
 
 async function demoSha256(file: string): Promise<string> {
@@ -21,7 +22,7 @@ async function backfill(demo: string, dataRoot: string) {
   const fileSha256 = await demoSha256(demo);
   const matches = await prisma.match.findMany({
     where: { fileSha256, status: { in: ['COMPLETED', 'PARTIAL'] }, deletionState: null },
-    select: { id: true },
+    select: { id: true, resultFilePath: true, resultSha256: true },
   });
   const config = resolveWorkerRuntimeConfig();
   const store = new FileArtifactStore(dataRoot, {
@@ -30,22 +31,30 @@ async function backfill(demo: string, dataRoot: string) {
     jsonDepth: config.maxResultJsonDepth,
   });
   let blocked = 0;
-  for (const { id: matchId } of matches) {
+  for (const { id: matchId, resultFilePath, resultSha256 } of matches) {
     try {
-      const index = parseReplayIndex(await store.readGzipJson(replayIndexRelative(matchId, fileSha256)), { matchId, fileSha256 });
+      if (resultFilePath && !resultSha256) throw new Error('REPORT_CHECKSUM_UNAVAILABLE');
+      const current = resultFilePath ? (await readCanonicalMatchResult(dataRoot, resultFilePath, resultSha256!)).artifact.match : null;
+      if (current && (current.matchId !== matchId || current.fileSha256 !== fileSha256)) throw new Error('REPORT_BINDING_MISMATCH');
+      const revision = current?.unifiedRecovery?.replayRevision;
+      const index = parseReplayIndex(await store.readGzipJson(replayIndexRelative(matchId, fileSha256, revision)), { matchId, fileSha256, revision });
       const missing = new Set<string>();
       let existingBytes = 0;
       for (const round of index.rounds) {
-        const supplement = replayVisualsRelative(matchId, fileSha256, round.id);
-        try {
-          const decoded = await store.readGzipJson(supplement);
-          const base = await readIndexedReplayRound(store, index, round);
-          parseReplayVisualsArtifact(decoded, round.sha256, base, index.players.length);
-          existingBytes += (await lstat(path.join(dataRoot, supplement))).size;
-        } catch (error) {
-          if (!(error instanceof ArtifactError) || error.reason !== 'MISSING') throw error;
-          missing.add(round.id);
+        let found = false;
+        for (const version of [2, 1] as const) {
+          const supplement = replayVisualsRelative(matchId, fileSha256, round.id, revision, version);
+          try {
+            const decoded = await store.readGzipJson(supplement);
+            const base = await readIndexedReplayRound(store, index, round);
+            parseReplayVisualsArtifact(decoded, round.sha256, base, index.players.length, version);
+            existingBytes += (await lstat(path.join(dataRoot, supplement))).size;
+            found = true;
+          } catch (error) {
+            if (!(error instanceof ArtifactError) || error.reason !== 'MISSING') throw error;
+          }
         }
+        if (!found) missing.add(round.id);
       }
       if (missing.size === 0) {
         process.stdout.write(`${matchId} REUSED ${index.rounds.length} rounds\n`);
@@ -70,9 +79,20 @@ async function backfill(demo: string, dataRoot: string) {
               SELECT "id" FROM "Match"
               WHERE "id" = ${matchId} AND "fileSha256" = ${fileSha256}
                 AND "status" IN ('COMPLETED', 'PARTIAL') AND "deletionState" IS NULL
+                AND "resultFilePath" IS NOT DISTINCT FROM ${resultFilePath}
+                AND "resultSha256" IS NOT DISTINCT FROM ${resultSha256}
               FOR UPDATE
             `;
             if (ready.length !== 1) throw new Error('MATCH_NO_LONGER_AVAILABLE');
+            try {
+              const supplement = await store.readGzipJson(relative);
+              const round = index.rounds.find(item => replayVisualsRelative(matchId, fileSha256, item.id, revision, 2) === relative);
+              if (!round) throw new Error('REPLAY_ROUND_INDEX_MISMATCH');
+              parseReplayVisualsArtifact(supplement, round.sha256, await readIndexedReplayRound(store, index, round), index.players.length, 2);
+              return;
+            } catch (error) {
+              if (!(error instanceof ArtifactError) || error.reason !== 'MISSING') throw error;
+            }
             await store.publishImmutable(relative, bytes);
           }, Prisma.TransactionIsolationLevel.ReadCommitted);
         }, existingBytes);

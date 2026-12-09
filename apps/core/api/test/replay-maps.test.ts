@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { MatchData, ReplayIndexArtifact } from '@who-ruined/contracts';
+import { replayRoundWithVisualsSchema, type MatchData, type MatchEvent, type ReplayIndexArtifact, type ReplayRoundArtifact } from '@who-ruined/contracts';
+import { syntheticValidMatch } from '@who-ruined/testkit';
 import type { Request } from 'express';
 import { replayMapCatalog } from '../src/application/replay-map-catalog.generated.js';
 import { resolveReplayRadar } from '../src/application/replay-maps.js';
@@ -49,5 +50,32 @@ describe('radar catalogue and synthetic stored replay compatibility', () => {
     const controller = new ReplayController(queries);
     expect(() => controller.replay('synthetic', { query: { version: '3' } } as unknown as Request)).toThrow();
     expect(() => controller.replay('synthetic', { query: { version: ['2', '1'] } } as unknown as Request)).toThrow();
+  });
+
+  it('serves canonical fire without a historical supplement and preserves the exact v1 response', async () => {
+    const match = syntheticValidMatch();
+    const round = match.rounds[0]!;
+    const start: MatchEvent = { id: 'legacy-fire', kind: 'INFERNO_START', roundId: round.id, tick: round.startTick + 200,
+      actorId: null, targetId: null, assisterId: null, attrs: { entityId: 99, x: -40, y: 1, z: 2 },
+      source: { eventName: 'inferno_startburn', rowIndex: 1 } };
+    match.events = [start, { ...start, kind: 'INFERNO_EXPIRE', id: 'extinguished', tick: start.tick + 80,
+      source: { eventName: 'inferno_extinguish', rowIndex: 2 } }];
+    const binding = { matchId: match.matchId, fileSha256: match.fileSha256, parserVersion: 'fixture', normalizerVersion: 'fixture' };
+    const storedRound: ReplayRoundArtifact = { schemaVersion: 'm4.7-replay-round@1', binding, round, tickRate: 64, sampleRateHz: 4,
+      frames: [], events: [], warnings: [], coverage: 'PARTIAL' };
+    const index: ReplayIndexArtifact = { schemaVersion: 'm4.7-replay-index@1', binding, fingerprint: 'b'.repeat(64), map: match.map,
+      tickRate: 64, sampleRateHz: 4, calibration: null, players: match.players, teams: match.teams,
+      rounds: [{ ...round, sampleCount: 0, eventCount: 0, coverage: 'PARTIAL', sha256: 'c'.repeat(64), compressedBytes: 120 }],
+      totalFrames: 0, totalCompressedBytes: 120, warnings: [] };
+    const stored = { match: vi.fn().mockResolvedValue(match) } as unknown as StoredMatchAccess;
+    const readRoundVisuals = vi.fn().mockResolvedValue(null);
+    const queries = new ReplayQueries(stored, { readIndex: vi.fn().mockResolvedValue(index),
+      readRound: vi.fn().mockResolvedValue(storedRound), readRoundVisuals });
+    await expect(queries.round(match.matchId, round.id)).resolves.toBe(storedRound);
+    expect(readRoundVisuals).not.toHaveBeenCalled();
+    const result = await queries.round(match.matchId, round.id, 2);
+    expect(replayRoundWithVisualsSchema.parse(result).visuals?.effects).toEqual([
+      { kind: 'FIRE', start: [start.tick, -40, 1, 2], endTick: start.tick + 80 },
+    ]);
   });
 });

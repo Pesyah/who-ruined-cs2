@@ -83,7 +83,9 @@ export function parseDemoReplaySnapshot(
   } else positioningError = { cause: new Error('REPLAY_SAMPLE_LIMIT') };
   let grenades: ParsedReplaySnapshot['grenades'];
   try {
-    grenades = readReplayGrenades(path, parser, request.tickRate, request.rounds);
+    // Effects are projected from the canonical history when serving Replay. This
+    // pass only needs projectile samples and evidence for normalization.
+    grenades = readReplayGrenades(path, parser, request.tickRate, request.rounds, false);
   } catch {
     // Optional grenade decoding must not discard the base positional replay.
   }

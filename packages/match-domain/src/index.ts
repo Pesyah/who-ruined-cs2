@@ -8,6 +8,7 @@ export { matchEventKinds } from './event-catalog.js';
 export { encounterFrameSchema, enemyDamageFrameSchema, primaryDemoEvidenceSchema, purchaseItemKey, replayProjectileOwnerSchema,
   type EncounterFrame, type PrimaryDemoEvidence, type ReplayProjectileOwner } from '@who-ruined/contracts';
 export { classifyGrenadeWindows, reviewMatchCoverage } from './match-coverage.js';
+export { projectReplayEvents, projectReplayVisuals } from './replay-history.js';
 export { propagateRecovery, type RecoveryClaim, type RecoveryFact } from './recovery-worklist.js';
 import { reconcileMatchEvidence } from './match-evidence-reconciler.js';
 import { gameplayEnd, nativeLocalActor, nativeLocalTarget, purchaseItemKey,

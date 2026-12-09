@@ -58,6 +58,26 @@ describe('shared replay round cache', () => {
     client.clear();
   });
 
+  it('does not reuse or store a round from another replay revision', async () => {
+    const client = new QueryClient();
+    const revision = 'a'.repeat(64);
+    await client.fetchQuery(replayRoundOptions(matchId, 'r2', null));
+    const options = replayRoundOptions(matchId, 'r2', revision);
+    await expect(client.fetchQuery({ ...options, retry: false })).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+    expect(client.getQueryData(options.queryKey)).toBeUndefined();
+    fetchRound.mockImplementation(async (_match, id) => {
+      const current = storedRound(id);
+      current.replay.binding.revision = revision;
+      return current;
+    });
+    await client.fetchQuery(options);
+    await startReplayPrefetch(client, matchId, rounds, 2, 1, revision).done;
+    expect(client.getQueryData(replayKeys.round(matchId, 'r2', null))).toBeUndefined();
+    await client.fetchQuery(replayRoundOptions(matchId, 'r3', revision));
+    expect(fetchRound.mock.calls.map(([, id]) => id)).toEqual(['r2', 'r2', 'r2', 'r3', 'r1']);
+    client.clear();
+  });
+
   it('cancels its own unfinished fetch and skips remaining work after leaving', async () => {
     fetchRound.mockImplementationOnce((_match, _id, signal) =>
       new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true })));

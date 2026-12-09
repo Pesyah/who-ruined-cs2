@@ -32,23 +32,27 @@ export function projectPlayerEvidence(events: readonly MatchEvent[], round: Repl
   const loadouts = new Map<number, Loadout[]>();
   const startingInventory = new Map<number, string[] | null>();
   const effects = [...visuals?.effects ?? [], ...(visuals?.continuingEffects ?? []).map(effect => ({
-    kind: effect.kind, start: effect.start, endTick: effect.observedEndTick ?? Infinity,
+    kind: effect.kind, start: effect.start, endTick: effect.observedEndTick
+      ?? (effect.activeThroughTick === undefined ? Infinity : effect.activeThroughTick + 1),
   }))];
   for (const [tick, player, hp, inventory, active] of visuals?.loadouts ?? []) {
     add(loadouts, player, { tick, hp, inventory, active });
   }
   for (const samples of loadouts.values()) samples.sort((a, b) => a.tick - b.tick);
   for (const event of events) {
-    const player = event.targetId !== null ? index.get(event.targetId) : undefined;
-    const death = isDeathState(event.kind) || event.kind === 'PLAYER_DEATH_NONLIVE';
-    if (player !== undefined && (death || (event.kind === 'PLAYER_LIFE_STATE' && typeof event.attrs.alive === 'boolean'))) {
-      add(life, player, { tick: event.tick, alive: !death && event.attrs.alive === true });
+    const target = event.targetId ?? event.localParticipants?.targetId;
+    const actor = event.actorId ?? event.localParticipants?.actorId;
+    const player = target === undefined ? undefined : index.get(target);
+    const death = isDeathState(event.kind) || event.kind === 'PLAYER_DEATH_NONLIVE' && event.context?.phase === 'POST_ROUND';
+    const spawn = event.kind === 'PLAYER_SPAWN';
+    const participant = spawn && player === undefined && actor !== undefined ? index.get(actor) : player;
+    if (participant !== undefined && (spawn || death || (event.kind === 'PLAYER_LIFE_STATE' && typeof event.attrs.alive === 'boolean'))) {
+      add(life, participant, { tick: event.tick, alive: spawn || !death && event.attrs.alive === true });
     }
-    if (player !== undefined && (event.kind === 'PLAYER_HURT' || death)) {
+    if (player !== undefined && event.kind === 'PLAYER_HURT') {
       const value = event.attrs.healthAfter;
-      const hp = event.kind === 'PLAYER_HURT' && typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 100
-        ? value : null;
-      add(changes, player, { tick: event.tick, hp });
+      const hp = typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 100 ? value : null;
+      if (hp !== null || event.attrs.rawHealthDamage !== 0) add(changes, player, { tick: event.tick, hp });
     }
     const blind = event.attrs.blindDuration;
     const blindObserved = event.kind === 'PLAYER_BLIND' || event.kind === 'PLAYER_FLASH_STATE';
@@ -58,33 +62,39 @@ export function projectPlayerEvidence(events: readonly MatchEvent[], round: Repl
     }
     const { inventory } = event.attrs;
     if (event.kind === 'ECONOMY_SNAPSHOT' && event.tick === round.round.freezeEndTick
-      && event.actorId && Array.isArray(inventory)) {
-      const actor = index.get(event.actorId);
-      if (actor !== undefined) startingInventory.set(actor, startingInventory.has(actor) ? null : inventory);
+      && actor !== undefined && Array.isArray(inventory)) {
+      const playerIndex = index.get(actor);
+      if (playerIndex !== undefined) startingInventory.set(playerIndex, startingInventory.has(playerIndex) ? null : inventory);
     }
   }
 
   return {
     effects,
+    hasStartingInventory: [...startingInventory.values()].some(inventory => inventory !== null),
     observedLifeAt(player: number, tick: number, frameTick: number) {
       const transition = latest(life.get(player), tick);
-      return transition && transition.tick >= frameTick ? transition.alive : undefined;
+      return transition && (!transition.alive || transition.tick >= frameTick) ? transition.alive : undefined;
     },
     playerAt(player: number, tick: number) {
+      const transition = latest(life.get(player), tick);
+      if (transition?.alive === false) return { hp: 0, inventory: null, active: null, blindRatio: 0 };
       const loadout = latest(loadouts.get(player), tick);
       const change = latest(changes.get(player), tick);
-      const current = loadout && tick - loadout.tick <= Math.ceil(round.tickRate / round.sampleRateHz) * 1.5 ? loadout : undefined;
+      const lifeStart = transition?.tick ?? round.round.startTick;
+      const current = loadout && loadout.tick >= lifeStart
+        && tick - loadout.tick <= Math.ceil(round.tickRate / round.sampleRateHz) * 1.5 ? loadout : undefined;
       let blindRatio = 0;
       let blindEnd = 0;
       for (const exposure of flashes.get(player) ?? []) {
         if (exposure.tick > tick) break;
-        if (exposure.end <= tick || exposure.end < blindEnd) continue;
+        if (exposure.tick < lifeStart || exposure.end <= tick || exposure.end < blindEnd) continue;
         blindEnd = exposure.end;
         blindRatio = (exposure.end - tick) / (exposure.end - exposure.tick);
       }
       return {
-        hp: change && (!loadout || change.tick >= loadout.tick) ? change.hp : current?.hp ?? null,
-        inventory: current?.inventory ?? (tick === round.round.freezeEndTick ? startingInventory.get(player) ?? null : null),
+        hp: change && change.tick >= lifeStart && (!loadout || change.tick >= loadout.tick)
+          ? change.hp ?? (change.tick === current?.tick ? current.hp : null) : current?.hp ?? null,
+        inventory: (tick === round.round.freezeEndTick ? startingInventory.get(player) : null) ?? current?.inventory ?? null,
         active: current?.active ?? null,
         blindRatio,
       };

@@ -1,5 +1,5 @@
 import {
-  isDeathState, type H3RoundStartEvidence, replayIndexArtifactSchema, replayRoundArtifactSchema,
+  type H3RoundStartEvidence, replayIndexArtifactSchema, replayRoundArtifactSchema,
   type MatchData, type ReplayIndexArtifact, type ReplayMapCalibration, type ReplayRoundArtifact, type ReplayRoundVisuals
 } from '@who-ruined/contracts';
 import {
@@ -7,7 +7,7 @@ import {
   FileArtifactStore,
   createReplayVisualsArtifact,
   gzipJson,
-  parseReplayRound,
+  parseIndexedReplayRound,
   parseReplayVisualsArtifact,
   replayIndexFingerprint,
   replayIndexRelative,
@@ -17,7 +17,7 @@ import {
   sha256Bytes,
   verifyReplayIndexFingerprint,
 } from '@who-ruined/artifacts';
-import { classifyGrenadeWindows } from '@who-ruined/match-domain';
+import { projectReplayEvents } from '@who-ruined/match-domain';
 import { asInteger, asText, NORMALIZER_VERSION, PARSER_LIBRARY_VERSION, type ParsedReplaySnapshot, type UnknownRow } from '@who-ruined/parser-adapter';
 import { publishImmutableBytes, resolveDataPath } from './storage.js';
 import type { WorkerRuntimeConfig } from './runtime-config.js';
@@ -58,41 +58,39 @@ function sampleTicks(round: ReplayRoundArtifact['round'], tickRate: number, samp
   return [...ticks].sort((a, b) => a - b);
 }
 
-function roundEvents(match: MatchData, round: MatchData['rounds'][number]): ReplayRoundArtifact['events'] {
-  return match.events.flatMap((event) => {
-    if (event.roundId !== round.id || event.tick < round.startTick || event.tick > round.endTick) return [];
-    const recordedPostRoundDeath = event.kind === 'PLAYER_DEATH_NONLIVE' && event.context?.phase === 'POST_ROUND';
-    const kind = isDeathState(event.kind) || recordedPostRoundDeath ? 'KILL'
-      : event.kind === 'BOMB_PLANTED' ? 'BOMB_PLANTED'
-        : event.kind === 'BOMB_DEFUSED' ? 'BOMB_DEFUSED' : null;
-    return kind ? [{ id: event.id, kind, tick: event.tick, actorId: event.actorId, targetId: event.targetId,
-      assisterId: event.assisterId, ...(kind === 'KILL' && event.combatContext ? { combatContext: event.combatContext } : {}) }] : [];
-  });
+type ReplaySamples = Map<number, Map<number, UnknownRow | null>>;
+const scalarSampleFields = ['X', 'Y', 'Z', 'yaw', 'pitch', 'is_alive', 'health', 'active_weapon_name'] as const;
+
+function sameSample(a: UnknownRow, b: UnknownRow): boolean {
+  const first = a.inventory;
+  const second = b.inventory;
+  return scalarSampleFields.every(field => Object.is(a[field], b[field]))
+    && (first === second || Array.isArray(first) && Array.isArray(second)
+      && first.length === second.length && first.every((item, index) => item === second[index]));
 }
 
-interface ReplayBuildContext {
-  playerIndex: Map<string, number>;
-  rowsByTick: Map<number, UnknownRow[]>;
-}
-
-function replayBuildContext(players: ReplayIndexArtifact['players'], snapshot: ParsedReplaySnapshot): ReplayBuildContext {
+function replaySamples(players: ReplayIndexArtifact['players'], snapshot: ParsedReplaySnapshot): ReplaySamples {
   const playerIndex = new Map(players.map((player, index) => [player.id, index]));
-  const rowsByTick = new Map<number, UnknownRow[]>();
+  const rowsByTick: ReplaySamples = new Map();
   for (const row of snapshot.rows) {
     const tick = asInteger(row, ['tick']);
-    if (tick === null) continue;
-    const rows = rowsByTick.get(tick) ?? [];
-    rows.push(row);
+    const id = asText(row, ['wrc_player_id', 'steamid', 'steam_id']);
+    const index = id === null ? undefined : playerIndex.get(id);
+    if (tick === null || index === undefined) continue;
+    const rows = rowsByTick.get(tick) ?? new Map();
+    const previous = rows.get(index);
+    if (previous === undefined) rows.set(index, row);
+    else if (previous && !sameSample(previous, row)) rows.set(index, null);
     rowsByTick.set(tick, rows);
   }
-  return { playerIndex, rowsByTick };
+  return rowsByTick;
 }
 
 function buildReplayRoundArtifact(
   match: MatchData,
   snapshot: ParsedReplaySnapshot,
   round: MatchData['rounds'][number],
-  context: ReplayBuildContext,
+  samples: ReplaySamples,
   attendance?: H3RoundStartEvidence,
 ): ReplayRoundArtifact {
   if (match.tickRate === null || match.tickRate !== snapshot.tickRate) throw new Error('REPLAY_TICK_RATE_MISMATCH');
@@ -102,19 +100,17 @@ function buildReplayRoundArtifact(
     .filter(player => player.classification === 'ABSENT_FULL_ROUND_VERIFIED').map(player => player.playerId) : []);
   const expected = match.players.flatMap((player, index) => absent.has(player.id) ? [] : [index]);
   const frames = ticks.map((tick) => {
-    const seen = new Set<number>();
     const states: ReplayRoundArtifact['frames'][number]['states'] = [];
-    for (const row of context.rowsByTick.get(tick) ?? []) {
-      const id = asText(row, ['wrc_player_id', 'steamid', 'steam_id']);
-      const index = id ? context.playerIndex.get(id) : undefined;
+    for (const [index, row] of samples.get(tick) ?? []) {
+      if (!row) continue;
       const alive = bool(row, 'is_alive');
-      if (index === undefined || seen.has(index) || alive === null) continue;
-      seen.add(index);
+      if (alive === null) continue;
       const x = finite(row, 'X'); const y = finite(row, 'Y'); const z = finite(row, 'Z');
       if (x === null || y === null || z === null) warnings.add('MISSING_COORDINATES');
       states.push([index, x, y, z, finite(row, 'yaw'), finite(row, 'pitch'), alive]);
     }
     states.sort((a, b) => a[0] - b[0]);
+    const seen = new Set(states.map(state => state[0]));
     if (states.length === 0 || expected.some(index => !seen.has(index))) warnings.add('MISSING_PLAYER_SAMPLES');
     return { tick, states };
   });
@@ -128,14 +124,14 @@ function buildReplayRoundArtifact(
     sampleRateHz: snapshot.sampleRateHz,
     coverage,
     frames,
-    events: roundEvents(match, round),
+    events: projectReplayEvents(match, round),
     warnings: [...warnings]
   });
 }
 
 export function buildReplayRoundArtifacts(match: MatchData, snapshot: ParsedReplaySnapshot): ReplayRoundArtifact[] {
-  const context = replayBuildContext(match.players, snapshot);
-  return match.rounds.map((round) => buildReplayRoundArtifact(match, snapshot, round, context));
+  const samples = replaySamples(match.players, snapshot);
+  return match.rounds.map((round) => buildReplayRoundArtifact(match, snapshot, round, samples));
 }
 
 function gearName(value: unknown): value is string {
@@ -144,22 +140,17 @@ function gearName(value: unknown): value is string {
 
 function buildRoundVisuals(
   base: ReplayRoundArtifact,
-  context: ReplayBuildContext,
+  samples: ReplaySamples,
   snapshot: ParsedReplaySnapshot,
-  estimated: readonly ReplayRoundVisuals['effects'][number][],
 ): ReplayRoundVisuals {
   const loadouts: ReplayRoundVisuals['loadouts'] = [];
   const round = base.round;
   for (const { tick, states } of base.frames) {
-    const aliveIndexes = new Set(states.filter(state => state[6]).map(state => state[0]));
-    const seen = new Set<number>();
-    for (const row of context.rowsByTick.get(tick) ?? []) {
-      const id = asText(row, ['wrc_player_id', 'steamid', 'steam_id']);
-      const index = id ? context.playerIndex.get(id) : undefined;
-      const alive = bool(row, 'is_alive');
-      if (index === undefined || seen.has(index) || alive === null) continue;
-      seen.add(index);
-      if (!alive || !aliveIndexes.has(index)) continue;
+    const rows = samples.get(tick);
+    if (!rows) continue;
+    for (const [index, , , , , , alive] of states) {
+      const row = rows.get(index);
+      if (!row || !alive || bool(row, 'is_alive') !== true) continue;
       const health = finite(row, 'health');
       const hp = health !== null && Number.isInteger(health) && health >= 0 && health <= 100 ? health : null;
       const inventory = Array.isArray(row.inventory) && row.inventory.length <= 32 && row.inventory.every(gearName) ? row.inventory : null;
@@ -176,26 +167,7 @@ function buildRoundVisuals(
     const points = flight.points.filter(([tick]) => fits(tick));
     return points.length >= 2 ? [{ kind: flight.kind, points }] : [];
   });
-  const continuingEffects: NonNullable<ReplayRoundVisuals['continuingEffects']> = [];
-  const effects = (snapshot.grenades?.effects ?? []).flatMap(effect => {
-    if (!fits(effect.start[0])) return [];
-    if (effect.endTick > round.endTick) {
-      continuingEffects.push({ kind: effect.kind, start: effect.start, observedEndTick: effect.endTick });
-      return [];
-    }
-    return [effect];
-  }).filter(effect => effect.start[0] < effect.endTick);
-  for (const effect of estimated) {
-    if (!fits(effect.start[0])) continue;
-    if (effect.endTick > round.endTick) {
-      if (!continuingEffects.some(other => other.kind === effect.kind && other.start.every((value, i) => value === effect.start[i]))) {
-        continuingEffects.push({ kind: effect.kind, start: effect.start, observedEndTick: effect.endTick });
-      }
-      continue;
-    }
-    if (!effects.some(other => other.kind === effect.kind && other.start.every((value, i) => value === effect.start[i]))) effects.push(effect);
-  }
-  return { loadouts, flights, effects, ...(continuingEffects.length ? { continuingEffects } : {}) };
+  return { loadouts, flights, effects: [] };
 }
 
 function replayRoundLimits(config: WorkerRuntimeConfig) {
@@ -213,81 +185,33 @@ export async function prepareReplayVisuals(
   readRound: (round: ReplayIndexArtifact['rounds'][number]) => Promise<ReplayRoundArtifact | null>,
   publish: (relativePath: string, bytes: Buffer) => Promise<void>,
   existingBytes = 0,
-  estimations?: MatchData,
   observe?: (index: ReplayIndexArtifact, round: ReplayRoundArtifact, visuals: ReplayRoundVisuals) => void,
 ): Promise<number> {
   if (index.tickRate !== snapshot.tickRate || index.sampleRateHz !== snapshot.sampleRateHz) throw new Error('REPLAY_SAMPLING_MISMATCH');
-  const context = replayBuildContext(index.players, snapshot);
+  const samples = replaySamples(index.players, snapshot);
   const roundLimits = replayRoundLimits(config);
   let remainingBytes = Math.max(0, config.maxReplayTotalCompressedBytes - index.totalCompressedBytes - existingBytes);
   let published = 0;
-  const estimatedByRound = new Map<string, ReplayRoundVisuals['effects']>();
-  const byId = new Map(estimations?.events.map(event => [event.id, event]));
-  for (const event of estimations?.events ?? []) {
-    const estimate = event.grenadeLifetimeEstimate;
-    const reset = event.linkedRecovery?.method === 'SMOKE_END_AT_ROUND_RESET'
-      || event.linkedRecovery?.method === 'SMOKE_END_FROM_RESET_PATTERN' ? event.linkedRecovery : undefined;
-    const rules = event.linkedRecovery?.method === 'GRENADE_END_FROM_RULES' ? event.linkedRecovery : undefined;
-    const counterpartId = estimate?.counterpartEventId ?? reset?.detonationEventId ?? rules?.startEventId;
-    if (!counterpartId) continue;
-    const counterpart = byId.get(counterpartId);
-    if (!counterpart) continue;
-    const start = estimate?.boundary === 'START' ? event : counterpart;
-    const end = estimate?.boundary === 'START' ? counterpart : event;
-    const { x, y, z } = start.attrs;
-    if (typeof x !== 'number' || typeof y !== 'number' || typeof z !== 'number') continue;
-    const kind = start.kind === 'SMOKE_DETONATE' ? 'SMOKE' : start.kind === 'INFERNO_START' ? 'FIRE' : 'DECOY';
-    const rows = estimatedByRound.get(event.roundId) ?? [];
-    rows.push({ kind, start: [start.tick, x, y, z], endTick: end.tick });
-    estimatedByRound.set(event.roundId, rows);
-  }
-  const terminal = estimations ? classifyGrenadeWindows(estimations).terminalGrenades : undefined;
   for (const round of index.rounds) {
     if (remainingBytes === 0 && !observe) break;
     const base = await readRound(round);
     if (!base) continue;
-    if (base.tickRate !== index.tickRate || base.sampleRateHz !== index.sampleRateHz
-      || base.round.startTick !== round.startTick || base.round.freezeEndTick !== round.freezeEndTick || base.round.endTick !== round.endTick) {
-      throw new Error('REPLAY_ROUND_INDEX_MISMATCH');
-    }
-    const visuals = buildRoundVisuals(base, context, snapshot, estimatedByRound.get(round.id) ?? []);
-    for (const id of terminal?.get(round.id) ?? []) {
-      const start = byId.get(id);
-      if (!start || start.tick < (round.freezeEndTick ?? round.startTick) || start.tick > round.endTick) continue;
-      const { x, y, z } = start.attrs;
-      if (typeof x !== 'number' || typeof y !== 'number' || typeof z !== 'number') continue;
-      const kind = start.kind === 'SMOKE_DETONATE' ? 'SMOKE' : start.kind === 'INFERNO_START' ? 'FIRE' : start.kind === 'DECOY_START' ? 'DECOY' : null;
-      if (!kind || [...visuals.effects, ...visuals.continuingEffects ?? []].some(effect => effect.kind === kind
-        && effect.start[0] === start.tick && effect.start[1] === x && effect.start[2] === y && effect.start[3] === z)) continue;
-      (visuals.continuingEffects ??= []).push({ kind, start: [start.tick, x, y, z], observedEndTick: null });
-    }
+    const visuals = buildRoundVisuals(base, samples, snapshot);
     observe?.(index, base, visuals);
-    if (remainingBytes === 0) continue;
-    if (!visuals.continuingEffects?.length && visuals.loadouts.length + visuals.flights.length + visuals.effects.length === 0) continue;
-    if (visuals.loadouts.length > 100_000 || visuals.flights.length > 512 || visuals.effects.length + (visuals.continuingEffects?.length ?? 0) > 512) continue;
-    const legacy = { loadouts: visuals.loadouts, flights: visuals.flights, effects: [
-      ...visuals.effects,
-      ...(visuals.continuingEffects ?? []).flatMap(({ kind, start, observedEndTick }) =>
-        observedEndTick !== null && start[0] < round.endTick ? [{ kind, start, endTick: round.endTick }] : []),
-    ] };
-    let wroteRound = false;
-    for (const supplement of visuals.continuingEffects?.length ? [visuals, legacy] : [legacy]) {
-      if (remainingBytes <= 0) break;
-      const version = 'continuingEffects' in supplement ? 2 : 1;
-      const payload = createReplayVisualsArtifact(round.sha256, supplement);
-      parseReplayVisualsArtifact(payload, round.sha256, base, index.players.length, version);
-      let bytes: Buffer;
-      try {
-        bytes = await gzipJson(payload, { ...roundLimits, compressedBytes: Math.min(remainingBytes, roundLimits.compressedBytes) });
-      } catch (error) {
-        if (error instanceof ArtifactError && ['COMPRESSED_LIMIT', 'DECOMPRESSED_LIMIT'].includes(error.reason)) continue;
-        throw error;
-      }
-      await publish(replayVisualsRelative(index.binding.matchId, index.binding.fileSha256, round.id, index.binding.revision, version), bytes);
-      remainingBytes -= bytes.byteLength;
-      wroteRound = true;
+    if (remainingBytes === 0 || visuals.loadouts.length + visuals.flights.length === 0
+      || visuals.loadouts.length > 100_000 || visuals.flights.length > 512) continue;
+    const payload = createReplayVisualsArtifact(round.sha256, visuals);
+    parseReplayVisualsArtifact(payload, round.sha256, base, index.players.length, 2);
+    let bytes: Buffer;
+    try {
+      bytes = await gzipJson(payload, { ...roundLimits, compressedBytes: Math.min(remainingBytes, roundLimits.compressedBytes) });
+    } catch (error) {
+      if (error instanceof ArtifactError && ['COMPRESSED_LIMIT', 'DECOMPRESSED_LIMIT'].includes(error.reason)) continue;
+      throw error;
     }
-    if (wroteRound) published += 1;
+    await publish(replayVisualsRelative(index.binding.matchId, index.binding.fileSha256, round.id, index.binding.revision, 2), bytes);
+    remainingBytes -= bytes.byteLength;
+    published += 1;
   }
   return published;
 }
@@ -301,14 +225,14 @@ export async function persistReplayArtifacts(options: {
   assertOwned: () => Promise<void>;
   observe?: (index: ReplayIndexArtifact, round: ReplayRoundArtifact, visuals: ReplayRoundVisuals) => void;
 }): Promise<ReplayIndexArtifact> {
-  const context = replayBuildContext(options.match.players, options.snapshot);
+  const samples = replaySamples(options.match.players, options.snapshot);
   const summaries: ReplayIndexArtifact['rounds'] = [];
   const roundLimits = replayRoundLimits(options.config);
   const revision = options.match.unifiedRecovery?.replayRevision;
   const store = new FileArtifactStore(options.dataRoot, roundLimits);
   let totalCompressedBytes = 0;
   for (const round of options.match.rounds) {
-    const artifact = buildReplayRoundArtifact(options.match, options.snapshot, round, context, options.roundStarts?.find(item => item.roundId === round.id));
+    const artifact = buildReplayRoundArtifact(options.match, options.snapshot, round, samples, options.roundStarts?.find(item => item.roundId === round.id));
     let bytes: Buffer;
     try {
       bytes = await gzipJson(artifact, roundLimits);
@@ -362,7 +286,7 @@ export async function persistReplayArtifacts(options: {
       async (relative, visualBytes) => {
         await options.assertOwned();
         await store.publishImmutable(relative, visualBytes, options.assertOwned);
-      }, 0, options.match, options.observe);
+      }, 0, options.observe);
   } catch (error) {
     if (revision) throw error;
     console.warn(JSON.stringify({
@@ -378,7 +302,7 @@ export async function readIndexedReplayRound(
 ): Promise<ReplayRoundArtifact> {
   const { matchId, fileSha256, revision } = index.binding;
   const decoded = await store.readGzipJson(replayRoundRelative(matchId, fileSha256, round.id, revision), round.sha256);
-  return parseReplayRound(decoded, { matchId, fileSha256, revision, roundId: round.id, sampleCount: round.sampleCount, eventCount: round.eventCount });
+  return parseIndexedReplayRound(decoded, index, round);
 }
 
 export { replayIndexRelative, replayRootRelative, replayRoundRelative, verifyReplayIndexFingerprint };

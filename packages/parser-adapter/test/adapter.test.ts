@@ -374,7 +374,7 @@ describe("parser boundary", () => {
     expect(snapshot.rows[0]).toMatchObject({ X: -10, Y: 20, is_alive: true });
   });
 
-  it('keeps only measured projectile paths and pairs grenade lifetimes by entity and owner', () => {
+  it('keeps measured projectile paths and leaves effect boundaries to the canonical history', () => {
     const point = (tick: number, x: number) => ({ tick, x, y: 20, z: 4 });
     const starts = point(110, 10);
     const parser: DemoParserPort = {
@@ -394,14 +394,14 @@ describe("parser boundary", () => {
         }));
       },
     };
-    const snapshot = parseDemoReplaySnapshot('synthetic.dem', {
+    const snapshot = parseDemoReplaySnapshot('mock-parser-input', {
       tickRate: 64, sampleRateHz: 4,
       rounds: [{ id: 'synthetic-round', ordinal: 1, startTick: 100, freezeEndTick: 105, endTick: 250 }],
     }, parser);
     expect(snapshot.rows[0]).toMatchObject({ health: 50, inventory: ['AK-47', 'Flashbang'], active_weapon_name: 'AK-47' });
     expect(snapshot.grenades).toEqual({
       flights: [{ kind: 'SMOKE', points: [[106, 0, 20, 4], [110, 10, 20, 4]] }],
-      effects: [{ kind: 'SMOKE', start: [110, 10, 20, 4], endTick: 210 }],
+      effects: [],
     });
   });
 });

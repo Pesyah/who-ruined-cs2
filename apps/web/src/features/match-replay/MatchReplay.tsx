@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { MatchData, ReplayEventKind, ReplayMetadata, ReplayRadarCalibration, ReplayRoundArtifact, ReplayRoundVisuals } from '@who-ruined/contracts';
-import { useReplayMetadata, useReplayRound } from './queries.js';
+import { replayKeys, useReplayMetadata, useReplayRound } from './queries.js';
 import { errorMessage } from '../../shared/messages.js';
 import { demoBuild } from '../../shared/env.js';
 import { ReplayCanvas } from './ReplayCanvas.js';
@@ -61,6 +61,13 @@ export function MatchReplay({ matchId, initialRoundId = null, focusTick = null, 
   const { t } = useTranslation('match');
   const query = useReplayMetadata(matchId);
   const metadata = query.data;
+  const revision = metadata?.schemaVersion === 'm4.7-replay-metadata@2' ? metadata.replayRevision : undefined;
+  const reportRevision = tacticalMatch?.unifiedRecovery?.replayRevision;
+  const hasReport = tacticalMatch?.matchId === matchId;
+  const { refetch } = query;
+  useEffect(() => {
+    if (hasReport && revision !== undefined && (reportRevision ?? null) !== revision) void refetch();
+  }, [hasReport, refetch, reportRevision, revision]);
   if (!metadata && query.error) return <div className="inline-alert" role="status"><Icon name="warning"/><p>{errorMessage(query.error, t)}</p><button type="button" className="button secondary" onClick={() => void query.refetch()}>{t('retry', 'Try again')}</button></div>;
   if (!metadata) return <div className="panel replay-shell replay-loading" role="status"><Skeleton className="replay-skeleton"/><span>{t('replay-loading', 'Loading 2D reconstruction…')}</span></div>;
   if (metadata.availability === 'REPLAY_UNAVAILABLE') return <div className="panel empty-state replay-empty"><Icon name="info"/><h3>{t('replay-unavailable', '2D reconstruction is unavailable')}</h3><p>{t('replay-unavailable-note', 'This match was processed before coordinate snapshots were stored. Movement is not inferred from statistics.')}</p></div>;
@@ -71,7 +78,7 @@ export function MatchReplay({ matchId, initialRoundId = null, focusTick = null, 
   if (!initialRound) return <div className="panel empty-state replay-empty"><Icon name="info"/><h3>{t('replay-title', '2D reconstruction')}</h3><p>{t('no-rounds', 'No rounds available.')}</p></div>;
   const startAt = initialRound.id === initialRoundId && focusTick !== null && eventFitsRound(focusTick, initialRound) ? focusTick : null;
   const playerId = metadata.players.some(player => player.id === highlightedPlayerId) ? highlightedPlayerId : null;
-  return <AvailableReplay key={JSON.stringify([matchId, initialRoundId, focusTick, highlightedPlayerId])} metadata={metadata}
+  return <AvailableReplay key={JSON.stringify([matchId, revision, initialRoundId, focusTick, highlightedPlayerId])} metadata={metadata}
     calibration={radar} rounds={rounds} initialRoundId={initialRound.id} initialTick={startAt}
     initialPlayerId={playerId} compact={compact} tacticalMatch={tacticalMatch}/>;
 }
@@ -90,19 +97,27 @@ function AvailableReplay({ metadata, calibration, rounds, initialRoundId, initia
   const [selection, setSelection] = useState({ id: initialRoundId, tick: initialTick });
   const roundInfo = rounds.find(item => item.id === selection.id) ?? rounds[0]!;
   const roundIndex = rounds.indexOf(roundInfo);
-  const roundQuery = useReplayRound(metadata.matchId, roundInfo.id);
+  const revision = metadata.schemaVersion === 'm4.7-replay-metadata@2' ? metadata.replayRevision : undefined;
+  const roundQuery = useReplayRound(metadata.matchId, roundInfo.id, revision);
   const roundData = roundQuery.data;
   const [lastRound, setLastRound] = useState(roundData);
   if (roundData && roundData !== lastRound) setLastRound(roundData);
   const displayed = roundData ?? lastRound;
   const round = displayed?.replay;
   const client = useQueryClient();
+  async function retryRound() {
+    const key = replayKeys.metadata(metadata.matchId);
+    await client.invalidateQueries({ queryKey: key });
+    const latest = client.getQueryData<ReplayMetadata>(key);
+    const latestRevision = latest?.schemaVersion === 'm4.7-replay-metadata@2' ? latest.replayRevision : undefined;
+    if (revision === latestRevision) await roundQuery.refetch();
+  }
   const ready = !!roundData;
   useEffect(() => {
     if (!ready || compact) return;
-    const prefetch = startReplayPrefetch(client, metadata.matchId, rounds, roundIndex, replayLookahead(navigator));
+    const prefetch = startReplayPrefetch(client, metadata.matchId, rounds, roundIndex, replayLookahead(navigator), revision);
     return prefetch.cancel;
-  }, [client, compact, metadata.matchId, roundIndex, rounds, ready]);
+  }, [client, compact, metadata.matchId, roundIndex, rounds, ready, revision]);
   const [selectedPlayerId, setSelectedPlayerId] = useState(initialPlayerId);
   const [speed, setSpeed] = useState<Speed>(1);
   const [showTime, setShowTime] = useState(false);
@@ -132,7 +147,7 @@ function AvailableReplay({ metadata, calibration, rounds, initialRoundId, initia
       <label className="replay-event-time replay-tactics-toggle"><input type="checkbox" checked={showTactical} onChange={event => setShowTactical(event.target.checked)}/>{t('replay-tactical-events', 'Tactical events')}</label>
     </div>
 
-    {!ready && (roundQuery.error ? <div className="inline-alert" role="status"><Icon name="warning"/><p>{errorMessage(roundQuery.error, t)}</p><button type="button" className="button secondary" onClick={() => void roundQuery.refetch()}>{t('retry', 'Try again')}</button></div>
+    {!ready && (roundQuery.error ? <div className="inline-alert" role="status"><Icon name="warning"/><p>{errorMessage(roundQuery.error, t)}</p><button type="button" className="button secondary" onClick={() => void retryRound()}>{t('retry', 'Try again')}</button></div>
       : <div className="replay-stage replay-loading" role="status"><Skeleton className="replay-skeleton"/><span>{t('replay-round-loading', 'Loading round coordinates…')}</span></div>)}
     {round && <div hidden={!ready}><ReplayRoundView metadata={metadata} calibration={calibration}
           round={round} focusTick={focusTick} selectedPlayerId={selectedPlayerId} togglePlayer={togglePlayer}
@@ -176,7 +191,7 @@ function ReplayRoundView({ metadata, calibration, round, focusTick, selectedPlay
   const events = useMemo(() => orderedReplayEvents(round).filter(event => event.tick >= startTick), [round, startTick]);
   const binding = useMemo(() => boundReplayRound(tacticalMatch, round), [tacticalMatch, round]);
   const facts = useMemo(() => boundReplayEvents(tacticalMatch, round), [tacticalMatch, round]);
-  const tacticalEvents = useMemo(() => tacticalEventsFrom(facts), [facts]);
+  const tacticalEvents = useMemo(() => tacticalEventsFrom(facts, startTick), [facts, startTick]);
   const evidence = useMemo(() => projectPlayerEvidence(facts, round, metadata.players, visuals), [facts, round, metadata.players, visuals]);
   const states = useMemo(() => replayStatesAtTick(round, tick, true, false, evidence.observedLifeAt), [round, tick, evidence]);
   const layers = useMemo(() => [...(calibration?.layers ?? [])].sort((a,b) => (b.minZ ?? 0) - (a.minZ ?? 0)), [calibration]);
@@ -249,7 +264,7 @@ function ReplayRoundView({ metadata, calibration, round, focusTick, selectedPlay
     </div>}
     {mode === '2D' && layer && layers.length > 1 && <div className="replay-map-levels">{selectedPlayerId && <button type="button" className="button secondary" aria-pressed={floor === null} onClick={() => setFloor(null)}>{t('replay-3d-follow', 'Follow player')}</button>}{layers.map((item, index) => <button type="button" className="button secondary" key={item.id} aria-pressed={item.id === layer.id} onClick={() => setFloor(item.id)}>{t('replay-map-level', 'Map level {{level}}', { level: numbers.format(layers.length - index) })}</button>)}<p className="data-note">{t('replay-map-level-note', 'Only players with a known height on this level are shown.')}</p></div>}
     {round.coverage === 'PARTIAL' && <div className="inline-alert" role="status"><Icon name="warning"/><p>{t('replay-partial', 'Some coordinate snapshots are missing. Gaps are not interpolated.')}</p></div>}
-    {!visuals && <p className="data-note">{t('replay-visuals-partial', 'This round has limited equipment and grenade details. Only recorded data is shown.')}</p>}
+    {!visuals?.loadouts.length && !evidence.hasStartingInventory && <p className="data-note">{t('replay-visuals-partial', 'This round has limited equipment and grenade details. Only recorded data is shown.')}</p>}
     <div className="replay-viewer-layout">
       {map}
       {mode === '2D' && transport}

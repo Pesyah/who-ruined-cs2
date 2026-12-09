@@ -74,6 +74,9 @@ importers:
       '@who-ruined/features':
         specifier: workspace:*
         version: link:../../../packages/features
+      '@who-ruined/match-domain':
+        specifier: workspace:*
+        version: link:../../../packages/match-domain
       '@who-ruined/parser-adapter':
         specifier: workspace:*
         version: link:../../../packages/parser-adapter

@@ -19,10 +19,10 @@ function estimatedBytes(round: ReplayRoundWithVisuals): number {
     + round.replay.events.length * 384
     + (round.visuals?.loadouts.reduce((bytes, row) => bytes + 160 + (row[3]?.reduce((size, item) => size + 32 + item.length * 2, 0) ?? 0), 0) ?? 0)
     + (round.visuals?.flights.reduce((bytes, flight) => bytes + 128 + flight.points.length * 96, 0) ?? 0)
-    + (round.visuals?.effects.length ?? 0) * 160;
+    + ((round.visuals?.effects.length ?? 0) + (round.visuals?.continuingEffects?.length ?? 0)) * 160;
 }
 
-export function startReplayPrefetch(client: QueryClient, matchId: string, rounds: ReplayMetadata['rounds'], index: number, lookahead: number) {
+export function startReplayPrefetch(client: QueryClient, matchId: string, rounds: ReplayMetadata['rounds'], index: number, lookahead: number, revision?: string | null) {
   const current = rounds[index];
   const next = rounds.slice(index + 1, index + 1 + lookahead);
   const previous = lookahead > 0 ? rounds[index - 1] : undefined;
@@ -34,7 +34,7 @@ export function startReplayPrefetch(client: QueryClient, matchId: string, rounds
   function prune(): number {
     const cached = client.getQueryCache().findAll({ queryKey: prefix }).flatMap(query => {
       const data = query.state.data as ReplayRoundWithVisuals | undefined;
-      return data ? [{ query, id: data.replay.round.id, bytes: estimatedBytes(data) }] : [];
+      return data ? [{ query, id: data.replay.round.id, revision: data.replay.binding.revision, bytes: estimatedBytes(data) }] : [];
     });
     let count = cached.length;
     let bytes = cached.reduce((sum, item) => sum + item.bytes, 0);
@@ -45,9 +45,10 @@ export function startReplayPrefetch(client: QueryClient, matchId: string, rounds
       return position < 0 ? next.length + 1 : position;
     };
     cached.sort((a, b) => rank(b.id) - rank(a.id));
-    for (const { query, id, bytes: size } of cached) {
-      if (id === current?.id || query.getObserversCount() > 0 || query.state.fetchStatus !== 'idle') continue;
-      if (rank(id) <= next.length && count <= roundLimit && bytes <= byteBudget) continue;
+    for (const { query, id, revision: cachedRevision, bytes: size } of cached) {
+      if (query.getObserversCount() > 0 || query.state.fetchStatus !== 'idle') continue;
+      const currentRevision = revision === undefined || (cachedRevision ?? null) === revision;
+      if (currentRevision && (id === current?.id || (rank(id) <= next.length && count <= roundLimit && bytes <= byteBudget))) continue;
       client.removeQueries({ queryKey: query.queryKey, exact: true });
       count--;
       bytes -= size;
@@ -61,7 +62,7 @@ export function startReplayPrefetch(client: QueryClient, matchId: string, rounds
       if (stop || bytes >= byteBudget) break;
       // Estimate before requesting, then enforce the limit using the decoded response.
       if (bytes + round.sampleCount * 256 > byteBudget) continue;
-      const options = replayRoundOptions(matchId, round.id);
+      const options = replayRoundOptions(matchId, round.id, revision);
       const state = client.getQueryState(options.queryKey);
       if (state && state.fetchStatus !== 'idle') continue;
       ownedKey = options.queryKey;
